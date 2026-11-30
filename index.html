@@ -108,9 +108,10 @@ body{height:100%;height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) aut
 <h2>Dettaglio finestre DX</h2><div class="dx-scroll"><table class="dx-table"><thead><tr><th>Banda</th><th>Orario HH:mm</th><th>Direzione di prova</th><th>Metodo</th></tr></thead><tbody id="dx-rows"><tr><td colspan="4">In attesa del QTH…</td></tr></tbody></table></div>
 <p class="dx-info">Il modello ITU-R P.533 (CQDX) è statistico e usa gli indici solari correnti, aggiornati dal servizio. Se non accessibile viene mostrata una fascia stimata da geometria giorno/notte e NOAA, senza attribuirle affidabilità misurata. Per aperture effettive: <a href="https://www.pskreporter.info/pskmap.html" target="_blank" rel="noopener">PSK Reporter</a>. Solo il locator a 4 caratteri è inviato al servizio di previsione; il GPS preciso resta nel browser.</p></section></section><section class="view" id="view-live"><h2>DX Live · frequenze da ascoltare</h2><section class="panel"><p>Spot reali letti direttamente da <a href="https://www.hamqth.com/" target="_blank" rel="noopener noreferrer">HamQTH.com</a> e <a href="https://skeds.sq3swg.com/api.html" target="_blank" rel="noopener noreferrer">SQ3SWG</a>, con dati GitHub di riserva. Frequenza, modo, nominativo e ora; nessuno spot simulato.</p><fieldset class="dx-band-filter"><legend>Bande</legend><div class="dx-band-options"><label><input type="checkbox" id="dx-band-all" checked> Tutte</label><label><input type="checkbox" class="dx-band-option" value="160"> 160 m</label><label><input type="checkbox" class="dx-band-option" value="80"> 80 m</label><label><input type="checkbox" class="dx-band-option" value="60"> 60 m</label><label><input type="checkbox" class="dx-band-option" value="40"> 40 m</label><label><input type="checkbox" class="dx-band-option" value="30"> 30 m</label><label><input type="checkbox" class="dx-band-option" value="20"> 20 m</label><label><input type="checkbox" class="dx-band-option" value="17"> 17 m</label><label><input type="checkbox" class="dx-band-option" value="15"> 15 m</label><label><input type="checkbox" class="dx-band-option" value="12"> 12 m</label><label><input type="checkbox" class="dx-band-option" value="10"> 10 m</label><label><input type="checkbox" class="dx-band-option" value="2"> 2 m</label></div></fieldset><div class="qthbar" id="dx-filter"><button type="button" class="dx-filter active" data-mode="all">Tutti</button><button type="button" class="dx-filter" data-mode="SSB">SSB</button><button type="button" class="dx-filter" data-mode="CW">CW</button><button type="button" class="dx-filter" data-mode="FT8">FT8</button></div><div class="dx-advanced" aria-label="Filtri avanzati DX Live"><div class="dx-country-grid"><div class="dx-country-field"><label id="dx-tx-label" for="dx-tx-toggle">Nazione TX</label><div class="dx-country-combo" data-role="tx"><button type="button" class="dx-country-toggle" id="dx-tx-toggle" aria-haspopup="listbox" aria-expanded="false" aria-controls="dx-tx-items"><span>Tutte le nazioni</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="dx-country-menu" hidden><input type="search" class="dx-country-search" placeholder="Cerca nazione…" aria-label="Cerca nazione tx" autocomplete="off"><div class="dx-country-items" id="dx-tx-items" role="listbox" aria-label="Nazione TX"></div></div></div></div><div class="dx-country-field"><label id="dx-rx-label" for="dx-rx-toggle">Nazione RX</label><div class="dx-country-combo" data-role="rx"><button type="button" class="dx-country-toggle" id="dx-rx-toggle" aria-haspopup="listbox" aria-expanded="false" aria-controls="dx-rx-items"><span>Tutte le nazioni</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="dx-country-menu" hidden><input type="search" class="dx-country-search" placeholder="Cerca nazione…" aria-label="Cerca nazione rx" autocomplete="off"><div class="dx-country-items" id="dx-rx-items" role="listbox" aria-label="Nazione RX"></div></div></div></div></div><div class="dx-advanced-checks"><label><input type="checkbox" id="dx-only-qth"> Solo spot con QTH visibile</label><label><input type="checkbox" id="dx-only-possible"> Solo collegamenti stimati possibili (✓)</label></div><div class="dx-advanced-footer"><span id="dx-results-count" aria-live="polite">In attesa degli spot…</span><button type="button" id="dx-reset-filters">↻ Azzera filtri</button></div><p class="dx-info" style="margin:10px 0 0">Nazioni stimate dal prefisso radioamatoriale, non dalla posizione reale. I filtri sono combinabili.</p></div><p class="dx-info" id="spot-state" role="status">Gli spot automatici non sono ancora disponibili: nessuna frequenza attiva viene inventata.</p><div class="dx-scroll"><table class="dx-table"><thead><tr><th>Frequenza</th><th>Modo</th><th>TX</th><th>RX</th><th>QTH spot</th><th>Possibile</th><th>Ora</th></tr></thead><tbody id="spot-rows"><tr><td colspan="7">Nessuno spot verificato disponibile.</td></tr></tbody></table></div><div class="links"><a href="https://www.dxwatch.com/" target="_blank" rel="noopener">DXWatch · cluster</a><a href="https://www.pskreporter.info/pskmap.html" target="_blank" rel="noopener">PSK Reporter · modi digitali</a></div><p class="dx-info">QTH spot: locator indicati nel commento del collegamento. ✓ = stima solare indicativa favorevole verso almeno uno dei due estremi, NON collegamento garantito. — = dati mancanti o stima non favorevole. I locator non sono sempre disponibili. TX = stazione segnalata in trasmissione; RX = stazione che ha pubblicato lo spot. La ricezione dal tuo QTH non è garantita. I 2 m ricevono spot DX cluster pubblici dalla fonte SQ3SWG.</p></section></section><section class="view" id="view-data"><h2>Previsione geomagnetica · prossime 24 ore</h2><section class="panel"><div id="forecast" class="forecast-grid"><span class="sub">Caricamento previsione NOAA…</span></div><div id="forecast-source" class="sub" style="margin-top:12px"></div></section><h2>Indici in tempo reale</h2><section class="grid"><article class="card"><div class="label">Solar Flux · SFI</div><div class="value" id="sfi">—</div><div class="unit">sfu · flusso 10,7 cm</div></article><article class="card"><div class="label">Indice planetario Kp</div><div class="value" id="kp">—</div><div class="unit" id="kpdesc">Attività geomagnetica</div></article><article class="card"><div class="label">Sunspot Number · SSN</div><div class="value" id="ssn">—</div><div class="unit">Macchie solari</div></article><article class="card"><div class="label">Indice A</div><div class="value" id="a">—</div><div class="unit">Attività geomagnetica giornaliera</div></article></section><section class="panel"><h2 style="margin-top:0">Dettagli e fonti</h2><div id="sources" class="sub">In attesa dei dati…</div><div class="links"><a href="https://www.spaceweather.gov/" target="_blank" rel="noopener">NOAA Space Weather</a><a href="https://www.swpc.noaa.gov/" target="_blank" rel="noopener">NOAA Solar Cycle</a><a href="https://www.pskreporter.info/pskmap.html" target="_blank" rel="noopener">PSK Reporter · aperture osservate</a></div></section></section><section class="view" id="view-log"><h2>Log QSO · registro collegamenti</h2>
 <section class="panel log-panel"><div class="log-heading" id="log-form-heading">📻 Nuovo QSO</div>
+<p id="log-repeater-summary" class="log-hint" role="status" hidden></p>
 <div class="log-fields three"><div class="log-call"><label for="log-call">Nominativo *</label><div class="log-call-search"><input id="log-call" placeholder="Es. W1AW" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="search" style="text-transform:uppercase;font-weight:700"><button type="button" id="log-find-operator" aria-controls="log-callbook-status">Cerca operatore</button></div></div>
 <div><label for="log-freq">Frequenza MHz *</label><input id="log-freq" value="14.250" inputmode="decimal"></div>
-<div><label for="log-mode">Modo</label><select id="log-mode"><option>SSB</option><option>CW</option><option>FT8</option><option>FT4</option><option>RTTY</option><option>FM</option><option>AM</option></select></div></div>
+<div><label for="log-mode">Modo</label><select id="log-mode"><option>SSB</option><option>CW</option><option>FT8</option><option>FT4</option><option>RTTY</option><option>FM</option><option>AM</option><option>DMR</option><option>C4FM</option><option value="DSTAR">D-STAR</option><option>NXDN</option><option value="">Da confermare</option></select></div></div>
 <div class="log-profile" aria-label="Profilo registrato del corrispondente"><div class="log-profile-title">Profilo operatore · dati registrati</div><div class="log-profile-grid"><div class="log-profile-value"><small>Nome</small><span id="log-callbook-name">—</span></div><div class="log-profile-value"><small>QTH registrato</small><span id="log-callbook-place">—</span></div><div class="log-profile-value"><small>Locator registrato</small><span id="log-callbook-grid">—</span></div></div><div class="log-profile-actions"><button id="log-use-callbook-qth" type="button" disabled>Usa QTH registrato per questo QSO</button><span id="log-callbook-status" class="log-callbook-status" role="status" aria-live="polite">Inserisci il nominativo e premi «Cerca operatore».</span><a id="log-qrz" class="qrz-link" target="_blank" rel="noopener noreferrer" hidden>Apri su QRZ</a></div><div id="log-call-history" class="log-history" hidden></div></div>
 <div class="log-fields" style="margin-top:10px"><div><label for="log-rsts">RST inviato</label><input id="log-rsts" value="59" maxlength="12"></div><div><label for="log-rstr">RST ricevuto</label><input id="log-rstr" value="59" maxlength="12"></div></div>
 <div class="log-edit-utc" id="log-edit-utc-wrap" hidden><label for="log-edit-utc">Data e ora del QSO (UTC)</label><input type="datetime-local" id="log-edit-utc" step="1"><div class="log-hint">L'orario originale viene mantenuto se non lo modifichi.</div></div>
@@ -669,7 +670,7 @@ logFillFromHF();
 const logBandRanges=[
  ['160m',1.8,2],['80m',3.5,4],['60m',5.25,5.45],['40m',7,7.3],['30m',10.1,10.15],
  ['20m',14,14.35],['17m',18.068,18.168],['15m',21,21.45],['12m',24.89,24.99],
- ['10m',28,29.7],['6m',50,54],['2m',144,148],['70cm',430,440]
+ ['10m',28,29.7],['6m',50,54],['2m',144,148],['70cm',430,440],['23cm',1240,1300]
 ];
 function logBand(freq){const row=logBandRanges.find(b=>freq>=b[1]&&freq<=b[2]);return row?row[0]:''}
 function logFrequency(){const raw=$('log-freq').value.trim().replace(',','.');return raw?Number(raw):NaN}
@@ -679,7 +680,7 @@ function logUpdateInfo(){
 }
 $('log-freq').addEventListener('input',logUpdateInfo);
 $('log-mode').addEventListener('change',()=>{
- const mode=$('log-mode').value,rst=mode==='CW'||mode==='RTTY'?'599':mode==='FT8'||mode==='FT4'?'-10':'59';
+ const mode=$('log-mode').value,rst=mode==='CW'||mode==='RTTY'?'599':mode==='FT8'||mode==='FT4'?'-10':mode?'59':'';
  $('log-rsts').value=rst;$('log-rstr').value=rst;
 });
 function logLocatorValid(value){return !value||/^[A-R]{2}[0-9]{2}([A-X]{2})?([0-9]{2})?$/.test(value)}
@@ -1033,6 +1034,7 @@ function logEndEdit(clearSelection=false){
  if(previous)logRestoreForm(previous);
  const restoredCall=logNormalizeCall($('log-call').value);logCallbookReset(restoredCall);if(restoredCall)logLookupCallbook(restoredCall,false);
  $('log-form-heading').textContent='📻 Nuovo QSO';
+ $('log-repeater-summary').hidden=!$('log-repeater-summary').textContent;
  $('log-edit-utc-wrap').hidden=true;
  $('log-edit-utc').value='';
  $('log-cancel-edit').hidden=true;
@@ -1056,6 +1058,7 @@ function logBeginEdit(){
  const utc=String(entry.utc||'');
  $('log-edit-utc').value=/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/.test(utc)?utc.slice(0,19):'';
  $('log-edit-utc-wrap').hidden=false;
+ $('log-repeater-summary').hidden=true;
  $('log-form-heading').textContent='✎ Modifica QSO · '+String(entry.call||'');
  $('log-save').textContent='✓ Salva modifiche';
  $('log-cancel-edit').hidden=false;
@@ -1067,6 +1070,54 @@ function logBeginEdit(){
  $('log-call').scrollIntoView({behavior:'smooth',block:'center'});
  $('log-call').focus();
 }
+function logRepeaterMode(repeater){
+ const group=repeater.mode.toUpperCase();
+ if(/^(?:DS|D[- ]?STAR)(?:$|[+ /])/.test(group))return 'DSTAR';
+ const direct=['DMR','C4FM','NXDN','FM'].find(mode=>new RegExp('^'+mode+'(?:$|[+ / (])').test(group));
+ if(direct)return direct;
+ const modes=new Set(repeater.types.map(type=>({'D-STAR':'DSTAR',EchoLink:'FM'}[type]||type)));
+ if(modes.has('digital'))modes.delete('digital');
+ if(modes.size===1){
+  const [mode]=modes;
+  if(['DMR','C4FM','DSTAR','FM'].includes(mode))return mode;
+ }
+ return '';
+}
+repeatersFrame.addEventListener('repeater-log',event=>{
+ const repeater=event.detail;
+ if(!repeater||!Number.isFinite(repeater.mhz)||repeater.mhz<=0||repeater.mhz>30000)return;
+ if(logEditIndex!==null){
+  if(!confirm('Aprire un nuovo collegamento dal ponte e sostituire il lavoro in corso nel Log?'))return;
+  logEndEdit();
+ }else if($('log-call').value.trim()&&!confirm('Sostituire il QSO in preparazione con il ponte selezionato?'))return;
+ showView('log');
+ logResetPlaceLookups();
+ const present=value=>value&&value!=='—';
+ const notes=[
+  present(repeater.name)?'Ponte '+repeater.name:'Ponte radio',
+  repeater.place,repeater.loc,repeater.mode,
+  repeater.network===repeater.mode?'':repeater.network,
+  present(repeater.offset)?'Shift '+repeater.offset:'',
+  present(repeater.tone)?'Tono '+repeater.tone:''
+ ].filter(present).join(' · ').slice(0,500);
+ const mode=logRepeaterMode(repeater);
+ $('log-call').value='';
+ $('log-freq').value=logDisplayFrequency(repeater.mhz);
+ $('log-mode').value=mode;
+ $('log-mode').dispatchEvent(new Event('change'));
+ $('log-dxplace').value='';
+ $('log-dxgrid').value='';
+ $('log-notes').value=notes;
+ logCallbookReset('');
+ logUpdateInfo();
+ logUpdateQrb();
+ const summary=$('log-repeater-summary');
+ const label=present(repeater.name)?repeater.name:logDisplayFrequency(repeater.mhz)+' MHz';
+ summary.textContent='Ponte selezionato · '+label+'. '+(mode?'Inserisci il nominativo del corrispondente.':'Inserisci il nominativo del corrispondente e verifica il modo.');
+ summary.hidden=false;
+ if(logStorageReady)$('log-message').textContent='Pronto per un nuovo QSO.';
+ $('log-call').focus();
+});
 $('log-edit').addEventListener('click',logBeginEdit);
 $('log-cancel-edit').addEventListener('click',()=>{
  logEndEdit();
@@ -1157,6 +1208,8 @@ function logSave(){
   return;
  }
  logSelected.clear();logResetPlaceLookups();
+ $('log-repeater-summary').textContent='';
+ $('log-repeater-summary').hidden=true;
  $('log-message').textContent='✓ QSO '+call+' registrato nel browser alle '+entry.utc.slice(11,16)+' UTC.';
  $('log-call').value='';$('log-dxplace').value='';$('log-dxgrid').value='';$('log-notes').value='';logCallbookReset('');
  $('log-call').focus();logRender();logUpdateInfo();logUpdateQrb();
@@ -1213,9 +1266,11 @@ $('log-export-adif').addEventListener('click',()=>{
  let adif='Propagation Live · Log QSO\n'+logAdifField('ADIF_VER','3.1.5')+logAdifField('PROGRAMID','PropagationLive')+'<EOH>\n';
  for(const entry of logEntries){
   const iso=String(entry.utc||'');
+  const digitalVoice=['DMR','C4FM','DSTAR','NXDN'].includes(entry.mode);
   const fields=[
    ['CALL',entry.call],['QSO_DATE',iso.slice(0,10).replace(/-/g,'')],['TIME_ON',iso.slice(11,16).replace(':','')],
-   ['FREQ',entry.freq],['BAND',entry.band],['MODE',entry.mode],
+   ['FREQ',entry.freq],['BAND',entry.band],['MODE',digitalVoice?'DIGITALVOICE':entry.mode],
+   ['SUBMODE',digitalVoice&&entry.mode!=='NXDN'?entry.mode:''],
    ['RST_SENT',entry.rstSent],['RST_RCVD',entry.rstRcvd],['MY_GRIDSQUARE',entry.mygrid],
    ['GRIDSQUARE',entry.dxgrid],['DISTANCE',logEntryQrb(entry)],['MY_CITY',entry.myplace],['QTH',entry.dxplace],['COMMENT',entry.notes]
   ];
