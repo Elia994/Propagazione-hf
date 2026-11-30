@@ -98,6 +98,13 @@ body{height:100%;height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) aut
 .mobile-refresh{position:static;display:block;margin:16px 0 0 auto}
 #repeaters-frame{display:block;width:100%;height:650px;border:0}
 @media(max-width:380px){.nav-tab{font-size:10px}}
+
+.band{display:grid;grid-template-columns:1fr auto;gap:4px 6px}
+.band .timing{justify-self:end}
+.band .band-voice,.band small{grid-column:1/-1}
+.band .band-voice{font-size:12px;line-height:1.35;color:#d5e4f3}
+.band small{margin-top:0}
+@media(max-width:360px){.bands{grid-template-columns:1fr}}
 </style></head><body><div class="q-code-backdrop" id="q-code-backdrop" hidden></div><aside class="q-code-panel" id="q-code-panel" role="dialog" aria-modal="true" aria-labelledby="q-code-title" hidden><div class="q-code-head"><h2 id="q-code-title">Codici Q radioamatoriali</h2><button type="button" id="q-code-close" aria-label="Chiudi">✕</button></div><input class="q-code-search" id="q-code-search" type="search" placeholder="Cerca codice o significato"><ul class="q-code-list" id="q-code-list"></ul></aside><div class="app-scroll" id="app-scroll"><main class="wrap"><header><div><div class="tag"><i class="dot"></i> RADIOAMATORI · HF</div><h1>Propagation <span>Live</span></h1><p class="sub">Monitor delle condizioni solari e geomagnetiche</p></div><div class="header-actions"><button type="button" class="q-code-fab" id="q-code-open" aria-haspopup="dialog" aria-controls="q-code-panel">ⓘ Codici Q</button><button id="refresh">↻ Aggiorna pagina</button></div></header><div class="hf-clocks" role="group" aria-label="Orologi"><div id="hf-clock-date"></div><div>UTC <time id="hf-utc"></time></div><div>Locale <time id="hf-local"></time></div></div><div id="status" class="status" role="status">Connessione alle fonti dati…</div><section class="view active" id="view-hf"><section class="panel" style="margin-top:14px;padding:12px"><div class="qthbar"><div class="qthbar"><button id="gps" type="button">📍 Rileva QTH GPS</button><input id="locator" aria-label="Locator Maidenhead" placeholder="Locator (es. JN45)" maxlength="8"><button id="apply-locator" type="button">Usa locator</button></div>
 <p id="qth-status" class="sub" role="status">Rileva GPS o inserisci il locator.</p></div></section><h2>Quando provare la propagazione · prossime 24 ore</h2><section class="panel">
 
@@ -244,6 +251,45 @@ async function update(){
 
 // Finestre di ascolto: P.533 punto-punto da CQDX, fallback geometrico dichiarato.
 const WB=[['80 m',3.5],['60 m',5.3],['40 m',7.1],['30 m',10.1],['20 m',14.2],['17 m',18.1],['15 m',21.2],['12 m',24.9],['11 m',27],['10 m',28.4]];
+// Frequenze di sintonia SSB secondo il band plan IARU Regione 1.
+const bandVoice = {
+  '80 m': ['3,603–3,800 MHz LSB'],
+  '60 m': ['5,354–5,363 MHz USB'],
+  '40 m': ['7,053–7,200 MHz LSB'],
+  '30 m': ['Nessuna fonia'],
+  '20 m': ['14,112–14,347 MHz USB'],
+  '17 m': ['18,120–18,165 MHz USB'],
+  '15 m': ['21,151–21,447 MHz USB'],
+  '12 m': ['24,940–24,987 MHz USB'],
+  '11 m': ['26,965–27,405 MHz', 'CB · canali 1–40'],
+  '10 m': ['28,320–29,097 MHz USB', '29,100–29,200 MHz FM simplex']
+};
+
+function renderBandCard(name, windowInfo) {
+  const card = document.createElement('div');
+  card.className = 'band';
+
+  const wavelength = document.createElement('strong');
+  wavelength.textContent = name;
+  const timing = document.createElement('span');
+  timing.className = 'timing';
+  timing.textContent = hh(windowInfo.start) + '–' + hh(windowInfo.end);
+  card.append(wavelength, timing);
+
+  for (const range of bandVoice[name]) {
+    const voice = document.createElement('span');
+    voice.className = 'band-voice';
+    voice.textContent = range;
+    card.append(voice);
+  }
+
+  const method = document.createElement('small');
+  method.textContent = windowInfo.method;
+  card.append(method);
+  if (selectedBand?.name === name) card.classList.add('selected');
+  return card;
+}
+
 const WX=[['Nord Europa','JP53',65,18],['Nord America','FN31',41,-73],['Sud America','GG66',-24,-46],['Africa australe','KG33',-27,29],['Asia','PM95',36,140],['Oceania','QF56',-34,151]];
 let pathData=[],pathStatus='in attesa',lastGrid='',ionMuf=null,modelFetchAt=0;
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
@@ -267,7 +313,7 @@ function bestWindow(name,mhz,now){const r=rowsBand(name);if(r.length){r.sort((a,
 const start=new Date(Math.ceil(now.getTime()/3600000)*3600000);let best=null;for(const z of WX)for(let i=0;i<21;i++){let val=0;for(let j=0;j<3;j++)val+=scoreSun(mhz,z,new Date(start.getTime()+(i+j)*3600000));val/=3;if(!best||val>best.level)best={level:val,start:new Date(start.getTime()+i*3600000),end:new Date(start.getTime()+(i+3)*3600000),zone:z[0],method:'Stima solare',model:false}}return best}
 function scoreHourly(kp,mhz,date){const b=WB.find(x=>Math.abs(x[1]-mhz)<.25),r=b?rowsBand(b[0]):[];if(r.length){const h=date.getUTCHours()+date.getUTCMinutes()/60;const matches=r.filter(x=>Math.abs(x.hour-h)<1.5||Math.abs(x.hour+24-h)<1.5||Math.abs(x.hour-h-24)<1.5).map(x=>x.rel);if(matches.length)return Math.max(...matches)}return qth?Math.round(Math.max(...WX.map(z=>scoreSun(mhz,z,date)))):0}
 function bands(sfi,kp){renderDX()}
-function renderDX(){const grid=$('bands'),tbody=$('dx-rows'),stat=$('dx-engine');if(!grid||!tbody||!stat)return;if(!qth){grid.textContent='Usa GPS o locator per gli orari personalizzati.';tbody.textContent='QTH necessario';stat.textContent='In attesa del QTH.';return}const now=new Date(),items=WB.map(([name,mhz])=>({name,mhz,w:bestWindow(name,mhz,now)}));grid.replaceChildren(...items.map(({name,w})=>{const e=document.createElement('div');e.className='band';const l=document.createElement('div');const b=document.createElement('strong');b.textContent=name;const m=document.createElement('small');m.textContent=w.method;l.append(b,m);const tm=document.createElement('span');tm.className='timing';tm.textContent=hh(w.start)+'–'+hh(w.end);e.append(l,tm);if(selectedBand?.name===name)e.classList.add('selected');return e}));tbody.replaceChildren(...items.map(({name,w})=>{const tr=document.createElement('tr');[name,hh(w.start)+'–'+hh(w.end),w.zone,w.method].forEach(t=>{const el=document.createElement('td');el.textContent=t;tr.append(el)});return tr}));const count=items.filter(x=>x.w.model).length;stat.textContent=count?('Fonte ITU-R P.533 tramite CQDX: '+count+'/10 bande. Gli altri orari sono stime solari.'):'Fasce indicative da QTH, sole e indici NOAA; '+(pathStatus==='caricamento'?'previsioni P.533 in caricamento.':'P.533 non disponibile sul browser o servizio non raggiungibile.');if(ionMuf)stat.textContent+=' MUF(3000) osservata: '+ionMuf.muf.toFixed(1)+' MHz a '+ionMuf.name+' (ora, non nelle prossime 24h).';if(selectedBand)drawChart()}
+function renderDX(){const grid=$('bands'),tbody=$('dx-rows'),stat=$('dx-engine');if(!grid||!tbody||!stat)return;if(!qth){grid.textContent='Usa GPS o locator per gli orari personalizzati.';tbody.textContent='QTH necessario';stat.textContent='In attesa del QTH.';return}const now=new Date(),items=WB.map(([name,mhz])=>({name,mhz,w:bestWindow(name,mhz,now)}));grid.replaceChildren(...items.map(({name,w})=>renderBandCard(name,w)));tbody.replaceChildren(...items.map(({name,w})=>{const tr=document.createElement('tr');[name,hh(w.start)+'–'+hh(w.end),w.zone,w.method].forEach(t=>{const el=document.createElement('td');el.textContent=t;tr.append(el)});return tr}));const count=items.filter(x=>x.w.model).length;stat.textContent=count?('Fonte ITU-R P.533 tramite CQDX: '+count+'/10 bande. Gli altri orari sono stime solari.'):'Fasce indicative da QTH, sole e indici NOAA; '+(pathStatus==='caricamento'?'previsioni P.533 in caricamento.':'P.533 non disponibile sul browser o servizio non raggiungibile.');if(ionMuf)stat.textContent+=' MUF(3000) osservata: '+ionMuf.muf.toFixed(1)+' MHz a '+ionMuf.name+' (ora, non nelle prossime 24h).';if(selectedBand)drawChart()}
 async function loadPaths(force=false){if(!qth)return;const locator=maiden(qth.lat,qth.lon).slice(0,4);if(!force&&locator===lastGrid&&Date.now()-modelFetchAt<45*60000)return;lastGrid=locator;modelFetchAt=Date.now();pathStatus='caricamento';pathData=[];renderDX();const key='hf_p533_'+locator;try{if(!force){const cache=JSON.parse(sessionStorage.getItem(key)||'null');if(cache?.ts&&Date.now()-cache.ts<3*3600000&&Array.isArray(cache.paths)){pathData=cache.paths;pathStatus='ok';renderDX();return}}}catch(e){}
 const tasks=WX.map(async z=>{const url='https://cqdx.io/api/v1/propagation/forecast?tx_grid='+locator+'&rx_grid='+z[1];const rows=readP533(await fetchWithTimeout(url,13000));if(!rows.length)throw Error('Risposta non riconosciuta');return {zone:z[0],rows}});const all=await Promise.allSettled(tasks);if(!qth||maiden(qth.lat,qth.lon).slice(0,4)!==locator)return;pathData=all.filter(x=>x.status==='fulfilled').map(x=>x.value);pathStatus=pathData.length?'ok':'non disponibile';try{if(pathData.length)sessionStorage.setItem(key,JSON.stringify({ts:Date.now(),paths:pathData}))}catch(e){}renderDX()}
 async function loadIono(){if(!qth)return;try{const j=await fetchWithTimeout('https://skeds.sq3swg.com/api/v1/public/propagation',11000),p=(j.ionosondes||[]).filter(x=>num(x.mufF2)!==null&&num(x.lat)!==null&&num(x.lon)!==null);if(!p.length||!qth)return;const x=p.map(s=>({...s,d:Math.hypot((s.lat-qth.lat)*111,(s.lon-qth.lon)*76)})).sort((a,b)=>a.d-b.d)[0];ionMuf=x.d<1100?{muf:num(x.mufF2),name:x.name||x.code}:null;renderDX()}catch(e){}}
