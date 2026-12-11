@@ -103,7 +103,11 @@ body{height:100%;height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) aut
 
 .band{display:grid;grid-template-columns:1fr auto;gap:4px 6px}
 .band .timing{justify-self:end}
-.band .band-voice,.band small{grid-column:1/-1}
+.band .band-voice,.band small,.band .band-now{grid-column:1/-1}
+.band.in-window{background:#123134;border-color:#5de0d2}
+.band .band-now,#bands-now{color:#8df2df;font-weight:700}
+.band .band-now{font-size:12px}
+#bands-now{margin:0 0 10px}
 .band .band-voice{font-size:12px;line-height:1.35;color:#d5e4f3}
 .band small{margin-top:0}
 @media(max-width:360px){.bands{grid-template-columns:1fr}}
@@ -111,6 +115,7 @@ body{height:100%;height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) aut
 <p id="qth-status" class="sub" role="status">Rileva GPS o inserisci il locator.</p></div></section><h2>Quando provare la propagazione · prossime 24 ore</h2><section class="panel">
 
 <p id="dx-engine" class="dx-info" role="status">In attesa del QTH…</p>
+<p id="bands-now" role="status" hidden></p>
 <div id="bands" class="bands"></div>
 
 <div class="chart-wrap"><div id="chart-title" class="label">Tocca una banda per vedere l'andamento nelle prossime 24 ore</div><div class="prop-hour-area"><canvas id="prop-chart" tabindex="0" aria-label="Andamento orario della propagazione. Usa le frecce sinistra e destra per leggere i valori."></canvas><output id="prop-hour" aria-live="off" hidden></output></div><div class="chart-legend">Scala relativa 0–100. Se disponibili, i valori P.533 descrivono l'affidabilità modellata su un percorso, non la certezza di un QSO; altrimenti il grafico è una stima solare. Gli 11 m, quando P.533 è disponibile, sono interpolati fra 12 m e 10 m: E sporadico non previsto.</div></div>
@@ -288,6 +293,15 @@ function renderBandCard(name, windowInfo) {
   const method = document.createElement('small');
   method.textContent = windowInfo.method;
   card.append(method);
+
+  card.dataset.windowStart = windowInfo.start.getTime();
+  card.dataset.windowEnd = windowInfo.end.getTime();
+  const currentWindow = document.createElement('span');
+  currentWindow.className = 'band-now';
+  currentWindow.textContent = 'Da provare ora';
+  currentWindow.hidden = true;
+  card.append(currentWindow);
+
   if (selectedBand?.name === name) card.classList.add('selected');
   return card;
 }
@@ -312,10 +326,28 @@ function elev(lat,lon,date){const n=Math.floor((Date.UTC(date.getUTCFullYear(),d
 function scoreSun(mhz,z,date){const mid=midPoint(qth,{lat:z[2],lon:z[3]});const ss=[qth,mid,{lat:z[2],lon:z[3]}].map(p=>clamp((elev(p.lat,p.lon,date)+12)/44,0,1));const light=.4*ss[0]+.35*ss[1]+.25*ss[2],dark=1-light,sfi=num($('sfi').textContent),kp=kpAt(date);let s;if(mhz<=5.3)s=12+70*dark;else if(mhz<=7.5)s=24+53*dark;else if(mhz<=10.5)s=34+23*(1-Math.abs(light-.45))+10*dark;else if(mhz<=14.5)s=40+42*light;else if(mhz<=18.5)s=25+53*light;else s=12+64*light;if(sfi!==null&&mhz>=14)s+=clamp((sfi-110)*(mhz>=21?.19:.11),-18,19);if(kp!==null)s-=Math.max(0,kp-2)*(mhz<=10?8:6);return clamp(s,3,96)}
 function nextSlot(h,now){const d=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate(),h));if(d.getTime()+3*3600000<=now.getTime())d.setUTCDate(d.getUTCDate()+1);return d}
 function bestWindow(name,mhz,now){const r=rowsBand(name);if(r.length){r.sort((a,b)=>b.rel-a.rel);const x=r[0],start=nextSlot(x.hour,now);return {start,end:new Date(start.getTime()+3*3600000),zone:x.zone,method:'P.533'+(name==='11 m'?' int.':''),level:x.rel,model:true}}
-const start=new Date(Math.ceil(now.getTime()/3600000)*3600000);let best=null;for(const z of WX)for(let i=0;i<21;i++){let val=0;for(let j=0;j<3;j++)val+=scoreSun(mhz,z,new Date(start.getTime()+(i+j)*3600000));val/=3;if(!best||val>best.level)best={level:val,start:new Date(start.getTime()+i*3600000),end:new Date(start.getTime()+(i+3)*3600000),zone:z[0],method:'Stima solare',model:false}}return best}
+// Include three-hour windows already in progress, while keeping the forecast horizon.
+const hour = now.getTime()/3600000;
+const start = new Date((Math.floor(hour)-2)*3600000);
+const slots = 23 + Math.ceil(hour) - Math.floor(hour);
+let best=null;for(const z of WX)for(let i=0;i<slots;i++){let val=0;for(let j=0;j<3;j++)val+=scoreSun(mhz,z,new Date(start.getTime()+(i+j)*3600000));val/=3;if(!best||val>best.level)best={level:val,start:new Date(start.getTime()+i*3600000),end:new Date(start.getTime()+(i+3)*3600000),zone:z[0],method:'Stima solare',model:false}}return best}
 function scoreHourly(kp,mhz,date){const b=WB.find(x=>Math.abs(x[1]-mhz)<.25),r=b?rowsBand(b[0]):[];if(r.length){const h=date.getUTCHours()+date.getUTCMinutes()/60;const matches=r.filter(x=>Math.abs(x.hour-h)<1.5||Math.abs(x.hour+24-h)<1.5||Math.abs(x.hour-h-24)<1.5).map(x=>x.rel);if(matches.length)return Math.max(...matches)}return qth?Math.round(Math.max(...WX.map(z=>scoreSun(mhz,z,date)))):0}
+function refreshBandWindows(now) {
+ const summary = $('bands-now');
+ const cards = [...$('bands').querySelectorAll('.band')];
+ const active = [];
+ for (const card of cards) {
+  const inWindow = now >= Number(card.dataset.windowStart) && now < Number(card.dataset.windowEnd);
+  card.classList.toggle('in-window', inWindow);
+  card.querySelector('.band-now').hidden = !inWindow;
+  if (inWindow) active.push(card.querySelector('strong').textContent);
+ }
+ const message = active.length ? 'Da provare ora · ' + active.join(', ') : 'Nessuna fascia consigliata in corso';
+ summary.hidden = !cards.length;
+ if (summary.textContent !== message) summary.textContent = message;
+}
 function bands(sfi,kp){renderDX()}
-function renderDX(){const grid=$('bands'),tbody=$('dx-rows'),stat=$('dx-engine');if(!grid||!tbody||!stat)return;if(!qth){grid.textContent='Usa GPS o locator per gli orari personalizzati.';tbody.textContent='QTH necessario';stat.textContent='In attesa del QTH.';return}const now=new Date(),items=WB.map(([name,mhz])=>({name,mhz,w:bestWindow(name,mhz,now)}));grid.replaceChildren(...items.map(({name,w})=>renderBandCard(name,w)));tbody.replaceChildren(...items.map(({name,w})=>{const tr=document.createElement('tr');[name,hh(w.start)+'–'+hh(w.end),w.zone,w.method].forEach(t=>{const el=document.createElement('td');el.textContent=t;tr.append(el)});return tr}));const count=items.filter(x=>x.w.model).length;stat.textContent=count?('Fonte ITU-R P.533 tramite CQDX: '+count+'/10 bande. Gli altri orari sono stime solari.'):'Fasce indicative da QTH, sole e indici NOAA; '+(pathStatus==='caricamento'?'previsioni P.533 in caricamento.':'P.533 non disponibile sul browser o servizio non raggiungibile.');if(ionMuf)stat.textContent+=' MUF(3000) osservata: '+ionMuf.muf.toFixed(1)+' MHz a '+ionMuf.name+' (ora, non nelle prossime 24h).';if(selectedBand)drawChart()}
+function renderDX(){const grid=$('bands'),tbody=$('dx-rows'),stat=$('dx-engine');if(!grid||!tbody||!stat)return;if(!qth){$('bands-now').hidden=true;grid.textContent='Usa GPS o locator per gli orari personalizzati.';tbody.textContent='QTH necessario';stat.textContent='In attesa del QTH.';return}const now=new Date(),items=WB.map(([name,mhz])=>({name,mhz,w:bestWindow(name,mhz,now)}));grid.replaceChildren(...items.map(({name,w})=>renderBandCard(name,w)));refreshBandWindows(now);tbody.replaceChildren(...items.map(({name,w})=>{const tr=document.createElement('tr');[name,hh(w.start)+'–'+hh(w.end),w.zone,w.method].forEach(t=>{const el=document.createElement('td');el.textContent=t;tr.append(el)});return tr}));const count=items.filter(x=>x.w.model).length;stat.textContent=count?('Fonte ITU-R P.533 tramite CQDX: '+count+'/10 bande. Gli altri orari sono stime solari.'):'Fasce indicative da QTH, sole e indici NOAA; '+(pathStatus==='caricamento'?'previsioni P.533 in caricamento.':'P.533 non disponibile sul browser o servizio non raggiungibile.');if(ionMuf)stat.textContent+=' MUF(3000) osservata: '+ionMuf.muf.toFixed(1)+' MHz a '+ionMuf.name+' (ora, non nelle prossime 24h).';if(selectedBand)drawChart()}
 async function loadPaths(force=false){if(!qth)return;const locator=maiden(qth.lat,qth.lon).slice(0,4);if(!force&&locator===lastGrid&&Date.now()-modelFetchAt<45*60000)return;lastGrid=locator;modelFetchAt=Date.now();pathStatus='caricamento';pathData=[];renderDX();const key='hf_p533_'+locator;try{if(!force){const cache=JSON.parse(sessionStorage.getItem(key)||'null');if(cache?.ts&&Date.now()-cache.ts<3*3600000&&Array.isArray(cache.paths)){pathData=cache.paths;pathStatus='ok';renderDX();return}}}catch(e){}
 const tasks=WX.map(async z=>{const url='https://cqdx.io/api/v1/propagation/forecast?tx_grid='+locator+'&rx_grid='+z[1];const rows=readP533(await fetchWithTimeout(url,13000));if(!rows.length)throw Error('Risposta non riconosciuta');return {zone:z[0],rows}});const all=await Promise.allSettled(tasks);if(!qth||maiden(qth.lat,qth.lon).slice(0,4)!==locator)return;pathData=all.filter(x=>x.status==='fulfilled').map(x=>x.value);pathStatus=pathData.length?'ok':'non disponibile';try{if(pathData.length)sessionStorage.setItem(key,JSON.stringify({ts:Date.now(),paths:pathData}))}catch(e){}renderDX()}
 async function loadIono(){if(!qth)return;try{const j=await fetchWithTimeout('https://skeds.sq3swg.com/api/v1/public/propagation',11000),p=(j.ionosondes||[]).filter(x=>num(x.mufF2)!==null&&num(x.lat)!==null&&num(x.lon)!==null);if(!p.length||!qth)return;const x=p.map(s=>({...s,d:Math.hypot((s.lat-qth.lat)*111,(s.lon-qth.lon)*76)})).sort((a,b)=>a.d-b.d)[0];ionMuf=x.d<1100?{muf:num(x.mufF2),name:x.name||x.code}:null;renderDX()}catch(e){}}
@@ -1382,6 +1414,7 @@ function refreshClocks(){
  $('hf-utc').textContent=(utcDate===date?'':utcDate+' · ')+utcTimeFormat.format(now);
  $('hf-local').textContent=localTimeFormat.format(now);
  $('hf-utc').dateTime=$('hf-local').dateTime=now.toISOString();
+ refreshBandWindows(now);
 }
 refreshClocks();setInterval(refreshClocks,1000);
 function contactLocalTime(raw){
