@@ -4,7 +4,11 @@
 .qthbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.qthbar input{background:#101a2a;border:1px solid #3c6474;border-radius:9px;color:#eef6ff;padding:10px;width:135px}.dx-table{width:100%;border-collapse:collapse;font-size:13px}.dx-table th,.dx-table td{padding:10px 7px;border-bottom:1px solid #29364a;text-align:left}.dx-table th{color:var(--muted)}.dx-station-link{padding:0;border:0;background:transparent;color:#73d9f6;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:2px;cursor:pointer}.dx-station-link:hover,.dx-station-link:focus-visible{color:#a4f0ff}.dx-table td:first-child{font-weight:700}.dx-scroll{overflow-x:auto}.dx-info{color:var(--muted);font-size:12px;line-height:1.55}.dx-good{color:#66e3ad}.dx-fair{color:#f6c76a}.dx-poor{color:#fb8a87}
  .mobile-refresh{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:50;box-shadow:0 5px 22px #0009;background:#126077;border:1px solid #5de0d2;border-radius:999px;padding:13px 18px;font-size:15px}.mobile-refresh:disabled{opacity:.6}@media(min-width:800px){.mobile-refresh{display:none}} .band .timing{font-size:14px;font-weight:750;color:#5de0d2;white-space:nowrap}.band small{display:block;color:#9baec5;font-weight:400;font-size:10px;margin-top:5px}.bands{grid-template-columns:repeat(2,minmax(0,1fr))}.band{gap:10px;min-height:76px}.band strong{font-size:19px}.dx-info{line-height:1.6}@media(max-width:480px){.band{padding:10px}.band strong{font-size:17px}.band .timing{font-size:13px}} .wrap{padding-bottom:calc(108px + env(safe-area-inset-bottom))}.view{display:none}.view.active{display:block}.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:60;display:flex;justify-content:center;gap:3px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#101c2af2;border-top:1px solid #345065;backdrop-filter:blur(14px)}.nav-tab{background:transparent;border:0;border-radius:10px;min-width:0;flex:1;max-width:160px;padding:7px 3px;color:#9baec5;font-size:11px;display:flex;align-items:center;flex-direction:column;gap:4px}.nav-tab span{font-size:21px}.nav-tab.active{background:#1b3c4c;color:#7ff1df}.mobile-refresh{bottom:calc(82px + env(safe-area-inset-bottom))}.dx-filter.active{border-color:#5de0d2;background:#24586a}@media(min-width:800px){.mobile-refresh{display:block}}
 .dx-advanced{margin:12px 0 15px;padding:14px;border:1px solid #29364a;border-radius:12px;background:#101a2a}
-.dx-country-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dx-country-grid{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:start}
+#dx-swap-countries{margin-top:22px;padding:10px;font-size:18px;line-height:1.2}
+#dx-history,#dx-more{width:100%;margin-top:12px}
+#dx-history[aria-pressed="true"]{border-color:var(--cyan);background:#24586a}
+#dx-more[hidden]{display:none}
 .dx-country-field{display:flex;flex-direction:column;gap:6px;min-width:0}
 .dx-country-field label{font-size:13px;color:#9baec5}
 .dx-frequency-field{margin-bottom:12px}
@@ -33,7 +37,7 @@
 .dx-advanced-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:12px}
 .dx-advanced-footer button{padding:8px 12px;font-size:13px}
 #dx-results-count{font-size:13px;color:#b8ccdf}
-@media(max-width:480px){.dx-country-grid{grid-template-columns:1fr}.dx-advanced{padding:12px}}
+@media(max-width:480px){.dx-country-grid{grid-template-columns:1fr;gap:8px}#dx-swap-countries{margin-top:0;justify-self:center;padding:6px 18px}.dx-advanced{padding:12px}}
 
 /* Log QSO: interfaccia compatta, utilizzabile da telefono e desktop. */
 #view-log .log-panel{padding:14px}
@@ -122,7 +126,7 @@ body{height:100%;height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) aut
 
 <div class="chart-wrap"><div id="chart-title" class="label">Tocca una banda per vedere l'andamento nelle prossime 24 ore</div><div class="prop-hour-area"><canvas id="prop-chart" tabindex="0" aria-label="Andamento orario della propagazione. Usa le frecce sinistra e destra per leggere i valori."></canvas><output id="prop-hour" aria-live="off" hidden></output></div><div class="chart-legend">Scala relativa 0–100. Se disponibili, i valori P.533 descrivono l'affidabilità modellata su un percorso, non la certezza di un QSO; altrimenti il grafico è una stima solare. Gli 11 m, quando P.533 è disponibile, sono interpolati fra 12 m e 10 m: E sporadico non previsto.</div></div>
 <h2>Dettaglio finestre DX</h2><div class="dx-scroll"><table class="dx-table"><thead><tr><th>Banda</th><th>Orario HH:mm</th><th>Direzione di prova</th><th>Metodo</th></tr></thead><tbody id="dx-rows"><tr><td colspan="4">In attesa del QTH…</td></tr></tbody></table></div>
-<p class="dx-info">Il modello ITU-R P.533 (CQDX) è statistico e usa gli indici solari correnti, aggiornati dal servizio. Se non accessibile viene mostrata una fascia stimata da geometria giorno/notte e NOAA, senza attribuirle affidabilità misurata. Per aperture effettive: <a href="https://www.pskreporter.info/pskmap.html" target="_blank" rel="noopener">PSK Reporter</a>. Solo il locator a 4 caratteri è inviato al servizio di previsione; il GPS preciso resta nel browser.</p></section></section><section class="view" id="view-live"><h2>DX Live · frequenze da ascoltare</h2><section class="panel"><p>Spot reali letti direttamente da <a href="https://www.hamqth.com/" target="_blank" rel="noopener noreferrer">HamQTH.com</a> e <a href="https://skeds.sq3swg.com/api.html" target="_blank" rel="noopener noreferrer">SQ3SWG</a>, con dati GitHub di riserva. Frequenza, modo, nominativo e ora; nessuno spot simulato.</p><fieldset class="dx-band-filter"><legend>Bande</legend><div class="dx-band-options"><label><input type="checkbox" id="dx-band-all" checked> Tutte</label><label><input type="checkbox" class="dx-band-option" value="160"> 160 m</label><label><input type="checkbox" class="dx-band-option" value="80"> 80 m</label><label><input type="checkbox" class="dx-band-option" value="60"> 60 m</label><label><input type="checkbox" class="dx-band-option" value="40"> 40 m</label><label><input type="checkbox" class="dx-band-option" value="30"> 30 m</label><label><input type="checkbox" class="dx-band-option" value="20"> 20 m</label><label><input type="checkbox" class="dx-band-option" value="17"> 17 m</label><label><input type="checkbox" class="dx-band-option" value="15"> 15 m</label><label><input type="checkbox" class="dx-band-option" value="12"> 12 m</label><label><input type="checkbox" class="dx-band-option" value="10"> 10 m</label><label><input type="checkbox" class="dx-band-option" value="2"> 2 m</label></div></fieldset><div class="qthbar" id="dx-filter"><button type="button" class="dx-filter active" data-mode="all">Tutti</button><button type="button" class="dx-filter" data-mode="SSB">SSB</button><button type="button" class="dx-filter" data-mode="CW">CW</button><button type="button" class="dx-filter" data-mode="FT8">FT8</button></div><div class="dx-advanced" aria-label="Filtri avanzati DX Live"><div class="dx-country-field dx-frequency-field"><label for="dx-frequency">Frequenza (MHz)</label><input id="dx-frequency" type="text" inputmode="decimal" autocomplete="off" placeholder="Es. 7,150"></div><div class="dx-country-grid"><div class="dx-country-field"><label id="dx-tx-label" for="dx-tx-toggle">Nazione TX</label><div class="dx-country-combo" data-role="tx"><button type="button" class="dx-country-toggle" id="dx-tx-toggle" aria-haspopup="listbox" aria-expanded="false" aria-controls="dx-tx-items"><span>Tutte le nazioni</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="dx-country-menu" hidden><input type="search" class="dx-country-search" placeholder="Cerca nazione…" aria-label="Cerca nazione tx" autocomplete="off"><div class="dx-country-items" id="dx-tx-items" role="listbox" aria-label="Nazione TX"></div></div></div></div><div class="dx-country-field"><label id="dx-rx-label" for="dx-rx-toggle">Nazione RX</label><div class="dx-country-combo" data-role="rx"><button type="button" class="dx-country-toggle" id="dx-rx-toggle" aria-haspopup="listbox" aria-expanded="false" aria-controls="dx-rx-items"><span>Tutte le nazioni</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="dx-country-menu" hidden><input type="search" class="dx-country-search" placeholder="Cerca nazione…" aria-label="Cerca nazione rx" autocomplete="off"><div class="dx-country-items" id="dx-rx-items" role="listbox" aria-label="Nazione RX"></div></div></div></div></div><div class="dx-advanced-checks"><label><input type="checkbox" id="dx-only-qth"> Solo spot con QTH visibile</label><label><input type="checkbox" id="dx-only-possible"> Solo collegamenti stimati possibili (✓)</label></div><div class="dx-advanced-footer"><span id="dx-results-count" aria-live="polite">In attesa degli spot…</span><button type="button" id="dx-reset-filters">↻ Azzera filtri</button></div><p class="dx-info" style="margin:10px 0 0">Nazioni stimate dal prefisso radioamatoriale, non dalla posizione reale. I filtri sono combinabili.</p></div><p class="dx-info" id="spot-state" role="status">Gli spot automatici non sono ancora disponibili: nessuna frequenza attiva viene inventata.</p><div class="dx-scroll"><table class="dx-table"><thead><tr><th>Frequenza</th><th>Modo</th><th>TX</th><th>RX</th><th>QTH spot</th><th>Possibile</th><th>Ora</th></tr></thead><tbody id="spot-rows"><tr><td colspan="7">Nessuno spot verificato disponibile.</td></tr></tbody></table></div><div class="links"><a href="https://www.dxwatch.com/" target="_blank" rel="noopener">DXWatch · cluster</a><a href="https://www.pskreporter.info/pskmap.html" target="_blank" rel="noopener">PSK Reporter · modi digitali</a></div><p class="dx-info">QTH spot: locator indicati nel commento del collegamento. ✓ = stima solare indicativa favorevole verso almeno uno dei due estremi, NON collegamento garantito. — = dati mancanti o stima non favorevole. I locator non sono sempre disponibili. TX = stazione segnalata in trasmissione; RX = stazione che ha pubblicato lo spot. La ricezione dal tuo QTH non è garantita. I 2 m ricevono spot DX cluster pubblici dalla fonte SQ3SWG.</p></section></section><section class="view" id="view-data"><h2>Previsione geomagnetica · prossime 24 ore</h2><section class="panel"><div id="forecast" class="forecast-grid"><span class="sub">Caricamento previsione NOAA…</span></div><div id="forecast-source" class="sub" style="margin-top:12px"></div></section><h2>Indici in tempo reale</h2><section class="grid"><article class="card"><div class="label">Solar Flux · SFI</div><div class="value" id="sfi">—</div><div class="unit">sfu · flusso 10,7 cm</div></article><article class="card"><div class="label">Indice planetario Kp</div><div class="value" id="kp">—</div><div class="unit" id="kpdesc">Attività geomagnetica</div></article><article class="card"><div class="label">Sunspot Number · SSN</div><div class="value" id="ssn">—</div><div class="unit">Macchie solari</div></article><article class="card"><div class="label">Indice A</div><div class="value" id="a">—</div><div class="unit">Attività geomagnetica giornaliera</div></article></section><section class="panel"><h2 style="margin-top:0">Dettagli e fonti</h2><div id="sources" class="sub">In attesa dei dati…</div><div class="links"><a href="https://www.spaceweather.gov/" target="_blank" rel="noopener">NOAA Space Weather</a><a href="https://www.swpc.noaa.gov/" target="_blank" rel="noopener">NOAA Solar Cycle</a><a href="https://www.pskreporter.info/pskmap.html" target="_blank" rel="noopener">PSK Reporter · aperture osservate</a></div></section></section><section class="view" id="view-log"><h2>Log QSO · registro collegamenti</h2>
+<p class="dx-info">Il modello ITU-R P.533 (CQDX) è statistico e usa gli indici solari correnti, aggiornati dal servizio. Se non accessibile viene mostrata una fascia stimata da geometria giorno/notte e NOAA, senza attribuirle affidabilità misurata. Per aperture effettive: <a href="https://www.pskreporter.info/pskmap.html" target="_blank" rel="noopener">PSK Reporter</a>. Solo il locator a 4 caratteri è inviato al servizio di previsione; il GPS preciso resta nel browser.</p></section></section><section class="view" id="view-live"><h2>DX Live · frequenze da ascoltare</h2><section class="panel"><p>Spot reali letti direttamente da <a href="https://www.hamqth.com/" target="_blank" rel="noopener noreferrer">HamQTH.com</a> e <a href="https://skeds.sq3swg.com/api.html" target="_blank" rel="noopener noreferrer">SQ3SWG</a>, con dati GitHub di riserva. Frequenza, modo, nominativo e ora; nessuno spot simulato.</p><fieldset class="dx-band-filter"><legend>Bande</legend><div class="dx-band-options"><label><input type="checkbox" id="dx-band-all" checked> Tutte</label><label><input type="checkbox" class="dx-band-option" value="160"> 160 m</label><label><input type="checkbox" class="dx-band-option" value="80"> 80 m</label><label><input type="checkbox" class="dx-band-option" value="60"> 60 m</label><label><input type="checkbox" class="dx-band-option" value="40"> 40 m</label><label><input type="checkbox" class="dx-band-option" value="30"> 30 m</label><label><input type="checkbox" class="dx-band-option" value="20"> 20 m</label><label><input type="checkbox" class="dx-band-option" value="17"> 17 m</label><label><input type="checkbox" class="dx-band-option" value="15"> 15 m</label><label><input type="checkbox" class="dx-band-option" value="12"> 12 m</label><label><input type="checkbox" class="dx-band-option" value="10"> 10 m</label><label><input type="checkbox" class="dx-band-option" value="2"> 2 m</label></div></fieldset><div class="qthbar" id="dx-filter"><button type="button" class="dx-filter active" data-mode="all">Tutti</button><button type="button" class="dx-filter" data-mode="SSB">SSB</button><button type="button" class="dx-filter" data-mode="CW">CW</button><button type="button" class="dx-filter" data-mode="FT8">FT8</button></div><div class="dx-advanced" aria-label="Filtri avanzati DX Live"><div class="dx-country-field dx-frequency-field"><label for="dx-frequency">Frequenza (MHz)</label><input id="dx-frequency" type="text" inputmode="decimal" autocomplete="off" placeholder="Es. 7,150"></div><div class="dx-country-grid"><div class="dx-country-field"><label id="dx-tx-label" for="dx-tx-toggle">Nazione TX</label><div class="dx-country-combo" data-role="tx"><button type="button" class="dx-country-toggle" id="dx-tx-toggle" aria-haspopup="listbox" aria-expanded="false" aria-controls="dx-tx-items"><span>Tutte le nazioni</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="dx-country-menu" hidden><input type="search" class="dx-country-search" placeholder="Cerca nazione…" aria-label="Cerca nazione tx" autocomplete="off"><div class="dx-country-items" id="dx-tx-items" role="listbox" aria-label="Nazione TX"></div></div></div></div><button type="button" id="dx-swap-countries" aria-label="Scambia nazioni TX e RX" title="Scambia TX e RX">⇄</button><div class="dx-country-field"><label id="dx-rx-label" for="dx-rx-toggle">Nazione RX</label><div class="dx-country-combo" data-role="rx"><button type="button" class="dx-country-toggle" id="dx-rx-toggle" aria-haspopup="listbox" aria-expanded="false" aria-controls="dx-rx-items"><span>Tutte le nazioni</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="dx-country-menu" hidden><input type="search" class="dx-country-search" placeholder="Cerca nazione…" aria-label="Cerca nazione rx" autocomplete="off"><div class="dx-country-items" id="dx-rx-items" role="listbox" aria-label="Nazione RX"></div></div></div></div></div><button type="button" id="dx-history" aria-pressed="false">Ultime 24 ore</button><div class="dx-advanced-checks"><label><input type="checkbox" id="dx-only-qth"> Solo spot con QTH visibile</label><label><input type="checkbox" id="dx-only-possible"> Solo collegamenti stimati possibili (✓)</label></div><div class="dx-advanced-footer"><span id="dx-results-count" aria-live="polite">In attesa degli spot…</span><button type="button" id="dx-reset-filters">↻ Azzera filtri</button></div><p class="dx-info" style="margin:10px 0 0">Nazioni stimate dal prefisso radioamatoriale, non dalla posizione reale. I filtri sono combinabili.</p></div><p class="dx-info" id="spot-state" role="status">Gli spot automatici non sono ancora disponibili: nessuna frequenza attiva viene inventata.</p><div class="dx-scroll"><table class="dx-table"><thead><tr><th>Frequenza</th><th>Modo</th><th>TX</th><th>RX</th><th>QTH spot</th><th>Possibile</th><th>Ora</th></tr></thead><tbody id="spot-rows"><tr><td colspan="7">Nessuno spot verificato disponibile.</td></tr></tbody></table></div><button type="button" id="dx-more" hidden>Mostra altri 100 spot</button><div class="links"><a href="https://www.dxwatch.com/" target="_blank" rel="noopener">DXWatch · cluster</a><a href="https://www.pskreporter.info/pskmap.html" target="_blank" rel="noopener">PSK Reporter · modi digitali</a></div><p class="dx-info">QTH spot: locator indicati nel commento del collegamento. ✓ = stima solare indicativa favorevole verso almeno uno dei due estremi, NON collegamento garantito. — = dati mancanti o stima non favorevole. I locator non sono sempre disponibili. TX = stazione segnalata in trasmissione; RX = stazione che ha pubblicato lo spot. La ricezione dal tuo QTH non è garantita. I 2 m ricevono spot DX cluster pubblici dalla fonte SQ3SWG.</p></section></section><section class="view" id="view-data"><h2>Previsione geomagnetica · prossime 24 ore</h2><section class="panel"><div id="forecast" class="forecast-grid"><span class="sub">Caricamento previsione NOAA…</span></div><div id="forecast-source" class="sub" style="margin-top:12px"></div></section><h2>Indici in tempo reale</h2><section class="grid"><article class="card"><div class="label">Solar Flux · SFI</div><div class="value" id="sfi">—</div><div class="unit">sfu · flusso 10,7 cm</div></article><article class="card"><div class="label">Indice planetario Kp</div><div class="value" id="kp">—</div><div class="unit" id="kpdesc">Attività geomagnetica</div></article><article class="card"><div class="label">Sunspot Number · SSN</div><div class="value" id="ssn">—</div><div class="unit">Macchie solari</div></article><article class="card"><div class="label">Indice A</div><div class="value" id="a">—</div><div class="unit">Attività geomagnetica giornaliera</div></article></section><section class="panel"><h2 style="margin-top:0">Dettagli e fonti</h2><div id="sources" class="sub">In attesa dei dati…</div><div class="links"><a href="https://www.spaceweather.gov/" target="_blank" rel="noopener">NOAA Space Weather</a><a href="https://www.swpc.noaa.gov/" target="_blank" rel="noopener">NOAA Solar Cycle</a><a href="https://www.pskreporter.info/pskmap.html" target="_blank" rel="noopener">PSK Reporter · aperture osservate</a></div></section></section><section class="view" id="view-log"><h2>Log QSO · registro collegamenti</h2>
 <section class="panel log-panel"><div class="log-heading" id="log-form-heading">📻 Nuovo QSO</div>
 <p id="log-repeater-summary" class="log-hint" role="status" hidden></p>
 <div class="log-fields three"><div class="log-call"><label for="log-call">Nominativo *</label><div class="log-call-search"><input id="log-call" placeholder="Es. W1AW" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="search" style="text-transform:uppercase;font-weight:700"><button type="button" id="log-find-operator" aria-controls="log-callbook-status">Cerca operatore</button></div></div>
@@ -176,7 +180,7 @@ function fetchJson(url){return fetchWithTimeout(url,12000,{cache:'no-store'})}
 function latest(data, field){if(!Array.isArray(data))return null;return [...data].reverse().find(x=>x&&typeof x==='object'&&!Array.isArray(x)&&num(x[field])!==null)||null}
 let forecastRows=[],selectedBand=null;
 // Geolocalizzazione: nessuna coordinata viene inviata a servizi esterni dal codice DX.
-let liveSpots=[],liveMode='all';
+let liveSpots=[],liveMode='all',liveHistory=false,liveLoadSerial=0,liveResultLimit=100;
 const dxBandRanges={'160':[1.8,2.0],'80':[3.5,4.0],'60':[5.25,5.45],'40':[7.0,7.3],'30':[10.1,10.15],'20':[14.0,14.35],'17':[18.068,18.168],'15':[21.0,21.45],'12':[24.89,24.99],'10':[28.0,29.7],'2':[144,146]};
 let qth=null;
 function maiden(lat,lon){lon=Math.min(179.999999,Math.max(-180,lon))+180;lat=Math.min(89.999999,Math.max(-90,lat))+90;let a=Math.floor(lon/20),b=Math.floor(lat/10);lon%=20;lat%=10;let c=Math.floor(lon/2),d=Math.floor(lat);lon%=2;lat%=1;let e=Math.floor(lon*12),f=Math.floor(lat*24);return String.fromCharCode(65+a,65+b)+c+d+String.fromCharCode(65+e,65+f)}
@@ -576,13 +580,14 @@ function renderLive(){
   if(onlyPossible&&prop.label!=='✓')continue;
   matched.push({spot,locators,prop});
  }
- const count=matched.length,limit=100;
+ const count=matched.length,limit=liveResultLimit;
+ $('dx-more').hidden=count<=limit;
  $('dx-results-count').textContent=count+' spot su '+liveSpots.length+
   (count>limit?' · mostrati i primi '+limit:'')+
   (onlyPossible&&!qth?' · imposta il QTH nella scheda HF':'');
  rows.replaceChildren(...matched.slice(0,limit).map(({spot:x,locators,prop})=>{
   const tr=document.createElement('tr');
-  const cells=[Number(x.frequency_mhz).toFixed(4)+' MHz',x.mode||'Non indicato',x.dx||'—',x.spotter||'—',dxQthDisplay(x,locators),prop.label,new Date(x.timestamp).toLocaleString('it-IT',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Rome'})];
+  const cells=[Number(x.frequency_mhz).toFixed(4)+' MHz',x.mode||'Non indicato',x.dx||'—',x.spotter||'—',dxQthDisplay(x,locators),prop.label,new Date(x.timestamp).toLocaleString('it-IT',{...(liveHistory?{day:'2-digit',month:'2-digit'}:{}),hour:'2-digit',minute:'2-digit',timeZone:'Europe/Rome'})];
   cells.forEach((value,i)=>{
    const td=document.createElement('td');
    if(i===2||i===3){
@@ -610,7 +615,7 @@ const liveSources=[
  {name:'SQ3SWG HF',url:'https://skeds.sq3swg.com/api/v1/public/spots?band=hf&limit=200'},
  {name:'SQ3SWG 2 m',url:'https://skeds.sq3swg.com/api/v1/public/spots?band=144&limit=200'}
 ];
-const liveMaxAgeMs=2*60*60*1000;
+const liveMaxAgeMs=2*60*60*1000,liveHistoryAgeMs=24*60*60*1000;
 async function fetchLiveJSON(url){
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
  try{
@@ -619,12 +624,12 @@ async function fetchLiveJSON(url){
   return await response.json();
  }finally{clearTimeout(timer)}
 }
-function normalizeLiveSpot(row,source,now){
+function normalizeLiveSpot(row,source,now,maxAge=liveMaxAgeMs){
  if(!row||typeof row!=='object')return null;
  const mhz=Number(source==='HamQTH'?row.freq:row.freqKHz)/1000;
  const time=new Date(row.time),age=now-time.getTime();
  const dx=String((source==='HamQTH'?row.dxcall:row.dx)||'').trim().slice(0,28);
- if(!Number.isFinite(mhz)||!((mhz>=1.8&&mhz<=30)||(mhz>=144&&mhz<=146))||!Number.isFinite(age)||age< -300000||age>liveMaxAgeMs||dx.length<2)return null;
+ if(!Number.isFinite(mhz)||!((mhz>=1.8&&mhz<=30)||(mhz>=144&&mhz<=146))||!Number.isFinite(age)||age< -300000||age>maxAge||dx.length<2)return null;
  const comment=String(row.comment||'').trim().slice(0,110);
  const rawMode=String(row.mode||'').trim().toUpperCase();
  const modeMatch=comment.toUpperCase().match(/\b(FT8|FT4|RTTY|PSK31|CW|SSB|USB|LSB|AM)\b/);
@@ -636,53 +641,84 @@ function normalizeLiveSpot(row,source,now){
   utc:time.toISOString().slice(11,16).replace(':',''),
   comment,source,timestamp:time.toISOString().slice(0,19)+'Z'};
 }
-function recentLiveSpots(spots,now){
+function recentLiveSpots(spots,now,maxAge=liveMaxAgeMs){
  return (Array.isArray(spots)?spots:[]).filter(x=>{
   const age=now-new Date(x.timestamp).getTime();
-  return Number.isFinite(age)&&age>= -300000&&age<=liveMaxAgeMs;
+  return Number.isFinite(age)&&age>= -300000&&age<=maxAge;
  });
 }
 async function loadLive(){
- const now=Date.now();
+ const serial=++liveLoadSerial,now=Date.now(),history=liveHistory;
+ const maxAge=history?liveHistoryAgeMs:liveMaxAgeMs;
+ const sources=liveSources.map(source=>history&&source.name!=='HamQTH'
+  ?{...source,url:source.url.replace('limit=200','hours=24&limit=3000')}:source);
  const results=await Promise.allSettled([
-  ...liveSources.map(x=>fetchLiveJSON(x.url)),
+  ...sources.map(x=>fetchLiveJSON(x.url)),
   fetchLiveJSON('data/dx-spots.json?t='+now)
  ]);
+ if(serial!==liveLoadSerial)return;
  const unique=new Map(),ok=[],failed=[];
- for(let i=0;i<liveSources.length;i++){
-  const result=results[i],source=liveSources[i].name;
-  if(result.status!=='fulfilled'||!Array.isArray(result.value?.spots)){
-   failed.push(source);
-   continue;
-  }
+ const key=spot=>[spot.dx,spot.frequency_mhz,spot.timestamp,spot.spotter].join('|');
+ const backup=results[sources.length];
+ const data=backup.status==='fulfilled'&&Array.isArray(backup.value?.spots)?backup.value:null;
+ for(let i=0;i<sources.length;i++){
+  const result=results[i],source=sources[i].name;
+  if(result.status!=='fulfilled'||!Array.isArray(result.value?.spots)){failed.push(source);continue}
   ok.push(source);
   for(const row of result.value.spots){
-   const spot=normalizeLiveSpot(row,source,now);
-   if(!spot)continue;
-   const key=[spot.dx,spot.frequency_mhz,spot.timestamp,spot.spotter].join('|');
-   unique.set(key,spot);
+   const spot=normalizeLiveSpot(row,source,now,maxAge);
+   if(spot)unique.set(key(spot),spot);
   }
  }
+ if(data&&(history||!ok.length)){
+  for(const spot of recentLiveSpots(data.spots,now,maxAge)){
+   if(!unique.has(key(spot)))unique.set(key(spot),spot);
+  }
+ }
+ liveSpots=[...unique.values()].sort((a,b)=>b.timestamp.localeCompare(a.timestamp));
+ if(!history)liveSpots=liveSpots.slice(0,250);
+ const period=history?'ultime 24 ore':'spot recenti';
+ const oldest=liveSpots.at(-1);
+ const archiveNote=history?' · storico disponibile'+(oldest?' dal '+new Date(oldest.timestamp).toLocaleString('it-IT',{timeZone:'Europe/Rome'}):'')+' · massimo 3000 spot per banda da SQ3SWG':'';
  if(ok.length){
-  liveSpots=[...unique.values()].sort((a,b)=>b.timestamp.localeCompare(a.timestamp)).slice(0,250);
-  $('spot-state').textContent='Cluster: '+liveSpots.length+' spot recenti · fonti dirette: '+ok.join(', ')+
-   (failed.length?' · non raggiungibili: '+failed.join(', '):'')+
+  $('spot-state').textContent='Cluster: '+liveSpots.length+' ('+period+') · fonti dirette: '+ok.join(', ')+
+   (failed.length?' · non raggiungibili: '+failed.join(', '):'')+archiveNote+
    ' · ultimo controllo '+new Date(now).toLocaleString('it-IT',{timeZone:'Europe/Rome'})+
    ' · aggiornamento ogni 5 minuti. Gli spot non garantiscono ricezione dal tuo QTH.';
- }else if(results[2].status==='fulfilled'&&Array.isArray(results[2].value?.spots)){
-  const data=results[2].value,checked=new Date(data.checked_at),age=now-checked.getTime();
-  liveSpots=recentLiveSpots(data.spots,now);
-  $('spot-state').textContent='Fonti DX dirette non raggiungibili · dati di riserva GitHub'+
+ }else if(data){
+  const checked=new Date(data.checked_at),age=now-checked.getTime();
+  $('spot-state').textContent='Fonti DX dirette non raggiungibili · dati di riserva GitHub · '+liveSpots.length+' ('+period+')'+archiveNote+
    ' · ultimo controllo server '+(Number.isNaN(checked.getTime())?'sconosciuto':checked.toLocaleString('it-IT',{timeZone:'Europe/Rome'}))+
    (age>1200000?' · ATTENZIONE: dati non aggiornati':' · dati recenti')+
    ' · nuovo tentativo tra 5 minuti.';
  }else{
-  liveSpots=[];
   $('spot-state').textContent='DX Live non disponibile: fonti dirette e dati di riserva non raggiungibili. Nuovo tentativo tra 5 minuti.';
  }
  refreshDxCountryOptions();
  renderLive();
 }
+function dxSetHistory(enabled){
+ liveHistory=enabled;
+ liveResultLimit=100;
+ $('dx-history').setAttribute('aria-pressed',String(enabled));
+ $('dx-history').textContent=enabled?'24 ore attive · torna agli spot recenti':'Ultime 24 ore';
+ $('spot-state').textContent=enabled?'Caricamento storico delle ultime 24 ore…':'Caricamento spot recenti…';
+ if(!enabled){liveSpots=recentLiveSpots(liveSpots,Date.now()).slice(0,250);refreshDxCountryOptions()}
+ renderLive();
+ loadLive();
+}
+$('dx-history').addEventListener('click',()=>dxSetHistory(!liveHistory));
+$('dx-swap-countries').addEventListener('click',()=>{
+ [dxCountrySelections.tx,dxCountrySelections.rx]=[dxCountrySelections.rx,dxCountrySelections.tx];
+ dxCountryCombos.forEach(combo=>{
+  combo.querySelector('.dx-country-toggle span').textContent=dxCountrySelections[combo.dataset.role]||'Tutte le nazioni';
+  combo.querySelector('.dx-country-search').value='';
+ });
+ dxCloseCountryMenus();
+ liveResultLimit=100;
+ renderLive();
+});
+$('dx-more').addEventListener('click',()=>{liveResultLimit+=100;renderLive()});
 document.querySelectorAll('.dx-filter').forEach(b=>b.addEventListener('click',()=>{liveMode=b.dataset.mode;document.querySelectorAll('.dx-filter').forEach(x=>x.classList.toggle('active',x===b));renderLive()}));
 dxCountryCombos.forEach(combo=>{
  const toggle=combo.querySelector('.dx-country-toggle'),menu=combo.querySelector('.dx-country-menu');
@@ -724,10 +760,11 @@ $('dx-reset-filters').addEventListener('click',()=>{
  dxCountryCombos.forEach(combo=>{combo.querySelector('.dx-country-toggle span').textContent='Tutte le nazioni';combo.querySelector('.dx-country-search').value=''});
  dxCloseCountryMenus();
  $('dx-frequency').value='';
+ liveResultLimit=100;
  $('dx-only-qth').checked=false;$('dx-only-possible').checked=false;
  dxBandAll.checked=true;dxBandChoices.forEach(x=>x.checked=false);liveMode='all';
  document.querySelectorAll('.dx-filter').forEach(b=>b.classList.toggle('active',b.dataset.mode==='all'));
- renderLive();
+ if(liveHistory)dxSetHistory(false);else renderLive();
 });
 
 /* Log QSO locale. Solo il GPS richiesto dall’utente invia coordinate a OpenStreetMap per ricavare il comune. */
