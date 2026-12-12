@@ -9,10 +9,11 @@ from pathlib import Path
 
 OUTPUT = Path("data/dx-spots.json")
 UTC = dt.timezone.utc
-MAX_AGE = dt.timedelta(hours=2)
+MAX_AGE = dt.timedelta(hours=24)
 SOURCES = (
     ("HamQTH", "https://www.hamqth.com/api/v2/spots?limit=200"),
-    ("SQ3SWG", "https://skeds.sq3swg.com/api/v1/public/spots?band=hf&limit=200"),
+    ("SQ3SWG", "https://skeds.sq3swg.com/api/v1/public/spots?band=hf&hours=24&limit=3000"),
+    ("SQ3SWG 2 m", "https://skeds.sq3swg.com/api/v1/public/spots?band=144&hours=24&limit=3000"),
 )
 MODES = ("FT8", "FT4", "RTTY", "PSK31", "CW", "SSB", "USB", "LSB", "AM")
 
@@ -51,10 +52,10 @@ def normalize(row, source, now):
             frequency = row.get("freqKHz")
             dx = row.get("dx")
             when = row.get("time")
-            mode = None
+            mode = row.get("mode")
         t = parse_time(when)
         mhz = float(frequency) / 1000
-        if not t or not math.isfinite(mhz) or not 1.8 <= mhz <= 30:
+        if not t or not math.isfinite(mhz) or not (1.8 <= mhz <= 30 or 144 <= mhz <= 146):
             return None
         if not dt.timedelta(minutes=-5) <= now - t <= MAX_AGE:
             return None
@@ -127,7 +128,7 @@ def main():
         "new_spots": len(incoming),
         "sources_ok": successful_sources,
         "errors": errors,
-        "spots": sorted(unique.values(), key=lambda item: item["timestamp"], reverse=True)[:250],
+        "spots": sorted(unique.values(), key=lambda item: item["timestamp"], reverse=True),
     }
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
