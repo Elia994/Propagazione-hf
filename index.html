@@ -118,6 +118,12 @@ body{height:100%;height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) aut
 .bands-window-status:not(:has(> p:not([hidden]))){margin:0}
 #bands-now,#bands-next{margin:0}
 #bands-next{color:#d5e4f3}
+#dx-rows td{vertical-align:top}
+.dx-extra-windows{margin-top:5px;font-size:12px;color:#9baec5}
+.dx-extra-windows summary{cursor:pointer;color:#73d9f6;white-space:nowrap}
+.dx-extra-windows ul{margin:5px 0 0;padding-left:16px;min-width:145px}
+.dx-extra-windows li{margin:3px 0;line-height:1.35}
+
 .band .band-voice{font-size:12px;line-height:1.35;color:#d5e4f3}
 .band small{margin-top:0}
 @media(max-width:360px){.bands{grid-template-columns:1fr}}
@@ -458,7 +464,7 @@ function refreshBandWindows(now){
   let label,detail;
   if(display){
    label=slotLabel(display,now);
-   detail=display.zone+' · '+Math.round(display.level)+'% P.533'+(windows.length>1?' · +'+(windows.length-1)+' altre fasce':'');
+   detail=display.zone+' · '+Math.round(display.level)+'% P.533'+(windows.length>1?' · +'+(windows.length-1)+' fasce nelle 24h':'');
   }else if(item.w.hasRows){label='Nessuna fascia ≥50%';detail='P.533 · '+(activePathCount()<WX.length?'copertura parziale':'percorsi considerati');}
   else if(item.w.fallback){label=slotLabel(item.w.fallback,now);detail='Solo stima solare · '+item.w.fallback.zone;}
   else{label='—';detail='Dati non disponibili';}
@@ -482,20 +488,39 @@ function refreshBandWindows(now){
  if(nextSummary.textContent!==nextMessage)nextSummary.textContent=nextMessage;
 }
 function bands(sfi,kp){renderDX()}
+function renderDXCompactRows(tbody,items,now){
+ const expanded=new Set([...tbody.querySelectorAll('details[data-band][open]')].map(e=>e.dataset.band));
+ tbody.replaceChildren();
+ for(const {name,w} of items){
+  const tr=document.createElement('tr');
+  const add=parts=>parts.forEach(t=>{const el=document.createElement('td');el.textContent=t;tr.append(el)});
+  const windows=w.windows.filter(x=>x.end.getTime()>now.getTime());
+  if(windows.length){
+   const primary=windows[0];
+   add([name,slotLabel(primary,now),primary.zone,Math.round(primary.level)+'% · '+(primary.level>=70?'favorevole':'da provare')+' · P.533']);
+   if(windows.length>1){
+    const details=document.createElement('details');details.className='dx-extra-windows';details.dataset.band=name;details.open=expanded.has(name);
+    const summary=document.createElement('summary');summary.textContent=windows.length===2?'Altra fascia':'Altre '+(windows.length-1)+' fasce';
+    const list=document.createElement('ul');
+    for(const x of windows.slice(1)){
+     const li=document.createElement('li');li.textContent=slotLabel(x,now)+' · '+x.zone+' · '+Math.round(x.level)+'%';list.append(li);
+    }
+    details.append(summary,list);tr.children[1].append(details);
+   }
+  }else if(w.hasRows)add([name,'Nessuna fascia ≥50%','—','P.533']);
+  else if(w.fallback)add([name,slotLabel(w.fallback,now),w.fallback.zone,'Stima solare · non verificata']);
+  else add([name,'—','—','Dati non disponibili']);
+  tbody.append(tr);
+ }
+}
 function renderDX(){
  const grid=$('bands'),tbody=$('dx-rows'),stat=$('dx-engine');if(!grid||!tbody||!stat)return;
  if(!qth){bandWindowItems=[];$('bands-now').hidden=true;$('bands-next').hidden=true;grid.textContent='Usa GPS o locator per gli orari personalizzati.';tbody.textContent='QTH necessario';stat.textContent='In attesa del QTH.';return}
  const now=new Date(),items=WB.map(([name,mhz])=>({name,mhz,w:bestWindow(name,mhz,now)}));
  for(const item of items)item.card=renderBandCard(item.name,item.w);
  bandWindowItems=items;grid.replaceChildren(...items.map(x=>x.card));refreshBandWindows(now);
- tbody.replaceChildren();
- for(const {name,w} of items){
-  const add=parts=>{const tr=document.createElement('tr');parts.forEach(t=>{const el=document.createElement('td');el.textContent=t;tr.append(el)});tbody.append(tr)};
-  if(w.windows.length)for(const x of w.windows)add([name,slotLabel(x,now),x.zone,Math.round(x.level)+'% · '+(x.level>=70?'favorevole':'da provare')+' · P.533']);
-  else if(w.hasRows)add([name,'Nessuna fascia ≥50%','—','P.533']);
-  else if(w.fallback)add([name,slotLabel(w.fallback,now),w.fallback.zone,'Stima solare · non verificata']);
-  else add([name,'—','—','Dati non disponibili']);
- }
+ // Una sola riga per banda: stessa fascia della tessera sopra, altre finestre su richiesta.
+ renderDXCompactRows(tbody,items,now);
  const n=activePathCount();
  stat.textContent=(n?'P.533 / CQDX: '+n+'/'+WX.length+' direzioni rappresentative'+(n<WX.length?' · copertura parziale':''):'P.533 non disponibile')+(pathStatus==='caricamento'?' · acquisizione progressiva in corso.':'.')+' Orari italiani; soglia ≥50%, non certezza di QSO.';
  if(ionMuf)stat.textContent+=' MUF(3000) osservata: '+ionMuf.muf.toFixed(1)+' MHz a '+ionMuf.name+' (ora, non nelle prossime 24h).';
