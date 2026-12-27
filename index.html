@@ -441,7 +441,7 @@ function renderDX(){
 }
 function delayModel(ms){return new Promise(resolve=>setTimeout(resolve,ms))}
 async function requestForecast(url){
- const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),45000);
  try{
   const response=await fetch(url,{signal:controller.signal});
   if(!response.ok){
