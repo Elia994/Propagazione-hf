@@ -222,14 +222,23 @@ function showChartHour(index){
  chartHourIndex=Math.max(0,Math.min(points.length-1,index));
  const point=points[chartHourIndex];
  hourLabel.textContent=hh(point.d)+' · '+(point.q===null?'dato assente':Math.round(point.q)+(chartHours.model?'% P.533':'/100 stima'));
- hourLabel.style.left=(left+span*chartHourIndex/(points.length-1))*100+'%';
+ hourLabel.style.left=(left+span*point.fraction)*100+'%';
  hourLabel.hidden=false;
 }
 function pointAtChartEvent(event){
  if(!chartHours)return;
  const rect=hourCanvas.getBoundingClientRect();
- const fraction=((event.clientX-rect.left)/rect.width-chartHours.left)/chartHours.span;
- showChartHour(Math.round(fraction*(chartHours.points.length-1)));
+ const fraction=Math.max(0,Math.min(1,((event.clientX-rect.left)/rect.width-chartHours.left)/chartHours.span));
+ const points=chartHours.points;
+ // P.533 values apply throughout the UTC three-hour slot. A pointer
+ // within a step selects its start; solar estimates use the nearest sample.
+ let index=0;
+ if(chartHours.model){
+  while(index+1<points.length&&points[index+1].fraction<=fraction+1e-10)index++;
+ }else{
+  for(let i=1;i<points.length;i++)if(Math.abs(points[i].fraction-fraction)<Math.abs(points[index].fraction-fraction))index=i;
+ }
+ showChartHour(index);
 }
 hourCanvas.addEventListener('pointermove',pointAtChartEvent);
 hourCanvas.addEventListener('pointerdown',pointAtChartEvent);
@@ -240,7 +249,60 @@ hourCanvas.addEventListener('keydown',event=>{
  event.preventDefault();
  showChartHour(hourLabel.hidden?0:chartHourIndex+(event.key==='ArrowRight'?1:-1));
 });
-function drawChart(){const c=$('prop-chart');if(!c)return;chartHours=null;$('prop-hour').hidden=true;const ctx=c.getContext('2d'),rect=c.getBoundingClientRect(),dpr=window.devicePixelRatio||1;c.width=Math.max(300,rect.width*dpr);c.height=245*dpr;ctx.scale(dpr,dpr);const w=c.width/dpr,h=245;ctx.clearRect(0,0,w,h);ctx.font='11px system-ui';ctx.strokeStyle='#29364a';ctx.fillStyle='#9baec5';ctx.lineWidth=1;const L=34,R=8,T=15,B=26,gw=w-L-R,gh=h-T-B;for(let v=0;v<=100;v+=25){let y=T+gh*(1-v/100);ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(w-R,y);ctx.stroke();ctx.fillText(String(v),4,y+4)}if(!selectedBand||!qth){ctx.fillStyle='#9baec5';ctx.fillText('Seleziona una banda HF',L+8,T+gh/2);return}const forecasts=forecastRows.map(x=>({t:new Date(x.time_tag+'Z').getTime(),k:num(x.kp)})),points=[],now=Date.now();for(let i=0;i<=24;i++){const d=new Date(now+i*3600000);let kp=forecasts[0]?.k??2,before=forecasts.filter(x=>x.t<=d.getTime()).at(-1),after=forecasts.find(x=>x.t>=d.getTime());if(before&&after&&after.t>before.t)kp=before.k+(after.k-before.k)*(d-before.t)/(after.t-before.t);else if(before)kp=before.k;points.push({d,q:scoreHourly(kp,selectedBand.mhz,d)})}const model=rowsBand(selectedBand.name).length>0;chartHours={points,left:L/w,span:gw/w,model};$('chart-title').textContent=selectedBand.name+' · '+(model?'Affidabilità P.533 (%)':'Stima solare (indice indicativo)')+' · prossime 24 ore';ctx.strokeStyle='#5de0d2';ctx.lineWidth=2.5;ctx.beginPath();points.forEach((p,i)=>{if(p.q===null)return;let x=L+gw*i/24,y=T+gh*(1-p.q/100);const prev=points[i-1];if(!prev||prev.q===null)ctx.moveTo(x,y);else{if(model)ctx.lineTo(x,T+gh*(1-prev.q/100));ctx.lineTo(x,y)}});ctx.stroke();ctx.fillStyle='#5de0d2';points.forEach((p,i)=>{if(i%3===0&&p.q!==null){let x=L+gw*i/24,y=T+gh*(1-p.q/100);ctx.beginPath();ctx.arc(x,y,3,0,Math.PI*2);ctx.fill();ctx.fillStyle='#9baec5';ctx.fillText(p.d.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Europe/Rome'}),x-14,h-7);ctx.fillStyle='#5de0d2'}})}
+function chartSampleTimes(now,model){
+ const duration=86400000,end=now+duration;
+ if(!model)return Array.from({length:25},(_,i)=>now+i*3600000);
+ const step=3*3600000,times=[now];
+ for(let t=(Math.floor(now/step)+1)*step;t<end;t+=step)times.push(t);
+ times.push(end);
+ return times;
+}
+function drawChart(){
+ const c=$('prop-chart');if(!c)return;
+ chartHours=null;$('prop-hour').hidden=true;
+ const ctx=c.getContext('2d'),rect=c.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
+ c.width=Math.max(300,rect.width*dpr);c.height=245*dpr;ctx.scale(dpr,dpr);
+ const w=c.width/dpr,h=245;ctx.clearRect(0,0,w,h);ctx.font='11px system-ui';ctx.strokeStyle='#29364a';ctx.fillStyle='#9baec5';ctx.lineWidth=1;
+ const L=34,R=8,T=15,B=26,gw=w-L-R,gh=h-T-B;
+ for(let v=0;v<=100;v+=25){let y=T+gh*(1-v/100);ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(w-R,y);ctx.stroke();ctx.fillText(String(v),4,y+4)}
+ if(!selectedBand||!qth){ctx.fillStyle='#9baec5';ctx.fillText('Seleziona una banda HF',L+8,T+gh/2);return}
+ const forecasts=forecastRows.map(x=>({t:new Date(x.time_tag+'Z').getTime(),k:num(x.kp)})),now=Date.now(),duration=86400000;
+ const model=rowsBand(selectedBand.name).length>0;
+ const points=chartSampleTimes(now,model).map(t=>{
+  const d=new Date(t);let kp=forecasts[0]?.k??2;
+  const before=forecasts.filter(x=>x.t<=t).at(-1),after=forecasts.find(x=>x.t>=t);
+  if(before&&after&&after.t>before.t)kp=before.k+(after.k-before.k)*(t-before.t)/(after.t-before.t);
+  else if(before)kp=before.k;
+  return {d,q:scoreHourly(kp,selectedBand.mhz,d),fraction:(t-now)/duration};
+ });
+ chartHours={points,left:L/w,span:gw/w,model};
+ $('chart-title').textContent=selectedBand.name+' · '+(model?'Affidabilità P.533 (%)':'Stima solare (indice indicativo)')+' · prossime 24 ore';
+ const x=p=>L+gw*p.fraction,y=p=>T+gh*(1-p.q/100);
+ ctx.strokeStyle='#5de0d2';ctx.lineWidth=2.5;ctx.beginPath();
+ if(model){
+  // Extend each valid slot only to its actual UTC boundary, never bridge
+  // a missing slot. Draw the vertical step at the boundary, not an hour later.
+  for(let i=0;i<points.length-1;i++){
+   const p=points[i],next=points[i+1];if(p.q===null)continue;
+   ctx.moveTo(x(p),y(p));ctx.lineTo(x(next),y(p));
+   if(next.q!==null)ctx.lineTo(x(next),y(next));
+  }
+ }else{
+  points.forEach((p,i)=>{if(p.q===null)return;const prev=points[i-1];if(!prev||prev.q===null)ctx.moveTo(x(p),y(p));else ctx.lineTo(x(p),y(p))});
+ }
+ ctx.stroke();
+ // Space labels in actual elapsed time: don't crowd the left/right edges
+ // when the first or last three-hour step is only a few minutes long.
+ const ticks=model?points.filter((p,i)=>i===0||i===points.length-1||(p.d.getTime()%10800000===0)):points.filter((p,i)=>i%3===0);
+ let lastLabelX=-Infinity;
+ for(let i=0;i<ticks.length;i++){
+  const p=ticks[i],px=x(p),next=ticks[i+1];
+  if(i===0&&next&&x(next)-px<42)continue;
+  if(px-lastLabelX<42)continue;
+  ctx.fillStyle='#9baec5';ctx.fillText(hh(p.d),Math.min(w-32,Math.max(L-14,px-14)),h-7);lastLabelX=px;
+  if(p.q!==null){ctx.fillStyle='#5de0d2';ctx.beginPath();ctx.arc(px,y(p),3,0,Math.PI*2);ctx.fill()}
+ }
+}
 async function update(){
  if(busy)return;busy=true;$('refresh').disabled=true;$('mobile-refresh').disabled=true;$('status').textContent='Aggiornamento in corso…';
  let sfi=null,kp=null,ssn=null,a=null,notes=[];
