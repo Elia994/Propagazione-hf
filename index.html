@@ -108,7 +108,7 @@ body{height:100%;height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) aut
 @media(max-width:380px){.nav-tab{font-size:10px}}
 
 .band{display:grid;grid-template-columns:1fr auto;gap:4px 6px}
-.band .timing{justify-self:end}
+.band .timing{justify-self:end;text-align:right;max-width:100%;overflow-wrap:anywhere}.band small{overflow-wrap:anywhere}
 .band .band-voice,.band small,.band .band-now{grid-column:1/-1}
 .band.in-window{background:#123134;border-color:#5de0d2}
 .band .band-now,#bands-now{color:#8df2df;font-weight:700}
@@ -129,11 +129,11 @@ body{height:100%;height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) aut
 <p id="bands-now" role="status" hidden></p>
 <p id="bands-next" role="status" hidden></p>
 </div>
-<div id="bands" class="bands"></div>
+<div id="bands" class="bands"></div><p id="hf-ssb-observed" class="dx-info" role="status">Spot SSB osservati: in attesa del cluster.</p>
 
-<div class="chart-wrap"><div id="chart-title" class="label">Tocca una banda per vedere l'andamento nelle prossime 24 ore</div><div class="prop-hour-area"><canvas id="prop-chart" tabindex="0" aria-label="Andamento orario della propagazione. Usa le frecce sinistra e destra per leggere i valori."></canvas><output id="prop-hour" aria-live="off" hidden></output></div><div class="chart-legend">Scala relativa 0–100. Se disponibili, i valori P.533 descrivono l'affidabilità modellata su un percorso, non la certezza di un QSO; altrimenti il grafico è una stima solare. Gli 11 m, quando P.533 è disponibile, sono interpolati fra 12 m e 10 m: E sporadico non previsto.</div></div>
-<h2>Dettaglio finestre DX</h2><div class="dx-scroll"><table class="dx-table"><thead><tr><th>Banda</th><th>Orario HH:mm</th><th>Direzione di prova</th><th>Metodo</th></tr></thead><tbody id="dx-rows"><tr><td colspan="4">In attesa del QTH…</td></tr></tbody></table></div>
-<p class="dx-info">Il modello ITU-R P.533 (CQDX) è statistico e usa gli indici solari correnti, aggiornati dal servizio. Se non accessibile viene mostrata una fascia stimata da geometria giorno/notte e NOAA, senza attribuirle affidabilità misurata. Per aperture effettive: <a href="https://www.pskreporter.info/pskmap.html" target="_blank" rel="noopener">PSK Reporter</a>. Solo il locator a 4 caratteri è inviato al servizio di previsione; il GPS preciso resta nel browser.</p></section></section><section class="view" id="view-live"><h2>DX Live · frequenze da ascoltare</h2><section class="panel"><p>Spot reali letti direttamente da <a href="https://www.hamqth.com/" target="_blank" rel="noopener noreferrer">HamQTH.com</a> e <a href="https://skeds.sq3swg.com/api.html" target="_blank" rel="noopener noreferrer">SQ3SWG</a>, con dati GitHub di riserva. Frequenza, modo, nominativo e ora; nessuno spot simulato.</p><fieldset class="dx-band-filter"><legend>Bande</legend><div class="dx-band-options"><label><input type="checkbox" id="dx-band-all" checked> Tutte</label><label><input type="checkbox" class="dx-band-option" value="160"> 160 m</label><label><input type="checkbox" class="dx-band-option" value="80"> 80 m</label><label><input type="checkbox" class="dx-band-option" value="60"> 60 m</label><label><input type="checkbox" class="dx-band-option" value="40"> 40 m</label><label><input type="checkbox" class="dx-band-option" value="30"> 30 m</label><label><input type="checkbox" class="dx-band-option" value="20"> 20 m</label><label><input type="checkbox" class="dx-band-option" value="17"> 17 m</label><label><input type="checkbox" class="dx-band-option" value="15"> 15 m</label><label><input type="checkbox" class="dx-band-option" value="12"> 12 m</label><label><input type="checkbox" class="dx-band-option" value="10"> 10 m</label><label><input type="checkbox" class="dx-band-option" value="2"> 2 m</label></div></fieldset><div class="qthbar" id="dx-filter"><button type="button" class="dx-filter active" data-mode="all">Tutti</button><button type="button" class="dx-filter" data-mode="SSB">SSB</button><button type="button" class="dx-filter" data-mode="CW">CW</button><button type="button" class="dx-filter" data-mode="FT8">FT8</button></div><div class="dx-advanced" aria-label="Filtri avanzati DX Live"><div class="dx-country-field dx-frequency-field"><label for="dx-frequency">Frequenza (MHz)</label><input id="dx-frequency" type="text" inputmode="decimal" autocomplete="off" placeholder="Es. 7,150"></div><div class="dx-country-grid"><div class="dx-country-field"><label id="dx-tx-label" for="dx-tx-toggle">Nazione TX</label><div class="dx-country-combo" data-role="tx"><button type="button" class="dx-country-toggle" id="dx-tx-toggle" aria-haspopup="listbox" aria-expanded="false" aria-controls="dx-tx-items"><span>Tutte le nazioni</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="dx-country-menu" hidden><input type="search" class="dx-country-search" placeholder="Cerca nazione…" aria-label="Cerca nazione tx" autocomplete="off"><div class="dx-country-items" id="dx-tx-items" role="listbox" aria-label="Nazione TX"></div></div></div></div><button type="button" id="dx-swap-countries" aria-label="Scambia nazioni TX e RX" title="Scambia TX e RX">⇄</button><div class="dx-country-field"><label id="dx-rx-label" for="dx-rx-toggle">Nazione RX</label><div class="dx-country-combo" data-role="rx"><button type="button" class="dx-country-toggle" id="dx-rx-toggle" aria-haspopup="listbox" aria-expanded="false" aria-controls="dx-rx-items"><span>Tutte le nazioni</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="dx-country-menu" hidden><input type="search" class="dx-country-search" placeholder="Cerca nazione…" aria-label="Cerca nazione rx" autocomplete="off"><div class="dx-country-items" id="dx-rx-items" role="listbox" aria-label="Nazione RX"></div></div></div></div></div><button type="button" id="dx-history" aria-pressed="false">Ultime 24 ore</button><div class="dx-advanced-checks"><label><input type="checkbox" id="dx-only-qth"> Solo spot con QTH visibile</label><label><input type="checkbox" id="dx-only-possible"> Solo collegamenti stimati possibili (✓)</label></div><div class="dx-advanced-footer"><span id="dx-results-count" aria-live="polite">In attesa degli spot…</span><button type="button" id="dx-reset-filters">↻ Azzera filtri</button></div><p class="dx-info" style="margin:10px 0 0">Nazioni stimate dal prefisso radioamatoriale, non dalla posizione reale. I filtri sono combinabili.</p></div><p class="dx-info" id="spot-state" role="status">Gli spot automatici non sono ancora disponibili: nessuna frequenza attiva viene inventata.</p><div class="dx-scroll"><table class="dx-table"><thead><tr><th>Frequenza</th><th>Modo</th><th>TX</th><th>RX</th><th>QTH spot</th><th>Possibile</th><th>Ora</th></tr></thead><tbody id="spot-rows"><tr><td colspan="7">Nessuno spot verificato disponibile.</td></tr></tbody></table></div><button type="button" id="dx-more" hidden>Mostra altri 100 spot</button><div class="links"><a href="https://www.dxwatch.com/" target="_blank" rel="noopener">DXWatch · cluster</a><a href="https://www.pskreporter.info/pskmap.html" target="_blank" rel="noopener">PSK Reporter · modi digitali</a></div><p class="dx-info">QTH spot: locator indicati nel commento del collegamento. ✓ = stima solare indicativa favorevole verso almeno uno dei due estremi, NON collegamento garantito. — = dati mancanti o stima non favorevole. I locator non sono sempre disponibili. TX = stazione segnalata in trasmissione; RX = stazione che ha pubblicato lo spot. La ricezione dal tuo QTH non è garantita. I 2 m ricevono spot DX cluster pubblici dalla fonte SQ3SWG.</p></section></section><section class="view" id="view-data"><h2>Previsione geomagnetica · prossime 24 ore</h2><section class="panel"><div id="forecast" class="forecast-grid"><span class="sub">Caricamento previsione NOAA…</span></div><div id="forecast-source" class="sub" style="margin-top:12px"></div></section><h2>Indici in tempo reale</h2><section class="grid"><article class="card"><div class="label">Solar Flux · SFI</div><div class="value" id="sfi">—</div><div class="unit">sfu · flusso 10,7 cm</div></article><article class="card"><div class="label">Indice planetario Kp</div><div class="value" id="kp">—</div><div class="unit" id="kpdesc">Attività geomagnetica</div></article><article class="card"><div class="label">Sunspot Number · SSN</div><div class="value" id="ssn">—</div><div class="unit">Macchie solari</div></article><article class="card"><div class="label">Indice A</div><div class="value" id="a">—</div><div class="unit">Attività geomagnetica giornaliera</div></article></section><section class="panel"><h2 style="margin-top:0">Dettagli e fonti</h2><div id="sources" class="sub">In attesa dei dati…</div><div class="links"><a href="https://www.spaceweather.gov/" target="_blank" rel="noopener">NOAA Space Weather</a><a href="https://www.swpc.noaa.gov/" target="_blank" rel="noopener">NOAA Solar Cycle</a><a href="https://www.pskreporter.info/pskmap.html" target="_blank" rel="noopener">PSK Reporter · aperture osservate</a></div></section></section><section class="view" id="view-log"><h2>Log QSO · registro collegamenti</h2>
+<div class="chart-wrap"><div id="chart-title" class="label">Tocca una banda per vedere l'andamento nelle prossime 24 ore</div><div class="prop-hour-area"><canvas id="prop-chart" tabindex="0" aria-label="Andamento orario della propagazione. Usa le frecce sinistra e destra per leggere i valori."></canvas><output id="prop-hour" aria-live="off" hidden></output></div><div class="chart-legend">P.533: affidabilità prevista (%) del migliore percorso disponibile, a blocchi di tre ore UTC; la stima solare, quando necessaria, è solo un indice relativo 0–100. Nessuna garanzia di un QSO.</div></div>
+<h2>Dettaglio finestre DX</h2><div class="dx-scroll"><table class="dx-table"><thead><tr><th>Banda</th><th>Orario italiano</th><th>Direzione di prova</th><th>Affidabilità / metodo</th></tr></thead><tbody id="dx-rows"><tr><td colspan="4">In attesa del QTH…</td></tr></tbody></table></div>
+<p class="dx-info">Il modello ITU-R P.533 (CQDX) è statistico e usa gli indici solari correnti, aggiornati dal servizio. Le fasce consigliate richiedono almeno il 50% di affidabilità P.533, soglia operativa indicativa (70% o più: favorevole). Il modello copre destinazioni rappresentative, non misura il tuo impianto e non garantisce fonia. Le stime solari restano separate e non attivano le fasce consigliate; 60 e 11 m non sono forniti direttamente dal servizio. Per aperture effettive: <a href="https://www.pskreporter.info/pskmap.html" target="_blank" rel="noopener">PSK Reporter</a>. Solo il locator a 4 caratteri è inviato al servizio di previsione; il GPS preciso resta nel browser.</p></section></section><section class="view" id="view-live"><h2>DX Live · frequenze da ascoltare</h2><section class="panel"><p>Spot reali letti direttamente da <a href="https://www.hamqth.com/" target="_blank" rel="noopener noreferrer">HamQTH.com</a> e <a href="https://skeds.sq3swg.com/api.html" target="_blank" rel="noopener noreferrer">SQ3SWG</a>, con dati GitHub di riserva. Frequenza, modo, nominativo e ora; nessuno spot simulato.</p><fieldset class="dx-band-filter"><legend>Bande</legend><div class="dx-band-options"><label><input type="checkbox" id="dx-band-all" checked> Tutte</label><label><input type="checkbox" class="dx-band-option" value="160"> 160 m</label><label><input type="checkbox" class="dx-band-option" value="80"> 80 m</label><label><input type="checkbox" class="dx-band-option" value="60"> 60 m</label><label><input type="checkbox" class="dx-band-option" value="40"> 40 m</label><label><input type="checkbox" class="dx-band-option" value="30"> 30 m</label><label><input type="checkbox" class="dx-band-option" value="20"> 20 m</label><label><input type="checkbox" class="dx-band-option" value="17"> 17 m</label><label><input type="checkbox" class="dx-band-option" value="15"> 15 m</label><label><input type="checkbox" class="dx-band-option" value="12"> 12 m</label><label><input type="checkbox" class="dx-band-option" value="10"> 10 m</label><label><input type="checkbox" class="dx-band-option" value="2"> 2 m</label></div></fieldset><div class="qthbar" id="dx-filter"><button type="button" class="dx-filter active" data-mode="all">Tutti</button><button type="button" class="dx-filter" data-mode="SSB">SSB</button><button type="button" class="dx-filter" data-mode="CW">CW</button><button type="button" class="dx-filter" data-mode="FT8">FT8</button></div><div class="dx-advanced" aria-label="Filtri avanzati DX Live"><div class="dx-country-field dx-frequency-field"><label for="dx-frequency">Frequenza (MHz)</label><input id="dx-frequency" type="text" inputmode="decimal" autocomplete="off" placeholder="Es. 7,150"></div><div class="dx-country-grid"><div class="dx-country-field"><label id="dx-tx-label" for="dx-tx-toggle">Nazione TX</label><div class="dx-country-combo" data-role="tx"><button type="button" class="dx-country-toggle" id="dx-tx-toggle" aria-haspopup="listbox" aria-expanded="false" aria-controls="dx-tx-items"><span>Tutte le nazioni</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="dx-country-menu" hidden><input type="search" class="dx-country-search" placeholder="Cerca nazione…" aria-label="Cerca nazione tx" autocomplete="off"><div class="dx-country-items" id="dx-tx-items" role="listbox" aria-label="Nazione TX"></div></div></div></div><button type="button" id="dx-swap-countries" aria-label="Scambia nazioni TX e RX" title="Scambia TX e RX">⇄</button><div class="dx-country-field"><label id="dx-rx-label" for="dx-rx-toggle">Nazione RX</label><div class="dx-country-combo" data-role="rx"><button type="button" class="dx-country-toggle" id="dx-rx-toggle" aria-haspopup="listbox" aria-expanded="false" aria-controls="dx-rx-items"><span>Tutte le nazioni</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="dx-country-menu" hidden><input type="search" class="dx-country-search" placeholder="Cerca nazione…" aria-label="Cerca nazione rx" autocomplete="off"><div class="dx-country-items" id="dx-rx-items" role="listbox" aria-label="Nazione RX"></div></div></div></div></div><button type="button" id="dx-history" aria-pressed="false">Ultime 24 ore</button><div class="dx-advanced-checks"><label><input type="checkbox" id="dx-only-qth"> Solo spot con QTH visibile</label><label><input type="checkbox" id="dx-only-possible"> Solo collegamenti stimati possibili (✓)</label></div><div class="dx-advanced-footer"><span id="dx-results-count" aria-live="polite">In attesa degli spot…</span><button type="button" id="dx-reset-filters">↻ Azzera filtri</button></div><p class="dx-info" style="margin:10px 0 0">Nazioni stimate dal prefisso radioamatoriale, non dalla posizione reale. I filtri sono combinabili.</p></div><p class="dx-info" id="spot-state" role="status">Gli spot automatici non sono ancora disponibili: nessuna frequenza attiva viene inventata.</p><div class="dx-scroll"><table class="dx-table"><thead><tr><th>Frequenza</th><th>Modo</th><th>TX</th><th>RX</th><th>QTH spot</th><th>Possibile</th><th>Ora</th></tr></thead><tbody id="spot-rows"><tr><td colspan="7">Nessuno spot verificato disponibile.</td></tr></tbody></table></div><button type="button" id="dx-more" hidden>Mostra altri 100 spot</button><div class="links"><a href="https://www.dxwatch.com/" target="_blank" rel="noopener">DXWatch · cluster</a><a href="https://www.pskreporter.info/pskmap.html" target="_blank" rel="noopener">PSK Reporter · modi digitali</a></div><p class="dx-info">QTH spot: locator indicati nel commento del collegamento. ✓ = stima solare indicativa favorevole verso almeno uno dei due estremi, NON collegamento garantito. — = dati mancanti o stima non favorevole. I locator non sono sempre disponibili. TX = stazione segnalata in trasmissione; RX = stazione che ha pubblicato lo spot. La ricezione dal tuo QTH non è garantita. I 2 m ricevono spot DX cluster pubblici dalla fonte SQ3SWG.</p></section></section><section class="view" id="view-data"><h2>Previsione geomagnetica · prossime 24 ore</h2><section class="panel"><div id="forecast" class="forecast-grid"><span class="sub">Caricamento previsione NOAA…</span></div><div id="forecast-source" class="sub" style="margin-top:12px"></div></section><h2>Indici in tempo reale</h2><section class="grid"><article class="card"><div class="label">Solar Flux · SFI</div><div class="value" id="sfi">—</div><div class="unit">sfu · flusso 10,7 cm</div></article><article class="card"><div class="label">Indice planetario Kp</div><div class="value" id="kp">—</div><div class="unit" id="kpdesc">Attività geomagnetica</div></article><article class="card"><div class="label">Sunspot Number · SSN</div><div class="value" id="ssn">—</div><div class="unit">Macchie solari</div></article><article class="card"><div class="label">Indice A</div><div class="value" id="a">—</div><div class="unit">Attività geomagnetica giornaliera</div></article></section><section class="panel"><h2 style="margin-top:0">Dettagli e fonti</h2><div id="sources" class="sub">In attesa dei dati…</div><div class="links"><a href="https://www.spaceweather.gov/" target="_blank" rel="noopener">NOAA Space Weather</a><a href="https://www.swpc.noaa.gov/" target="_blank" rel="noopener">NOAA Solar Cycle</a><a href="https://www.pskreporter.info/pskmap.html" target="_blank" rel="noopener">PSK Reporter · aperture osservate</a></div></section></section><section class="view" id="view-log"><h2>Log QSO · registro collegamenti</h2>
 <section class="panel log-panel"><div class="log-heading" id="log-form-heading">📻 Nuovo QSO</div>
 <p id="log-repeater-summary" class="log-hint" role="status" hidden></p>
 <div class="log-fields three"><div class="log-call"><label for="log-call">Nominativo *</label><div class="log-call-search"><input id="log-call" placeholder="Es. W1AW" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="search" style="text-transform:uppercase;font-weight:700"><button type="button" id="log-find-operator" aria-controls="log-callbook-status">Cerca operatore</button></div></div>
@@ -192,7 +192,7 @@ const dxBandRanges={'160':[1.8,2.0],'80':[3.5,4.0],'60':[5.25,5.45],'40':[7.0,7.
 let qth=null;
 function maiden(lat,lon){lon=Math.min(179.999999,Math.max(-180,lon))+180;lat=Math.min(89.999999,Math.max(-90,lat))+90;let a=Math.floor(lon/20),b=Math.floor(lat/10);lon%=20;lat%=10;let c=Math.floor(lon/2),d=Math.floor(lat);lon%=2;lat%=1;let e=Math.floor(lon*12),f=Math.floor(lat*24);return String.fromCharCode(65+a,65+b)+c+d+String.fromCharCode(65+e,65+f)}
 function parseLocator(v){v=v.trim().toUpperCase();if(!/^[A-R]{2}[0-9]{2}([A-X]{2})?([0-9]{2})?$/.test(v))return null;let lon=(v.charCodeAt(0)-65)*20+Number(v[2])*2-180,lat=(v.charCodeAt(1)-65)*10+Number(v[3])-90,dx=2,dy=1;if(v.length>=6){lon+=(v.charCodeAt(4)-65)/12;lat+=(v.charCodeAt(5)-65)/24;dx=1/12;dy=1/24}if(v.length===8){lon+=Number(v[6])/120;lat+=Number(v[7])/240;dx=1/120;dy=1/240}return {lat:lat+dy/2,lon:lon+dx/2}}
-function setQth(lat,lon,origin){qth={lat,lon};$('locator').value=maiden(lat,lon);$('qth-status').textContent=origin+' · '+lat.toFixed(3)+'°, '+lon.toFixed(3)+'° · '+maiden(lat,lon);renderDX();if(typeof renderLive==='function')renderLive();try{localStorage.setItem('hf_locator',maiden(lat,lon))}catch(e){}loadPaths();loadIono()}
+function setQth(lat,lon,origin){qth={lat,lon};$('locator').value=maiden(lat,lon);$('qth-status').textContent=origin+' · '+lat.toFixed(3)+'°, '+lon.toFixed(3)+'° · '+maiden(lat,lon);try{localStorage.setItem('hf_locator',maiden(lat,lon))}catch(e){}loadPaths();renderDX();if(typeof renderLive==='function')renderLive();loadIono()}
 $('gps').addEventListener('click',()=>{if(!navigator.geolocation){$('qth-status').textContent='GPS non supportato: inserisci il locator.';return}$('qth-status').textContent='Richiesta posizione in corso…';navigator.geolocation.getCurrentPosition(p=>setQth(p.coords.latitude,p.coords.longitude,'GPS'),e=>{$('qth-status').textContent='Posizione non disponibile ('+e.message+'). Inserisci il locator manualmente.'},{enableHighAccuracy:true,timeout:15000,maximumAge:300000})});
 $('apply-locator').addEventListener('click',()=>{const v=parseLocator($('locator').value);if(!v){$('qth-status').textContent='Locator non valido (es. JN45 o JN45AB).';return}setQth(v.lat,v.lon,'Locator manuale')});
 // Destinazioni rappresentative: non coprono ogni percorso/paese di un continente.
@@ -221,7 +221,7 @@ function showChartHour(index){
  const {points,left,span}=chartHours;
  chartHourIndex=Math.max(0,Math.min(points.length-1,index));
  const point=points[chartHourIndex];
- hourLabel.textContent=hh(point.d)+' · '+Math.round(point.q)+'/100';
+ hourLabel.textContent=hh(point.d)+' · '+(point.q===null?'dato assente':Math.round(point.q)+(chartHours.model?'% P.533':'/100 stima'));
  hourLabel.style.left=(left+span*chartHourIndex/(points.length-1))*100+'%';
  hourLabel.hidden=false;
 }
@@ -240,7 +240,7 @@ hourCanvas.addEventListener('keydown',event=>{
  event.preventDefault();
  showChartHour(hourLabel.hidden?0:chartHourIndex+(event.key==='ArrowRight'?1:-1));
 });
-function drawChart(){const c=$('prop-chart');if(!c)return;chartHours=null;$('prop-hour').hidden=true;const ctx=c.getContext('2d'),rect=c.getBoundingClientRect(),dpr=window.devicePixelRatio||1;c.width=Math.max(300,rect.width*dpr);c.height=245*dpr;ctx.scale(dpr,dpr);const w=c.width/dpr,h=245;ctx.clearRect(0,0,w,h);ctx.font='11px system-ui';ctx.strokeStyle='#29364a';ctx.fillStyle='#9baec5';ctx.lineWidth=1;const L=34,R=8,T=15,B=26,gw=w-L-R,gh=h-T-B;for(let v=0;v<=100;v+=25){let y=T+gh*(1-v/100);ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(w-R,y);ctx.stroke();ctx.fillText(String(v),4,y+4)}if(!selectedBand||!forecastRows.length){ctx.fillStyle='#9baec5';ctx.fillText('Seleziona una banda HF',L+8,T+gh/2);return}const forecasts=forecastRows.map(x=>({t:new Date(x.time_tag+'Z').getTime(),k:num(x.kp)})),points=[],now=Date.now();for(let i=0;i<=24;i++){const d=new Date(now+i*3600000);let kp=forecasts[0]?.k??2,before=forecasts.filter(x=>x.t<=d.getTime()).at(-1),after=forecasts.find(x=>x.t>=d.getTime());if(before&&after&&after.t>before.t)kp=before.k+(after.k-before.k)*(d-before.t)/(after.t-before.t);else if(before)kp=before.k;points.push({d,q:scoreHourly(kp,selectedBand.mhz,d)})}chartHours={points,left:L/w,span:gw/w};ctx.strokeStyle='#5de0d2';ctx.lineWidth=2.5;ctx.beginPath();points.forEach((p,i)=>{let x=L+gw*i/24,y=T+gh*(1-p.q/100);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();ctx.fillStyle='#5de0d2';points.forEach((p,i)=>{if(i%3===0){let x=L+gw*i/24,y=T+gh*(1-p.q/100);ctx.beginPath();ctx.arc(x,y,3,0,Math.PI*2);ctx.fill();ctx.fillStyle='#9baec5';ctx.fillText(p.d.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Europe/Rome'}),x-14,h-7);ctx.fillStyle='#5de0d2'}})}
+function drawChart(){const c=$('prop-chart');if(!c)return;chartHours=null;$('prop-hour').hidden=true;const ctx=c.getContext('2d'),rect=c.getBoundingClientRect(),dpr=window.devicePixelRatio||1;c.width=Math.max(300,rect.width*dpr);c.height=245*dpr;ctx.scale(dpr,dpr);const w=c.width/dpr,h=245;ctx.clearRect(0,0,w,h);ctx.font='11px system-ui';ctx.strokeStyle='#29364a';ctx.fillStyle='#9baec5';ctx.lineWidth=1;const L=34,R=8,T=15,B=26,gw=w-L-R,gh=h-T-B;for(let v=0;v<=100;v+=25){let y=T+gh*(1-v/100);ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(w-R,y);ctx.stroke();ctx.fillText(String(v),4,y+4)}if(!selectedBand||!qth){ctx.fillStyle='#9baec5';ctx.fillText('Seleziona una banda HF',L+8,T+gh/2);return}const forecasts=forecastRows.map(x=>({t:new Date(x.time_tag+'Z').getTime(),k:num(x.kp)})),points=[],now=Date.now();for(let i=0;i<=24;i++){const d=new Date(now+i*3600000);let kp=forecasts[0]?.k??2,before=forecasts.filter(x=>x.t<=d.getTime()).at(-1),after=forecasts.find(x=>x.t>=d.getTime());if(before&&after&&after.t>before.t)kp=before.k+(after.k-before.k)*(d-before.t)/(after.t-before.t);else if(before)kp=before.k;points.push({d,q:scoreHourly(kp,selectedBand.mhz,d)})}const model=rowsBand(selectedBand.name).length>0;chartHours={points,left:L/w,span:gw/w,model};$('chart-title').textContent=selectedBand.name+' · '+(model?'Affidabilità P.533 (%)':'Stima solare (indice indicativo)')+' · prossime 24 ore';ctx.strokeStyle='#5de0d2';ctx.lineWidth=2.5;ctx.beginPath();points.forEach((p,i)=>{if(p.q===null)return;let x=L+gw*i/24,y=T+gh*(1-p.q/100);const prev=points[i-1];if(!prev||prev.q===null)ctx.moveTo(x,y);else{if(model)ctx.lineTo(x,T+gh*(1-prev.q/100));ctx.lineTo(x,y)}});ctx.stroke();ctx.fillStyle='#5de0d2';points.forEach((p,i)=>{if(i%3===0&&p.q!==null){let x=L+gw*i/24,y=T+gh*(1-p.q/100);ctx.beginPath();ctx.arc(x,y,3,0,Math.PI*2);ctx.fill();ctx.fillStyle='#9baec5';ctx.fillText(p.d.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Europe/Rome'}),x-14,h-7);ctx.fillStyle='#5de0d2'}})}
 async function update(){
  if(busy)return;busy=true;$('refresh').disabled=true;$('mobile-refresh').disabled=true;$('status').textContent='Aggiornamento in corso…';
  let sfi=null,kp=null,ssn=null,a=null,notes=[];
@@ -265,7 +265,7 @@ async function update(){
  set('sfi',sfi,1);set('kp',kp,2);set('ssn',ssn);set('a',a);
  $('kpdesc').textContent=kp===null?'Dato non disponibile':kp>=5?'Tempesta geomagnetica':kp>=4?'Campo disturbato':'Campo quieto / moderato';bands(sfi,kp);
  $('sources').textContent=notes.join(' · ');
- renderDX();$('status').textContent=(sfi!==null||kp!==null?'Ultimo controllo: ':'Dati non disponibili · ultimo tentativo: ')+new Date().toLocaleString('it-IT')+(sfi===null||kp===null?' · alcuni dati mancanti':' · dati ricevuti');
+ loadPaths();renderDX();$('status').textContent=(sfi!==null||kp!==null?'Ultimo controllo: ':'Dati non disponibili · ultimo tentativo: ')+new Date().toLocaleString('it-IT')+(sfi===null||kp===null?' · alcuni dati mancanti':' · dati ricevuti');
  }catch(e){$('status').textContent='Errore: '+e.message}finally{busy=false;$('refresh').disabled=false;$('mobile-refresh').disabled=false}
 }
 
@@ -293,7 +293,7 @@ function renderBandCard(name, windowInfo) {
   wavelength.textContent = name;
   const timing = document.createElement('span');
   timing.className = 'timing';
-  timing.textContent = hh(windowInfo.start) + '–' + hh(windowInfo.end);
+  timing.textContent = '—';
   card.append(wavelength, timing);
 
   for (const range of bandVoice[name]) {
@@ -304,11 +304,9 @@ function renderBandCard(name, windowInfo) {
   }
 
   const method = document.createElement('small');
-  method.textContent = windowInfo.method;
+  method.textContent = '';
   card.append(method);
 
-  card.dataset.windowStart = windowInfo.start.getTime();
-  card.dataset.windowEnd = windowInfo.end.getTime();
   const currentWindow = document.createElement('span');
   currentWindow.className = 'band-now';
   currentWindow.textContent = 'Da provare ora';
@@ -320,75 +318,187 @@ function renderBandCard(name, windowInfo) {
 }
 
 const WX=[['Nord Europa','JP53',65,18],['Nord America','FN31',41,-73],['Sud America','GG66',-24,-46],['Africa australe','KG33',-27,29],['Asia','PM95',36,140],['Oceania','QF56',-34,151]];
-let pathData=[],pathStatus='in attesa',lastGrid='',ionMuf=null,modelFetchAt=0;
+let pathData=[],pathStatus='in attesa',lastGrid='',ionMuf=null,modelFetchAt=0,modelGeneration=0,modelRunning=false;
+const MODEL_TTL=3*3600000, MODEL_THRESHOLD=50, SLOT=3*3600000;
+const modelBands=new Set(['80m','40m','30m','20m','17m','15m','12m','10m']);
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 const hh=d=>d.toLocaleTimeString('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit',hour12:false});
 function bkey(x){const m=String(x??'').toLowerCase().replace(/\s/g,'').match(/^(80|60|40|30|20|17|15|12|11|10)m?/);return m?m[1]+'m':null}
 function hourKey(x){if(x===null||x===undefined)return null;if(typeof x==='number')return x>=0&&x<24?Math.floor(x):null;const s=String(x).trim();if(/^\d{1,2}(:\d\d)?$/.test(s)){const h=parseInt(s,10);return h<24?h:null}const d=new Date(s);return Number.isNaN(d.getTime())?null:d.getUTCHours()}
-function readP533(j){const out=[],used=new Set();const add=(b,h,v)=>{b=bkey(b);h=hourKey(h);v=Number(v);if(!b||h===null||!Number.isFinite(v)||v<0||v>100)return;const key=b+':'+h;if(!used.has(key)){used.add(key);out.push({band:b,hour:h,rel:v})}};
-function walk(x,b=null,h=null,hours=null,n=0){if(n>11||x===null||typeof x!=='object')return;if(Array.isArray(x)){x.forEach((y,i)=>walk(y,b,hours?.[i]??h,hours,n+1));return}
-b=bkey(x.band??x.band_name??x.bandName??x.name)??b;
-h=hourKey(x.utc_hour??x.hour_utc??x.utcHour??x.hour??x.time_utc??x.time??x.timestamp)??h;
-const value=x.reliability??x.rel??x.reliability_pct??x.reliabilityPercent??x.reliability_percent??x.rel_pct;
-if(value!==undefined)add(b,h,value);
-const hs=Array.isArray(x.hours)&&x.hours.every(z=>typeof z!=='object')?x.hours:hours;
-if(b&&hs&&Array.isArray(x.reliability))x.reliability.forEach((r,i)=>add(b,hs[i],r));
-for(const [k,v] of Object.entries(x)){if(['metadata','solar','geomagnetic'].includes(k))continue;const kb=/^(?:80|60|40|30|20|17|15|12|11|10)m?$/i.test(k)?bkey(k):null;const kh=/^\d{1,2}(:00)?$/.test(k)?hourKey(k):null;walk(v,kb??b,kh??h,hs,n+1)}}walk(j);return out}
-function rowsBand(name){const key=bkey(name),out=[];for(const p of pathData){let rr=p.rows.filter(x=>x.band===key);if(key==='11m'&&!rr.length){const a=p.rows.filter(x=>x.band==='12m'),b=p.rows.filter(x=>x.band==='10m');rr=a.flatMap(x=>{const y=b.find(z=>z.hour===x.hour);return y?[{band:'11m',hour:x.hour,rel:x.rel*.28+y.rel*.72}]:[]})}for(const r of rr)out.push({...r,zone:p.zone})}return out}
-function elev(lat,lon,date){const n=Math.floor((Date.UTC(date.getUTCFullYear(),date.getUTCMonth(),date.getUTCDate())-Date.UTC(date.getUTCFullYear(),0,0))/86400000);const dec=23.44*Math.sin(2*Math.PI*(n-81)/365)*Math.PI/180;const ang=(date.getUTCHours()+date.getUTCMinutes()/60+lon/15-12)*Math.PI/12,p=lat*Math.PI/180;return Math.asin(Math.sin(p)*Math.sin(dec)+Math.cos(p)*Math.cos(dec)*Math.cos(ang))*180/Math.PI}
-function scoreSun(mhz,z,date){const mid=midPoint(qth,{lat:z[2],lon:z[3]});const ss=[qth,mid,{lat:z[2],lon:z[3]}].map(p=>clamp((elev(p.lat,p.lon,date)+12)/44,0,1));const light=.4*ss[0]+.35*ss[1]+.25*ss[2],dark=1-light,sfi=num($('sfi').textContent),kp=kpAt(date);let s;if(mhz<=5.3)s=12+70*dark;else if(mhz<=7.5)s=24+53*dark;else if(mhz<=10.5)s=34+23*(1-Math.abs(light-.45))+10*dark;else if(mhz<=14.5)s=40+42*light;else if(mhz<=18.5)s=25+53*light;else s=12+64*light;if(sfi!==null&&mhz>=14)s+=clamp((sfi-110)*(mhz>=21?.19:.11),-18,19);if(kp!==null)s-=Math.max(0,kp-2)*(mhz<=10?8:6);return clamp(s,3,96)}
-function nextSlot(h,now){const d=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate(),h));if(d.getTime()+3*3600000<=now.getTime())d.setUTCDate(d.getUTCDate()+1);return d}
-function bestWindow(name,mhz,now){const r=rowsBand(name);if(r.length){r.sort((a,b)=>b.rel-a.rel);const x=r[0],start=nextSlot(x.hour,now);return {start,end:new Date(start.getTime()+3*3600000),zone:x.zone,method:'P.533'+(name==='11 m'?' int.':''),level:x.rel,model:true}}
-// Include three-hour windows already in progress, while keeping the forecast horizon.
-const hour = now.getTime()/3600000;
-const start = new Date((Math.floor(hour)-2)*3600000);
-const slots = 23 + Math.ceil(hour) - Math.floor(hour);
-let best=null;for(const z of WX)for(let i=0;i<slots;i++){let val=0;for(let j=0;j<3;j++)val+=scoreSun(mhz,z,new Date(start.getTime()+(i+j)*3600000));val/=3;if(!best||val>best.level)best={level:val,start:new Date(start.getTime()+i*3600000),end:new Date(start.getTime()+(i+3)*3600000),zone:z[0],method:'Stima solare',model:false}}return best}
-function scoreHourly(kp,mhz,date){const b=WB.find(x=>Math.abs(x[1]-mhz)<.25),r=b?rowsBand(b[0]):[];if(r.length){const h=date.getUTCHours()+date.getUTCMinutes()/60;const matches=r.filter(x=>Math.abs(x.hour-h)<1.5||Math.abs(x.hour+24-h)<1.5||Math.abs(x.hour-h-24)<1.5).map(x=>x.rel);if(matches.length)return Math.max(...matches)}return qth?Math.round(Math.max(...WX.map(z=>scoreSun(mhz,z,date)))):0}
-function refreshBandWindows(now) {
- const summary = $('bands-now');
- const nextSummary = $('bands-next');
- const cards = [...$('bands').querySelectorAll('.band')];
- const active = [];
- const nextByEnd = new Map();
- const instant = now.getTime();
- let nextStart = instant + 24*3600000;
- for (const card of cards) {
-  const start = Number(card.dataset.windowStart);
-  const end = Number(card.dataset.windowEnd);
-  const name = card.querySelector('strong').textContent;
-  const inWindow = instant >= start && instant < end;
-  card.classList.toggle('in-window', inWindow);
-  card.querySelector('.band-now').hidden = !inWindow;
-  if (inWindow) active.push(name);
-  if (start > instant && start <= nextStart && end > start) {
-   if (start < nextStart) {
-    nextStart = start;
-    nextByEnd.clear();
-   }
-   if (!nextByEnd.has(end)) nextByEnd.set(end, []);
-   nextByEnd.get(end).push(name);
+// Schema verificato sul JSON CQDX: bands[band][UTC hour].reliabilityPct.
+function readP533(j){
+ const out=[];
+ if(!Array.isArray(j?.hours)||!j.bands||typeof j.bands!=='object')return out;
+ for(const [band,hours] of Object.entries(j.bands)){
+  if(!modelBands.has(band)||!hours||typeof hours!=='object')continue;
+  for(const h of j.hours){
+   const hour=hourKey(h),v=hours[h],rel=v?.reliabilityPct;
+   if(hour===null||hour%3!==0||typeof rel!=='number'||!Number.isFinite(rel)||rel<0||rel>100)continue;
+   out.push({band,hour,rel});
   }
  }
- const message = active.length ? 'Da provare ora · ' + active.join(', ') : 'Nessuna fascia consigliata in corso';
- summary.hidden = !cards.length;
- nextSummary.hidden = !cards.length || active.length > 0;
- if (summary.textContent !== message) summary.textContent = message;
- const localDay = date => date.toLocaleDateString('it-IT', {timeZone:'Europe/Rome'});
- const startDate = new Date(nextStart);
- const dayLabel = localDay(startDate) === localDay(now) ? 'oggi' : 'domani';
- const nextMessage = nextByEnd.size
-  ? 'Prossima fascia disponibile: ' + dayLabel + ' · ' + [...nextByEnd].map(([end, names]) => names.join(', ') + ' ' + hh(startDate) + '–' + hh(new Date(end))).join(' · ')
-  : 'Nessun’altra fascia consigliata nelle prossime 24 ore';
- if (nextSummary.textContent !== nextMessage) nextSummary.textContent = nextMessage;
+ return out;
+}
+function rowsBand(name){
+ const key=bkey(name),now=Date.now();
+ return pathData.filter(p=>p.ts>now-MODEL_TTL).flatMap(p=>p.rows.filter(x=>x.band===key).map(x=>({...x,zone:p.zone,month:p.month})));
+}
+function topAt(rows,hour,date){return rows.filter(r=>r.hour===hour&&(!r.month||r.month===date.getUTCMonth()+1)).sort((a,b)=>b.rel-a.rel||a.zone.localeCompare(b.zone))[0]||null;}
+function activePathCount(){return pathData.filter(p=>p.ts>Date.now()-MODEL_TTL).length}
+function slotLabel(w,now=new Date()){
+ const day=d=>d.toLocaleDateString('it-IT',{timeZone:'Europe/Rome'});
+ const label=d=>day(d)===day(now)?'oggi':day(d)===day(new Date(now.getTime()+86400000))?'domani':day(d);
+ return label(w.start)+' '+hh(w.start)+'–'+(day(w.start)!==day(w.end)?label(w.end)+' ':'')+hh(w.end);
+}
+function elev(lat,lon,date){const n=Math.floor((Date.UTC(date.getUTCFullYear(),date.getUTCMonth(),date.getUTCDate())-Date.UTC(date.getUTCFullYear(),0,0))/86400000);const dec=23.44*Math.sin(2*Math.PI*(n-81)/365)*Math.PI/180;const ang=(date.getUTCHours()+date.getUTCMinutes()/60+lon/15-12)*Math.PI/12,p=lat*Math.PI/180;return Math.asin(Math.sin(p)*Math.sin(dec)+Math.cos(p)*Math.cos(dec)*Math.cos(ang))*180/Math.PI}
+function scoreSun(mhz,z,date){const mid=midPoint(qth,{lat:z[2],lon:z[3]});const ss=[qth,mid,{lat:z[2],lon:z[3]}].map(p=>clamp((elev(p.lat,p.lon,date)+12)/44,0,1));const light=.4*ss[0]+.35*ss[1]+.25*ss[2],dark=1-light,sfi=num($('sfi').textContent),kp=kpAt(date);let s;if(mhz<=5.3)s=12+70*dark;else if(mhz<=7.5)s=24+53*dark;else if(mhz<=10.5)s=34+23*(1-Math.abs(light-.45))+10*dark;else if(mhz<=14.5)s=40+42*light;else if(mhz<=18.5)s=25+53*light;else s=12+64*light;if(sfi!==null&&mhz>=14)s+=clamp((sfi-110)*(mhz>=21?.19:.11),-18,19);if(kp!==null)s-=Math.max(0,kp-2)*(mhz<=10?8:6);return clamp(s,3,96)}
+// Mostra tutti i blocchi favorevoli, non soltanto il massimo di una banda.
+function bestWindow(name,mhz,now){
+ const rows=rowsBand(name),first=Math.floor(now.getTime()/SLOT)*SLOT;
+ const windows=[];
+ if(rows.length){
+  for(let t=first;t<first+86400000;t+=SLOT){
+   const start=new Date(t),top=topAt(rows,start.getUTCHours(),start);
+   if(top&&top.rel>=MODEL_THRESHOLD)windows.push({start,end:new Date(t+SLOT),level:top.rel,zone:top.zone,method:'P.533',model:true});
+  }
+  return {windows,model:true,hasRows:true};
+ }
+ // Solo indicazione qualitativa separata, non entra nei banner di raccomandazione.
+ let best=null;
+ if(qth&&num($('sfi').textContent)!==null&&num($('kp').textContent)!==null){
+  for(const z of WX)for(let t=first;t<first+86400000;t+=SLOT){
+   const val=[0,1,2].reduce((a,j)=>a+scoreSun(mhz,z,new Date(t+j*3600000)),0)/3;
+   if(!best||val>best.level)best={level:val,start:new Date(t),end:new Date(t+SLOT),zone:z[0],method:'Stima solare',model:false};
+  }
+ }
+ return {windows:[],fallback:best,model:false,hasRows:false};
+}
+function scoreHourly(kp,mhz,date){
+ const b=WB.find(x=>Math.abs(x[1]-mhz)<.25),r=b?rowsBand(b[0]):[];
+ if(r.length)return topAt(r,Math.floor(date.getUTCHours()/3)*3,date)?.rel??null;
+ return qth&&num($('sfi').textContent)!==null&&num($('kp').textContent)!==null?Math.round(Math.max(...WX.map(z=>scoreSun(mhz,z,date)))):null;
+}
+let bandWindowItems=[];
+function refreshBandWindows(now){
+ const summary=$('bands-now'),nextSummary=$('bands-next');
+ if(!qth||!bandWindowItems.length){summary.hidden=true;nextSummary.hidden=true;return}
+ const active=[],future=[],instant=now.getTime();
+ for(const item of bandWindowItems){
+  const card=item.card;if(!card)continue;
+  const windows=item.w.windows.filter(w=>w.end.getTime()>instant);
+  const current=windows.find(w=>w.start.getTime()<=instant);
+  const next=windows.find(w=>w.start.getTime()>instant);
+  const display=current||next;
+  card.classList.toggle('in-window',!!current);
+  const marker=card.querySelector('.band-now');
+  marker.hidden=!current;marker.textContent='Da provare ora';
+  const timing=card.querySelector('.timing'),method=card.querySelector('small');
+  let label,detail;
+  if(display){
+   label=slotLabel(display,now);
+   detail=display.zone+' · '+Math.round(display.level)+'% P.533'+(windows.length>1?' · +'+(windows.length-1)+' altre fasce':'');
+  }else if(item.w.hasRows){label='Nessuna fascia ≥50%';detail='P.533 · '+(activePathCount()<WX.length?'copertura parziale':'percorsi considerati');}
+  else if(item.w.fallback){label=slotLabel(item.w.fallback,now);detail='Solo stima solare · '+item.w.fallback.zone;}
+  else{label='—';detail='Dati non disponibili';}
+  if(timing.textContent!==label)timing.textContent=label;
+  if(method.textContent!==detail)method.textContent=detail;
+  // 30m non è fonia: rimane consultabile, non nei suggerimenti SSB.
+  if(item.name==='30 m')continue;
+  if(current)active.push(item.name+' ('+Math.round(current.level)+'%)');
+  if(next)future.push({name:item.name,...next});
+ }
+ summary.hidden=false;
+ const partial=activePathCount()<WX.length;
+ const message=active.length?'Da provare ora · '+active.join(', '):
+  activePathCount()?'Nessuna fascia consigliata in corso'+(partial?' (dati parziali)':''):'Fasce consigliate non verificabili · '+(pathStatus==='caricamento'?'previsioni in caricamento':'P.533 non disponibile');
+ if(summary.textContent!==message)summary.textContent=message;
+ nextSummary.hidden=active.length>0;
+ const t=Math.min(...future.map(w=>w.start.getTime()));
+ const tied=future.filter(w=>w.start.getTime()===t);
+ const nextMessage=tied.length?'Prossima fascia disponibile: '+slotLabel(tied[0],now)+' · '+tied.map(w=>w.name+' ('+Math.round(w.level)+'%)').join(', ')+(partial?' · dati parziali':''):
+  activePathCount()?'Nessun’altra fascia ≥50% nei dati disponibili':'Nessuna previsione verificabile';
+ if(nextSummary.textContent!==nextMessage)nextSummary.textContent=nextMessage;
 }
 function bands(sfi,kp){renderDX()}
-function renderDX(){const grid=$('bands'),tbody=$('dx-rows'),stat=$('dx-engine');if(!grid||!tbody||!stat)return;if(!qth){$('bands-now').hidden=true;$('bands-next').hidden=true;grid.textContent='Usa GPS o locator per gli orari personalizzati.';tbody.textContent='QTH necessario';stat.textContent='In attesa del QTH.';return}const now=new Date(),items=WB.map(([name,mhz])=>({name,mhz,w:bestWindow(name,mhz,now)}));grid.replaceChildren(...items.map(({name,w})=>renderBandCard(name,w)));refreshBandWindows(now);tbody.replaceChildren(...items.map(({name,w})=>{const tr=document.createElement('tr');[name,hh(w.start)+'–'+hh(w.end),w.zone,w.method].forEach(t=>{const el=document.createElement('td');el.textContent=t;tr.append(el)});return tr}));const count=items.filter(x=>x.w.model).length;stat.textContent=count?('Fonte ITU-R P.533 tramite CQDX: '+count+'/10 bande. Gli altri orari sono stime solari.'):'Fasce indicative da QTH, sole e indici NOAA; '+(pathStatus==='caricamento'?'previsioni P.533 in caricamento.':'P.533 non disponibile sul browser o servizio non raggiungibile.');if(ionMuf)stat.textContent+=' MUF(3000) osservata: '+ionMuf.muf.toFixed(1)+' MHz a '+ionMuf.name+' (ora, non nelle prossime 24h).';if(selectedBand)drawChart()}
-async function loadPaths(force=false){if(!qth)return;const locator=maiden(qth.lat,qth.lon).slice(0,4);if(!force&&locator===lastGrid&&Date.now()-modelFetchAt<45*60000)return;lastGrid=locator;modelFetchAt=Date.now();pathStatus='caricamento';pathData=[];renderDX();const key='hf_p533_'+locator;try{if(!force){const cache=JSON.parse(sessionStorage.getItem(key)||'null');if(cache?.ts&&Date.now()-cache.ts<3*3600000&&Array.isArray(cache.paths)){pathData=cache.paths;pathStatus='ok';renderDX();return}}}catch(e){}
-const tasks=WX.map(async z=>{const url='https://cqdx.io/api/v1/propagation/forecast?tx_grid='+locator+'&rx_grid='+z[1];const rows=readP533(await fetchWithTimeout(url,13000));if(!rows.length)throw Error('Risposta non riconosciuta');return {zone:z[0],rows}});const all=await Promise.allSettled(tasks);if(!qth||maiden(qth.lat,qth.lon).slice(0,4)!==locator)return;pathData=all.filter(x=>x.status==='fulfilled').map(x=>x.value);pathStatus=pathData.length?'ok':'non disponibile';try{if(pathData.length)sessionStorage.setItem(key,JSON.stringify({ts:Date.now(),paths:pathData}))}catch(e){}renderDX()}
+function renderDX(){
+ const grid=$('bands'),tbody=$('dx-rows'),stat=$('dx-engine');if(!grid||!tbody||!stat)return;
+ if(!qth){bandWindowItems=[];$('bands-now').hidden=true;$('bands-next').hidden=true;grid.textContent='Usa GPS o locator per gli orari personalizzati.';tbody.textContent='QTH necessario';stat.textContent='In attesa del QTH.';return}
+ const now=new Date(),items=WB.map(([name,mhz])=>({name,mhz,w:bestWindow(name,mhz,now)}));
+ for(const item of items)item.card=renderBandCard(item.name,item.w);
+ bandWindowItems=items;grid.replaceChildren(...items.map(x=>x.card));refreshBandWindows(now);
+ tbody.replaceChildren();
+ for(const {name,w} of items){
+  const add=parts=>{const tr=document.createElement('tr');parts.forEach(t=>{const el=document.createElement('td');el.textContent=t;tr.append(el)});tbody.append(tr)};
+  if(w.windows.length)for(const x of w.windows)add([name,slotLabel(x,now),x.zone,Math.round(x.level)+'% · '+(x.level>=70?'favorevole':'da provare')+' · P.533']);
+  else if(w.hasRows)add([name,'Nessuna fascia ≥50%','—','P.533']);
+  else if(w.fallback)add([name,slotLabel(w.fallback,now),w.fallback.zone,'Stima solare · non verificata']);
+  else add([name,'—','—','Dati non disponibili']);
+ }
+ const n=activePathCount();
+ stat.textContent=(n?'P.533 / CQDX: '+n+'/'+WX.length+' direzioni rappresentative'+(n<WX.length?' · copertura parziale':''):'P.533 non disponibile')+(pathStatus==='caricamento'?' · acquisizione progressiva in corso.':'.')+' Orari italiani; soglia ≥50%, non certezza di QSO.';
+ if(ionMuf)stat.textContent+=' MUF(3000) osservata: '+ionMuf.muf.toFixed(1)+' MHz a '+ionMuf.name+' (ora, non nelle prossime 24h).';
+ if(selectedBand)drawChart();
+}
+function delayModel(ms){return new Promise(resolve=>setTimeout(resolve,ms))}
+async function requestForecast(url){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
+ try{
+  const response=await fetch(url,{signal:controller.signal});
+  if(!response.ok){
+   const e=Error('HTTP '+response.status);e.status=response.status;
+   const retry=response.headers.get('Retry-After');
+   e.wait=retry&&/^\d+$/.test(retry)?Number(retry)*1000:retry?Math.max(0,Date.parse(retry)-Date.now()):60000;
+   throw e;
+  }
+  return await response.json();
+ }finally{clearTimeout(timer)}
+}
+async function loadPaths(){
+ if(!qth)return;
+ const locator=maiden(qth.lat,qth.lon).slice(0,4),same=locator===lastGrid;
+ if(same&&(modelRunning||Date.now()-modelFetchAt<5*60000))return;
+ const serial=++modelGeneration;
+ lastGrid=locator;modelFetchAt=Date.now();modelRunning=true;pathStatus='caricamento';
+ const key='hf_p533_v2_'+locator;
+ if(!same){pathData=[];ionMuf=null;try{const cache=JSON.parse(sessionStorage.getItem(key)||'[]');
+  if(Array.isArray(cache))pathData=cache.filter(x=>x.ts>Date.now()-MODEL_TTL&&Array.isArray(x.rows)&&WX.some(z=>z[0]===x.zone));
+ }catch(e){}}
+ pathData=pathData.filter(x=>x.ts>Date.now()-MODEL_TTL&&(!x.month||x.month===new Date().getUTCMonth()+1));
+ renderDX();
+ try{
+  for(const zone of WX){
+   if(serial!==modelGeneration)return;
+   if(pathData.some(x=>x.zone===zone[0]))continue;
+   const url='https://cqdx.io/api/v1/propagation/forecast?tx_grid='+locator+'&rx_grid='+zone[1];
+   // Il servizio consente una nuova previsione al minuto; le risposte cached sono esenti.
+   for(let attempt=0;attempt<2;attempt++){
+    if(serial!==modelGeneration)return;
+    try{
+     const forecast=await requestForecast(url),rows=readP533(forecast);
+     if(serial!==modelGeneration)return;
+     if(rows.length){
+      pathData.push({zone:zone[0],rows,month:forecast.month,ts:Date.now()});
+      try{sessionStorage.setItem(key,JSON.stringify(pathData))}catch(e){}
+      renderDX();
+     }
+     break;
+    } catch(e){
+     if(serial!==modelGeneration)return;
+     if((e.status===429||e.status===503)&&attempt===0){
+      const wait=Number.isFinite(e.wait)?Math.max(1000,e.wait):60000;
+      await delayModel(wait+500);
+     }else break;
+    }
+   }
+  }
+ }finally{
+  if(serial===modelGeneration){modelRunning=false;modelFetchAt=Date.now();pathStatus=pathData.length?'ok':'non disponibile';renderDX()}
+ }
+}
+
 async function loadIono(){if(!qth)return;try{const j=await fetchWithTimeout('https://skeds.sq3swg.com/api/v1/public/propagation',11000),p=(j.ionosondes||[]).filter(x=>num(x.mufF2)!==null&&num(x.lat)!==null&&num(x.lon)!==null);if(!p.length||!qth)return;const x=p.map(s=>({...s,d:Math.hypot((s.lat-qth.lat)*111,(s.lon-qth.lon)*76)})).sort((a,b)=>a.d-b.d)[0];ionMuf=x.d<1100?{muf:num(x.mufF2),name:x.name||x.code}:null;renderDX()}catch(e){}}
 
-$('refresh').addEventListener('click',()=>window.location.reload());$('mobile-refresh').addEventListener('click',update);bands(null,null);document.addEventListener('click',e=>{const card=e.target.closest('.band');if(!card)return;const names=['80 m','60 m','40 m','30 m','20 m','17 m','15 m','12 m','11 m','10 m'],mhz=[3.5,5.3,7.1,10.1,14.2,18.1,21.2,24.9,27,28.4],i=names.indexOf(card.querySelector('strong')?.textContent);if(i<0)return;document.querySelectorAll('.band').forEach(x=>x.classList.remove('selected'));card.classList.add('selected');selectedBand={name:names[i],mhz:mhz[i]};$('chart-title').textContent='Stima indicativa per '+selectedBand.name+' · prossime 24 ore';drawChart()});window.addEventListener('resize',drawChart);let qthRestored=false;try{const prev=localStorage.getItem('hf_locator');if(prev){const v=parseLocator(prev);if(v){setQth(v.lat,v.lon,'QTH memorizzato');qthRestored=true}}}catch(e){}if(!qthRestored&&navigator.geolocation){navigator.geolocation.getCurrentPosition(p=>setQth(p.coords.latitude,p.coords.longitude,'GPS'),()=>{}, {enableHighAccuracy:false,timeout:9000,maximumAge:600000})}update();setInterval(update,300000);
+$('refresh').addEventListener('click',()=>window.location.reload());$('mobile-refresh').addEventListener('click',update);bands(null,null);document.addEventListener('click',e=>{const card=e.target.closest('.band');if(!card)return;const names=['80 m','60 m','40 m','30 m','20 m','17 m','15 m','12 m','11 m','10 m'],mhz=[3.5,5.3,7.1,10.1,14.2,18.1,21.2,24.9,27,28.4],i=names.indexOf(card.querySelector('strong')?.textContent);if(i<0)return;document.querySelectorAll('.band').forEach(x=>x.classList.remove('selected'));card.classList.add('selected');selectedBand={name:names[i],mhz:mhz[i]};$('chart-title').textContent='Stima indicativa per '+selectedBand.name+' · prossime 24 ore';drawChart()});window.addEventListener('resize',drawChart);setTimeout(()=>{let qthRestored=false;try{const prev=localStorage.getItem('hf_locator');if(prev){const v=parseLocator(prev);if(v){setQth(v.lat,v.lon,'QTH memorizzato');qthRestored=true}}}catch(e){}if(!qthRestored&&navigator.geolocation){navigator.geolocation.getCurrentPosition(p=>setQth(p.coords.latitude,p.coords.longitude,'GPS'),()=>{}, {enableHighAccuracy:false,timeout:9000,maximumAge:600000})}},0);update();setInterval(update,300000);
 
 const repeatersFrame=$('repeaters-frame');
 let repeatersResizeObserver;
@@ -725,7 +835,20 @@ async function loadLive(){
   $('spot-state').textContent='DX Live non disponibile: fonti dirette e dati di riserva non raggiungibili. Nuovo tentativo tra 5 minuti.';
  }
  refreshDxCountryOptions();
- renderLive();
+ renderLive();renderHFObserved();
+}
+function renderHFObserved(){
+ const el=$('hf-ssb-observed');if(!el)return;
+ const cutoff=Date.now()-45*60000;
+ const byBand=new Map();
+ for(const spot of liveSpots){
+  if(spot.mode!=='SSB'||Date.parse(spot.timestamp)<cutoff||Date.parse(spot.timestamp)>Date.now()+60000)continue;
+  // Receive reports from Italian calls (CQ15 subset); exclude self-spots.
+  if(dxCountry(spot.spotter)!=='Italia'||spot.dx.toUpperCase()===spot.spotter.toUpperCase()||!Number.isFinite(Date.parse(spot.timestamp)))continue;
+  const name=WB.find(([n])=>{const range=dxBandRanges[n.split(' ')[0]];return range&&spot.frequency_mhz>=range[0]&&spot.frequency_mhz<=range[1]})?.[0];
+  if(name&&!byBand.has(name))byBand.set(name,spot);
+ }
+ el.textContent=byBand.size?'SSB segnalata da nominativi italiani (ultimi 45 min): '+[...byBand].map(([n,x])=>n+' · '+x.dx+' '+x.frequency_mhz.toFixed(3)+' MHz, '+hh(new Date(x.timestamp))).join(' | ')+' · spot, non garanzia dal tuo QTH.':'SSB segnalata da nominativi italiani: nessuno spot recente disponibile negli ultimi 45 min. Non implica banda chiusa.';
 }
 function dxSetHistory(enabled){
  liveHistory=enabled;
