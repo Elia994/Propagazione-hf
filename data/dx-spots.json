@@ -1,7 +1,7 @@
 {
-  "checked_at": "2026-12-30T09:58:45Z",
+  "checked_at": "2026-12-30T17:28:41Z",
   "status": "ok",
-  "new_spots": 199,
+  "new_spots": 198,
   "sources_ok": [
     "HamQTH",
     "SQ3SWG",
@@ -9,6 +9,1986 @@
   ],
   "errors": [],
   "spots": [
+    {
+      "frequency_mhz": 7.034,
+      "mode": "CW",
+      "dx": "KU3S",
+      "spotter": "VE2JCW",
+      "utc": "1728",
+      "comment": "",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:28:00Z"
+    },
+    {
+      "frequency_mhz": 14.051,
+      "mode": "CW",
+      "dx": "W1AW/9WI",
+      "spotter": "N7UVH",
+      "utc": "1728",
+      "comment": "CW",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:28:00Z"
+    },
+    {
+      "frequency_mhz": 21.305,
+      "mode": "SSB",
+      "dx": "W1AW/1VT",
+      "spotter": "W1SJ",
+      "utc": "1728",
+      "comment": "Vermont !",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:28:00Z"
+    },
+    {
+      "frequency_mhz": 5.36,
+      "mode": "DIGI",
+      "dx": "EA1FTJ",
+      "spotter": "EA10376FD",
+      "utc": "1728",
+      "comment": "CQ CQ hota ES-H0168",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:28:00Z"
+    },
+    {
+      "frequency_mhz": 144.39,
+      "mode": "SSB",
+      "dx": "KB0RB",
+      "spotter": "CE4JWI",
+      "utc": "1727",
+      "comment": "2M PKT OTA APRS 172827Z",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:27:00Z"
+    },
+    {
+      "frequency_mhz": 14.057,
+      "mode": "CW",
+      "dx": "WA1VEI",
+      "spotter": "WA1VEI",
+      "utc": "1727",
+      "comment": "[-WWFF-] KFF-0320 Assabet River CW",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:27:00Z"
+    },
+    {
+      "frequency_mhz": 14.035,
+      "mode": "CW",
+      "dx": "W1AW/4",
+      "spotter": "NN4SS",
+      "utc": "1727",
+      "comment": "America 250 SC CW",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:27:00Z"
+    },
+    {
+      "frequency_mhz": 14.283,
+      "mode": "SSB",
+      "dx": "KR9K",
+      "spotter": "N1XSS",
+      "utc": "1727",
+      "comment": "POA  0936",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:27:00Z"
+    },
+    {
+      "frequency_mhz": 14.342,
+      "mode": "SSB",
+      "dx": "8P5KM",
+      "spotter": "K3AFF",
+      "utc": "1727",
+      "comment": "",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:27:00Z"
+    },
+    {
+      "frequency_mhz": 14.205,
+      "mode": "SSB",
+      "dx": "EA2FJW",
+      "spotter": "EA2FJW",
+      "utc": "1727",
+      "comment": "POTA ES-2501 - POTA ES-1406 - TOTA EAR-0333 - TOTA EAR-0343",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:27:00Z"
+    },
+    {
+      "frequency_mhz": 7.074,
+      "mode": "FT8",
+      "dx": "HS0ZOY",
+      "spotter": "DG8NCO",
+      "utc": "1725",
+      "comment": "FT8 -8 dB 355 Hz",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:25:00Z"
+    },
+    {
+      "frequency_mhz": 7.114,
+      "mode": "SSB",
+      "dx": "EA3KE",
+      "spotter": "DL9ET",
+      "utc": "1725",
+      "comment": "",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:25:00Z"
+    },
+    {
+      "frequency_mhz": 14.074,
+      "mode": "DIGI",
+      "dx": "W1AW/1VT",
+      "spotter": "K1TTW",
+      "utc": "1725",
+      "comment": "cq from VT",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:25:00Z"
+    },
+    {
+      "frequency_mhz": 14.295,
+      "mode": "SSB",
+      "dx": "KE5AQD",
+      "spotter": "KE5AQD",
+      "utc": "1725",
+      "comment": "[-WWFF-] KFF-3038 McKinney Falls SSB",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:25:00Z"
+    },
+    {
+      "frequency_mhz": 14.342,
+      "mode": "SSB",
+      "dx": "8P5KM",
+      "spotter": "J6/8P5KH",
+      "utc": "1725",
+      "comment": "BB-0034 POTA",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:25:00Z"
+    },
+    {
+      "frequency_mhz": 14.074,
+      "mode": "DIGI",
+      "dx": "VE2CAR",
+      "spotter": "VE2CAR",
+      "utc": "1724",
+      "comment": "",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:24:00Z"
+    },
+    {
+      "frequency_mhz": 3.6895,
+      "mode": "SSB",
+      "dx": "DA50HEB",
+      "spotter": "F8DRA",
+      "utc": "1724",
+      "comment": "SES TNX QSO",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:24:00Z"
+    },
+    {
+      "frequency_mhz": 14.035,
+      "mode": "CW",
+      "dx": "W1AW/4",
+      "spotter": "NU1O",
+      "utc": "1724",
+      "comment": "5NN SC",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:24:00Z"
+    },
+    {
+      "frequency_mhz": 10.128,
+      "mode": "CW",
+      "dx": "EA2PW",
+      "spotter": "IZ0FVD",
+      "utc": "1724",
+      "comment": "cq cq",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:24:00Z"
+    },
+    {
+      "frequency_mhz": 14.08,
+      "mode": "FT4",
+      "dx": "W1AW/9",
+      "spotter": "W2DSX",
+      "utc": "1724",
+      "comment": "FT4 WI",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:24:00Z"
+    },
+    {
+      "frequency_mhz": 7.135,
+      "mode": "SSB",
+      "dx": "IQ9PXX",
+      "spotter": "IU4SQT",
+      "utc": "1724",
+      "comment": "TNX 73",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:24:00Z"
+    },
+    {
+      "frequency_mhz": 7.0475,
+      "mode": "FT4",
+      "dx": "EN35UARL",
+      "spotter": "UW5KW",
+      "utc": "1724",
+      "comment": "FT4, UARL-35",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:24:00Z"
+    },
+    {
+      "frequency_mhz": 10.1375,
+      "mode": "FT8",
+      "dx": "MM7JDY",
+      "spotter": "EA5AJX",
+      "utc": "1723",
+      "comment": "IM98<>IO77 FT8",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:23:00Z"
+    },
+    {
+      "frequency_mhz": 14.034,
+      "mode": "CW",
+      "dx": "W1AW/5NM",
+      "spotter": "N7UVH",
+      "utc": "1723",
+      "comment": "CW",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:23:00Z"
+    },
+    {
+      "frequency_mhz": 3.573,
+      "mode": "DIGI",
+      "dx": "UE27S",
+      "spotter": "UA3SCU",
+      "utc": "1723",
+      "comment": "CQ DIPLOM M-DX",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:23:00Z"
+    },
+    {
+      "frequency_mhz": 14.0752,
+      "mode": "FT8",
+      "dx": "W1AW/5AR",
+      "spotter": "WB2FVR",
+      "utc": "1723",
+      "comment": "FT8",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:23:00Z"
+    },
+    {
+      "frequency_mhz": 7.045,
+      "mode": "FT4",
+      "dx": "UE27N",
+      "spotter": "IZ5WTV",
+      "utc": "1723",
+      "comment": "FT4 - 01 DB TNX TO QSO 73",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:23:00Z"
+    },
+    {
+      "frequency_mhz": 14.034,
+      "mode": "CW",
+      "dx": "W1AW/5",
+      "spotter": "NU1O",
+      "utc": "1723",
+      "comment": "NM",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:23:00Z"
+    },
+    {
+      "frequency_mhz": 7.074,
+      "mode": "DIGI",
+      "dx": "IT9ECY",
+      "spotter": "IZ0JGE",
+      "utc": "1722",
+      "comment": "AUGURS AT THE END OF THE YEAR",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:22:00Z"
+    },
+    {
+      "frequency_mhz": 3.5145,
+      "mode": "CW",
+      "dx": "R2027NY",
+      "spotter": "DL8DWW",
+      "utc": "1722",
+      "comment": "SES",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:22:00Z"
+    },
+    {
+      "frequency_mhz": 3.66,
+      "mode": "SSB",
+      "dx": "I3RXJ",
+      "spotter": "IZ7KGB",
+      "utc": "1722",
+      "comment": "Calendario 2027",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:22:00Z"
+    },
+    {
+      "frequency_mhz": 14.225,
+      "mode": "SSB",
+      "dx": "W1AW/1VT",
+      "spotter": "IZ0OVW",
+      "utc": "1722",
+      "comment": "5/7  tnk HNY",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:22:00Z"
+    },
+    {
+      "frequency_mhz": 7.074,
+      "mode": "FT8",
+      "dx": "S79/OL1T",
+      "spotter": "JE6JNC",
+      "utc": "1721",
+      "comment": "FT8",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:21:00Z"
+    },
+    {
+      "frequency_mhz": 7.13,
+      "mode": "SSB",
+      "dx": "MW0NNX",
+      "spotter": "IU3ULA",
+      "utc": "1721",
+      "comment": "LSB JN66bc -> IO81jn",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:21:00Z"
+    },
+    {
+      "frequency_mhz": 3.573,
+      "mode": "DIGI",
+      "dx": "EA5JMO",
+      "spotter": "EA5KK",
+      "utc": "1721",
+      "comment": "REPESCA DIP DLPCV INFO HFRADIO",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:21:00Z"
+    },
+    {
+      "frequency_mhz": 28.2,
+      "mode": "SSB",
+      "dx": "ZS6DN/B",
+      "spotter": "F4CXO",
+      "utc": "1721",
+      "comment": "JN26PP<>KG44DC 529",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:21:00Z"
+    },
+    {
+      "frequency_mhz": 14.2178,
+      "mode": "SSB",
+      "dx": "N0OZZ",
+      "spotter": "F5NZO",
+      "utc": "1721",
+      "comment": "USB POTA US-12967 JN16>EM72",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:21:00Z"
+    },
+    {
+      "frequency_mhz": 7.153,
+      "mode": "SSB",
+      "dx": "I0MYE",
+      "spotter": "EA4HWX",
+      "utc": "1721",
+      "comment": "Cq cq dx",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:21:00Z"
+    },
+    {
+      "frequency_mhz": 14.03,
+      "mode": "CW",
+      "dx": "W1AW/7",
+      "spotter": "NU1O",
+      "utc": "1721",
+      "comment": "WA",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:21:00Z"
+    },
+    {
+      "frequency_mhz": 10.1375,
+      "mode": "FT8",
+      "dx": "MM7MVG",
+      "spotter": "EA5AJX",
+      "utc": "1720",
+      "comment": "IM98<>IO77 FT8",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:20:00Z"
+    },
+    {
+      "frequency_mhz": 7.135,
+      "mode": "SSB",
+      "dx": "IQ9PXX",
+      "spotter": "F8DRA",
+      "utc": "1720",
+      "comment": "SES",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:20:00Z"
+    },
+    {
+      "frequency_mhz": 14.0752,
+      "mode": "FT8",
+      "dx": "W1AW/5LA",
+      "spotter": "WB2FVR",
+      "utc": "1720",
+      "comment": "FT8",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:20:00Z"
+    },
+    {
+      "frequency_mhz": 10.128,
+      "mode": "CW",
+      "dx": "EA2PW",
+      "spotter": "EA2PW",
+      "utc": "1720",
+      "comment": "CW in91wb40",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:20:00Z"
+    },
+    {
+      "frequency_mhz": 14.08,
+      "mode": "FT4",
+      "dx": "K2LAM",
+      "spotter": "EB3WH",
+      "utc": "1719",
+      "comment": "FT4 -2 db 625 Hz FN30 HNY :-)",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:19:00Z"
+    },
+    {
+      "frequency_mhz": 14.0336,
+      "mode": "CW",
+      "dx": "VE2ZDX",
+      "spotter": "KF9R",
+      "utc": "1719",
+      "comment": "",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:19:00Z"
+    },
+    {
+      "frequency_mhz": 14.035,
+      "mode": "CW",
+      "dx": "W1AW/4SC",
+      "spotter": "N7UVH",
+      "utc": "1719",
+      "comment": "IOTA ALBEMAR",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:19:00Z"
+    },
+    {
+      "frequency_mhz": 7.0475,
+      "mode": "FT4",
+      "dx": "EK/RX3DPK",
+      "spotter": "SV1VS",
+      "utc": "1719",
+      "comment": "FT4 +15dB 1926Hz",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:19:00Z"
+    },
+    {
+      "frequency_mhz": 14.225,
+      "mode": "SSB",
+      "dx": "W1AW/1",
+      "spotter": "NU1O",
+      "utc": "1718",
+      "comment": "VT",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:18:00Z"
+    },
+    {
+      "frequency_mhz": 14.225,
+      "mode": "SSB",
+      "dx": "W1AW/1VT",
+      "spotter": "KJ4YM",
+      "utc": "1718",
+      "comment": "",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:18:00Z"
+    },
+    {
+      "frequency_mhz": 144.36,
+      "mode": "DIGI",
+      "dx": "IW1CHX",
+      "spotter": "SM5KWU",
+      "utc": "1718",
+      "comment": "JO89IP<MS>JN35 MSK144 +2 dB",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:18:00Z"
+    },
+    {
+      "frequency_mhz": 7.189,
+      "mode": "SSB",
+      "dx": "ON4BW",
+      "spotter": "9A5THR",
+      "utc": "1718",
+      "comment": "((( CQ )))",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:18:00Z"
+    },
+    {
+      "frequency_mhz": 1.84,
+      "mode": "FT4",
+      "dx": "R027NY",
+      "spotter": "R7NO",
+      "utc": "1717",
+      "comment": "FT4",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:17:00Z"
+    },
+    {
+      "frequency_mhz": 14.035,
+      "mode": "CW",
+      "dx": "W1AW/4",
+      "spotter": "NN4SS",
+      "utc": "1717",
+      "comment": "America 250 SC CW",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:17:00Z"
+    },
+    {
+      "frequency_mhz": 28.074,
+      "mode": "FT8",
+      "dx": "D44AG",
+      "spotter": "W4QJ",
+      "utc": "1717",
+      "comment": "FT8",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:17:00Z"
+    },
+    {
+      "frequency_mhz": 7.074,
+      "mode": "FT8",
+      "dx": "EN35UARL",
+      "spotter": "UW5KW",
+      "utc": "1717",
+      "comment": "FT8, UARL-35",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:17:00Z"
+    },
+    {
+      "frequency_mhz": 18.08,
+      "mode": "CW",
+      "dx": "WP3Y",
+      "spotter": "WP3Y",
+      "utc": "1717",
+      "comment": "FER POSSIBLE CW QSO WITH PUERTO RICO TNX",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:17:00Z"
+    },
+    {
+      "frequency_mhz": 14.2439,
+      "mode": "SSB",
+      "dx": "KD8JJF",
+      "spotter": "F5NZO",
+      "utc": "1717",
+      "comment": "USB POTA US-5447 JN16UQ>EN91DC",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:17:00Z"
+    },
+    {
+      "frequency_mhz": 7.045,
+      "mode": "FT8",
+      "dx": "A33AA",
+      "spotter": "IZ5WTV",
+      "utc": "1717",
+      "comment": "FT8 - 07 DB TNX TO QSO 73",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:17:00Z"
+    },
+    {
+      "frequency_mhz": 14.0752,
+      "mode": "FT8",
+      "dx": "KN4OXI",
+      "spotter": "WB2FVR",
+      "utc": "1716",
+      "comment": "FT8",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:16:00Z"
+    },
+    {
+      "frequency_mhz": 7.009,
+      "mode": "CW",
+      "dx": "M0FUS",
+      "spotter": "EA1BIA",
+      "utc": "1716",
+      "comment": "tnx QSO Paul",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:16:00Z"
+    },
+    {
+      "frequency_mhz": 7.017,
+      "mode": "CW",
+      "dx": "LZ6K",
+      "spotter": "HB9CLZ",
+      "utc": "1716",
+      "comment": "",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:16:00Z"
+    },
+    {
+      "frequency_mhz": 7.045,
+      "mode": "FT4",
+      "dx": "A33AA",
+      "spotter": "IZ7BMX",
+      "utc": "1715",
+      "comment": "ft4",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:15:00Z"
+    },
+    {
+      "frequency_mhz": 7.0285,
+      "mode": "CW",
+      "dx": "F5MMX",
+      "spotter": "DG9OBI",
+      "utc": "1715",
+      "comment": "tnx qso es HNY",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:15:00Z"
+    },
+    {
+      "frequency_mhz": 14.225,
+      "mode": "SSB",
+      "dx": "W1AW/1VT",
+      "spotter": "W1SJ",
+      "utc": "1715",
+      "comment": "Vermont !",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:15:00Z"
+    },
+    {
+      "frequency_mhz": 10.136,
+      "mode": "DIGI",
+      "dx": "S79/OL1T",
+      "spotter": "RN7T",
+      "utc": "1715",
+      "comment": "TNX 73",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:15:00Z"
+    },
+    {
+      "frequency_mhz": 21.24,
+      "mode": "SSB",
+      "dx": "PY1KA",
+      "spotter": "VE9CF",
+      "utc": "1715",
+      "comment": "POTA BR-0799 Maric Protected Landscape Area",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:15:00Z"
+    },
+    {
+      "frequency_mhz": 3.52,
+      "mode": "CW",
+      "dx": "DP75HSC",
+      "spotter": "IW3ILM",
+      "utc": "1714",
+      "comment": "",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:14:00Z"
+    },
+    {
+      "frequency_mhz": 3.689,
+      "mode": "SSB",
+      "dx": "DA50HEB",
+      "spotter": "DL4NWM",
+      "utc": "1714",
+      "comment": "Special Call 50th aniversary B12 Hersbrucj, calling CQ",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:14:00Z"
+    },
+    {
+      "frequency_mhz": 144.1763,
+      "mode": "DIGI",
+      "dx": "IZ0CUV",
+      "spotter": "IK2OFO",
+      "utc": "1714",
+      "comment": "JN45PB<TR>JN62JT",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:14:00Z"
+    },
+    {
+      "frequency_mhz": 18.077,
+      "mode": "CW",
+      "dx": "WA1VEI",
+      "spotter": "K4PP",
+      "utc": "1714",
+      "comment": "[-WWFF-] KFF-0320 Assabet River CW Re-spotted via RBN",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:14:00Z"
+    },
+    {
+      "frequency_mhz": 145.4,
+      "mode": "SSB",
+      "dx": "RZ6C",
+      "spotter": "RN6DC",
+      "utc": "1714",
+      "comment": "SSB",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:14:00Z"
+    },
+    {
+      "frequency_mhz": 3.573,
+      "mode": "FT8",
+      "dx": "R3ZX",
+      "spotter": "R6AS",
+      "utc": "1714",
+      "comment": "<TR> FT8 +5 dB 479 Hz",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:14:00Z"
+    },
+    {
+      "frequency_mhz": 3.689,
+      "mode": "SSB",
+      "dx": "DA35HEB",
+      "spotter": "DL4NWM",
+      "utc": "1713",
+      "comment": "Special Call 50th aniversary auf B12 Hersbruck, calling CQ",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:13:00Z"
+    },
+    {
+      "frequency_mhz": 21.215,
+      "mode": "SSB",
+      "dx": "VE5CLV",
+      "spotter": "VE9CF",
+      "utc": "1713",
+      "comment": "POTA CA-2857 Statue of Queen Elizabeth II riding Burmese Regional Park Recr",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:13:00Z"
+    },
+    {
+      "frequency_mhz": 7.162,
+      "mode": "SSB",
+      "dx": "IT9AUG",
+      "spotter": "DL9ET",
+      "utc": "1713",
+      "comment": "cq dx asia",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:13:00Z"
+    },
+    {
+      "frequency_mhz": 144.174,
+      "mode": "FT8",
+      "dx": "IT9IVN",
+      "spotter": "IT9IVN",
+      "utc": "1712",
+      "comment": "cq cq ft8",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:12:00Z"
+    },
+    {
+      "frequency_mhz": 3.646,
+      "mode": "SSB",
+      "dx": "RA3RTB",
+      "spotter": "RA6AAW",
+      "utc": "1712",
+      "comment": "vsem",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:12:00Z"
+    },
+    {
+      "frequency_mhz": 3.5271,
+      "mode": "CW",
+      "dx": "LZ1KX",
+      "spotter": "UG5F",
+      "utc": "1712",
+      "comment": "tnx QSO, GL",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:12:00Z"
+    },
+    {
+      "frequency_mhz": 3.573,
+      "mode": "DIGI",
+      "dx": "R6YG",
+      "spotter": "R6YG",
+      "utc": "1711",
+      "comment": "MDXC member",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:11:00Z"
+    },
+    {
+      "frequency_mhz": 7.0195,
+      "mode": "CW",
+      "dx": "EA3X",
+      "spotter": "HB9CLZ",
+      "utc": "1711",
+      "comment": "",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:11:00Z"
+    },
+    {
+      "frequency_mhz": 144.1763,
+      "mode": "DIGI",
+      "dx": "IU0ERZ",
+      "spotter": "IK2OFO",
+      "utc": "1711",
+      "comment": "JN45PB<TR>JN62CK",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:11:00Z"
+    },
+    {
+      "frequency_mhz": 7.074,
+      "mode": "FT8",
+      "dx": "BA6CC",
+      "spotter": "ON8ON",
+      "utc": "1710",
+      "comment": "FT8 CQ 1st -14 on Vertical Rybakov",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:10:00Z"
+    },
+    {
+      "frequency_mhz": 7.0194,
+      "mode": "CW",
+      "dx": "EA3X",
+      "spotter": "DD2CW",
+      "utc": "1710",
+      "comment": "test",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:10:00Z"
+    },
+    {
+      "frequency_mhz": 10.136,
+      "mode": "FT8",
+      "dx": "3A2MW",
+      "spotter": "F6ITD",
+      "utc": "1710",
+      "comment": "FT8 -06dB from JN33 1932Hz",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:10:00Z"
+    },
+    {
+      "frequency_mhz": 144.39,
+      "mode": "SSB",
+      "dx": "M7SUH",
+      "spotter": "CE4JWI",
+      "utc": "1709",
+      "comment": "2M PKT OTA APRS 171013Z",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:09:00Z"
+    },
+    {
+      "frequency_mhz": 14.228,
+      "mode": "SSB",
+      "dx": "S54VV",
+      "spotter": "WC0M",
+      "utc": "1709",
+      "comment": "Calling CQ - TNX Vid",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:09:00Z"
+    },
+    {
+      "frequency_mhz": 7.039,
+      "mode": "CW",
+      "dx": "IU7WET",
+      "spotter": "IQ7PU",
+      "utc": "1709",
+      "comment": "CQ CW",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:09:00Z"
+    },
+    {
+      "frequency_mhz": 3.573,
+      "mode": "FT8",
+      "dx": "R6DJR",
+      "spotter": "R6AS",
+      "utc": "1709",
+      "comment": "<TR> FT8 -12 dB 477 Hz",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:09:00Z"
+    },
+    {
+      "frequency_mhz": 7.045,
+      "mode": "DIGI",
+      "dx": "A33AA",
+      "spotter": "JA4DNO",
+      "utc": "1708",
+      "comment": "ft 4",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:08:00Z"
+    },
+    {
+      "frequency_mhz": 3.604,
+      "mode": "DIGI",
+      "dx": "RW4CNG",
+      "spotter": "RA6AAW",
+      "utc": "1708",
+      "comment": "with company",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:08:00Z"
+    },
+    {
+      "frequency_mhz": 28.305,
+      "mode": "SSB",
+      "dx": "IZ0CWW/B",
+      "spotter": "K8KCI",
+      "utc": "1708",
+      "comment": "SSB",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:08:00Z"
+    },
+    {
+      "frequency_mhz": 7.074,
+      "mode": "FT8",
+      "dx": "E21EIC",
+      "spotter": "ON8ON",
+      "utc": "1708",
+      "comment": "FT8 CQ 2nd -11 on Vertical Rybakov",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:08:00Z"
+    },
+    {
+      "frequency_mhz": 7.0195,
+      "mode": "CW",
+      "dx": "PA3AAV",
+      "spotter": "DD2CW",
+      "utc": "1708",
+      "comment": "test cw",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:08:00Z"
+    },
+    {
+      "frequency_mhz": 7.074,
+      "mode": "FT8",
+      "dx": "IT9ECY",
+      "spotter": "II9MWE",
+      "utc": "1708",
+      "comment": "FT8 HERE ACTIV HRT END-OF YEAR WISSH",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:08:00Z"
+    },
+    {
+      "frequency_mhz": 14.283,
+      "mode": "SSB",
+      "dx": "KR9K",
+      "spotter": "NU1O",
+      "utc": "1707",
+      "comment": "",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:07:00Z"
+    },
+    {
+      "frequency_mhz": 7.026,
+      "mode": "CW",
+      "dx": "OS5Z",
+      "spotter": "EA1BIA",
+      "utc": "1707",
+      "comment": "tnx QSO Marc",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:07:00Z"
+    },
+    {
+      "frequency_mhz": 144.32,
+      "mode": "SSB",
+      "dx": "F1DLT",
+      "spotter": "F6BZJ",
+      "utc": "1707",
+      "comment": "IN96NM<TR>JN27XG 55/57 73 PAT",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:07:00Z"
+    },
+    {
+      "frequency_mhz": 18.1,
+      "mode": "FT8",
+      "dx": "C93PA",
+      "spotter": "CT7AUT",
+      "utc": "1706",
+      "comment": "FT8 +11 dB 1641 Hz",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:06:00Z"
+    },
+    {
+      "frequency_mhz": 7.153,
+      "mode": "SSB",
+      "dx": "IK0FGL",
+      "spotter": "II1VVF",
+      "utc": "1706",
+      "comment": "good dx Massimo",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:06:00Z"
+    },
+    {
+      "frequency_mhz": 14.035,
+      "mode": "CW",
+      "dx": "W1AW/4SC",
+      "spotter": "N7QXB",
+      "utc": "1706",
+      "comment": "",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:06:00Z"
+    },
+    {
+      "frequency_mhz": 7.025,
+      "mode": "CW",
+      "dx": "SV9MBH",
+      "spotter": "F4UJU",
+      "utc": "1705",
+      "comment": "CW JN06IJ>KM25MH",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:05:00Z"
+    },
+    {
+      "frequency_mhz": 14.035,
+      "mode": "CW",
+      "dx": "W1AW/4",
+      "spotter": "NN4SS",
+      "utc": "1705",
+      "comment": "America 250 SC CW",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:05:00Z"
+    },
+    {
+      "frequency_mhz": 3.52,
+      "mode": "CW",
+      "dx": "DP75HSC",
+      "spotter": "UG5F",
+      "utc": "1704",
+      "comment": "tnx QSO, GL",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:04:00Z"
+    },
+    {
+      "frequency_mhz": 3.614,
+      "mode": "SSB",
+      "dx": "RV3ZN",
+      "spotter": "RA6AAW",
+      "utc": "1704",
+      "comment": "SSB",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:04:00Z"
+    },
+    {
+      "frequency_mhz": 14.051,
+      "mode": "CW",
+      "dx": "W1AW/9WI",
+      "spotter": "W9XT",
+      "utc": "1704",
+      "comment": "",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:04:00Z"
+    },
+    {
+      "frequency_mhz": 144.1763,
+      "mode": "DIGI",
+      "dx": "DG7NT",
+      "spotter": "IK2OFO",
+      "utc": "1704",
+      "comment": "JN45PB<TR>JN47QQ",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:04:00Z"
+    },
+    {
+      "frequency_mhz": 3.56,
+      "mode": "CW",
+      "dx": "DL0VLP",
+      "spotter": "DM4EA",
+      "utc": "1704",
+      "comment": "cq GQRP W/S #9999",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:04:00Z"
+    },
+    {
+      "frequency_mhz": 144.174,
+      "mode": "FT8",
+      "dx": "IT9IVN",
+      "spotter": "IT9IVN",
+      "utc": "1704",
+      "comment": "cq cq ft8",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:04:00Z"
+    },
+    {
+      "frequency_mhz": 14.322,
+      "mode": "SSB",
+      "dx": "K4BEL",
+      "spotter": "F8DRA",
+      "utc": "1704",
+      "comment": "TNX QSO POTA US-10015",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:04:00Z"
+    },
+    {
+      "frequency_mhz": 18.1024,
+      "mode": "DIGI",
+      "dx": "TF1EM",
+      "spotter": "NP3V",
+      "utc": "1704",
+      "comment": "",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:04:00Z"
+    },
+    {
+      "frequency_mhz": 144.1763,
+      "mode": "DIGI",
+      "dx": "DK2DB",
+      "spotter": "IK2OFO",
+      "utc": "1703",
+      "comment": "JN45PB<>JN48FW",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:03:00Z"
+    },
+    {
+      "frequency_mhz": 14.085,
+      "mode": "DIGI",
+      "dx": "C5H",
+      "spotter": "F4HSR",
+      "utc": "1703",
+      "comment": "CCC C5*",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:03:00Z"
+    },
+    {
+      "frequency_mhz": 7.027,
+      "mode": "CW",
+      "dx": "R3EI",
+      "spotter": "HB9CLZ",
+      "utc": "1702",
+      "comment": "",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:02:00Z"
+    },
+    {
+      "frequency_mhz": 144.1763,
+      "mode": "DIGI",
+      "dx": "IC8FAX",
+      "spotter": "IK2OFO",
+      "utc": "1702",
+      "comment": "JN45PB<>JN70CN",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:02:00Z"
+    },
+    {
+      "frequency_mhz": 18.133,
+      "mode": "SSB",
+      "dx": "W8EEQ",
+      "spotter": "AF5I",
+      "utc": "1702",
+      "comment": "",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:02:00Z"
+    },
+    {
+      "frequency_mhz": 3.565,
+      "mode": "CW",
+      "dx": "SP4JFR",
+      "spotter": "UG5F",
+      "utc": "1702",
+      "comment": "tnx QSO, GL",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:02:00Z"
+    },
+    {
+      "frequency_mhz": 10.136,
+      "mode": "FT8",
+      "dx": "EA3JCI",
+      "spotter": "IW1DQS",
+      "utc": "1701",
+      "comment": "FT8 -11 dB from JN01",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:01:00Z"
+    },
+    {
+      "frequency_mhz": 7.074,
+      "mode": "FT8",
+      "dx": "EN35UARL",
+      "spotter": "UW5KW",
+      "utc": "1701",
+      "comment": "FT8, UARL-35",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:01:00Z"
+    },
+    {
+      "frequency_mhz": 3.58,
+      "mode": "PSK31",
+      "dx": "W7DGM",
+      "spotter": "W7DGM",
+      "utc": "1701",
+      "comment": "CQ PSK31",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:01:00Z"
+    },
+    {
+      "frequency_mhz": 14.265,
+      "mode": "SSB",
+      "dx": "W1AW/0",
+      "spotter": "NU1O",
+      "utc": "1700",
+      "comment": "",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:00:00Z"
+    },
+    {
+      "frequency_mhz": 10.136,
+      "mode": "FT8",
+      "dx": "4U1UN",
+      "spotter": "IW1DQS",
+      "utc": "1700",
+      "comment": "FT8 -08 dB from FN30",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:00:00Z"
+    },
+    {
+      "frequency_mhz": 7.033,
+      "mode": "CW",
+      "dx": "IK1LJG",
+      "spotter": "EA1BIA",
+      "utc": "1700",
+      "comment": "tnx QSO Bruno",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:00:00Z"
+    },
+    {
+      "frequency_mhz": 21.074,
+      "mode": "DIGI",
+      "dx": "W1AW/1VT",
+      "spotter": "K1TTW",
+      "utc": "1700",
+      "comment": "cq from VT",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:00:00Z"
+    },
+    {
+      "frequency_mhz": 7.183,
+      "mode": "SSB",
+      "dx": "EI9HX",
+      "spotter": "EI9HX",
+      "utc": "1700",
+      "comment": "",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T17:00:00Z"
+    },
+    {
+      "frequency_mhz": 10.105,
+      "mode": "CW",
+      "dx": "4U1A",
+      "spotter": "F4UJU",
+      "utc": "1659",
+      "comment": "CW JN06IJ>JN88EF",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:59:00Z"
+    },
+    {
+      "frequency_mhz": 14.0248,
+      "mode": "CW",
+      "dx": "W0CCA",
+      "spotter": "EA3FNT",
+      "utc": "1659",
+      "comment": "TNX QSO CAP",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:59:00Z"
+    },
+    {
+      "frequency_mhz": 7.074,
+      "mode": "DIGI",
+      "dx": "IU8OBT",
+      "spotter": "GM4SUF",
+      "utc": "1659",
+      "comment": "",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:59:00Z"
+    },
+    {
+      "frequency_mhz": 14.085,
+      "mode": "FT4",
+      "dx": "C5H",
+      "spotter": "F4GJE",
+      "utc": "1659",
+      "comment": "FT4 mshv",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:59:00Z"
+    },
+    {
+      "frequency_mhz": 7.123,
+      "mode": "SSB",
+      "dx": "EI6DX",
+      "spotter": "F4LWT",
+      "utc": "1659",
+      "comment": "LSB",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:59:00Z"
+    },
+    {
+      "frequency_mhz": 18.1019,
+      "mode": "FT8",
+      "dx": "AD8J",
+      "spotter": "G7CNF",
+      "utc": "1658",
+      "comment": "FT8 +02 TU!",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:58:00Z"
+    },
+    {
+      "frequency_mhz": 14.075,
+      "mode": "DIGI",
+      "dx": "DL8GG",
+      "spotter": "KB8OTK",
+      "utc": "1658",
+      "comment": "",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:58:00Z"
+    },
+    {
+      "frequency_mhz": 3.5145,
+      "mode": "CW",
+      "dx": "R2027NY",
+      "spotter": "LZ1KX",
+      "utc": "1658",
+      "comment": "",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:58:00Z"
+    },
+    {
+      "frequency_mhz": 14.265,
+      "mode": "SSB",
+      "dx": "W1AW/0",
+      "spotter": "KG9IO",
+      "utc": "1658",
+      "comment": "America 250 in CO",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:58:00Z"
+    },
+    {
+      "frequency_mhz": 14.038,
+      "mode": "CW",
+      "dx": "W1AW/5",
+      "spotter": "NU1O",
+      "utc": "1658",
+      "comment": "",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:58:00Z"
+    },
+    {
+      "frequency_mhz": 7.032,
+      "mode": "CW",
+      "dx": "EG40RKV",
+      "spotter": "DL2AOM",
+      "utc": "1657",
+      "comment": "",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:57:00Z"
+    },
+    {
+      "frequency_mhz": 7.074,
+      "mode": "FT8",
+      "dx": "HS0ZOY",
+      "spotter": "ON8ON",
+      "utc": "1657",
+      "comment": "FT8 2nd -11 on Vertical Rybakov. TU -15. HNY 2026 ES 73 Yves",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:57:00Z"
+    },
+    {
+      "frequency_mhz": 10.105,
+      "mode": "CW",
+      "dx": "4U1A",
+      "spotter": "EB5GC",
+      "utc": "1657",
+      "comment": "CW 599 IM97JX<>JN88EF",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:57:00Z"
+    },
+    {
+      "frequency_mhz": 7.189,
+      "mode": "SSB",
+      "dx": "ON4BW",
+      "spotter": "GI0PGC",
+      "utc": "1656",
+      "comment": "TNX 73 H N Y",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:56:00Z"
+    },
+    {
+      "frequency_mhz": 14.266,
+      "mode": "SSB",
+      "dx": "W1AW/7",
+      "spotter": "KG9IO",
+      "utc": "1656",
+      "comment": "America 250 in WY",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:56:00Z"
+    },
+    {
+      "frequency_mhz": 21.29,
+      "mode": "SSB",
+      "dx": "CE7VP",
+      "spotter": "CE7VP",
+      "utc": "1656",
+      "comment": "cq",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:56:00Z"
+    },
+    {
+      "frequency_mhz": 14.238,
+      "mode": "SSB",
+      "dx": "W1AW/9ILL",
+      "spotter": "F8DRA",
+      "utc": "1656",
+      "comment": "TNX QSO",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:56:00Z"
+    },
+    {
+      "frequency_mhz": 3.526,
+      "mode": "CW",
+      "dx": "DL0CG",
+      "spotter": "OZ9XU",
+      "utc": "1656",
+      "comment": "TU 73 HNY",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:56:00Z"
+    },
+    {
+      "frequency_mhz": 10.133,
+      "mode": "DIGI",
+      "dx": "IK1NET",
+      "spotter": "DL2FDL",
+      "utc": "1656",
+      "comment": "(VarAC VARA Digi Mode) VarAC Beacon",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:56:00Z"
+    },
+    {
+      "frequency_mhz": 14.035,
+      "mode": "CW",
+      "dx": "W1AW/4",
+      "spotter": "NN4SS",
+      "utc": "1655",
+      "comment": "America 250 SC CW",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:55:00Z"
+    },
+    {
+      "frequency_mhz": 14.035,
+      "mode": "CW",
+      "dx": "W1AW/4SC",
+      "spotter": "W4NTO",
+      "utc": "1655",
+      "comment": "SC CW",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:55:00Z"
+    },
+    {
+      "frequency_mhz": 14.293,
+      "mode": "SSB",
+      "dx": "KE5AQD",
+      "spotter": "KE5AQD",
+      "utc": "1654",
+      "comment": "[-WWFF-] KFF-3038 McKinney Falls SSB",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:54:00Z"
+    },
+    {
+      "frequency_mhz": 14.038,
+      "mode": "CW",
+      "dx": "W1AW/5AR",
+      "spotter": "KJ4YM",
+      "utc": "1654",
+      "comment": "",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:54:00Z"
+    },
+    {
+      "frequency_mhz": 3.523,
+      "mode": "CW",
+      "dx": "DB70DLRS",
+      "spotter": "DK3DM",
+      "utc": "1654",
+      "comment": "",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:54:00Z"
+    },
+    {
+      "frequency_mhz": 7.1,
+      "mode": "SSB",
+      "dx": "IT9ECY",
+      "spotter": "II9MWE",
+      "utc": "1653",
+      "comment": "# HERE ACTIV HRT END-OF YEAR WISSH",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:53:00Z"
+    },
+    {
+      "frequency_mhz": 7.074,
+      "mode": "FT8",
+      "dx": "M3KXZ/P",
+      "spotter": "OZ3MC",
+      "utc": "1653",
+      "comment": "FT8 +7 dB 1592 Hz",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:53:00Z"
+    },
+    {
+      "frequency_mhz": 28.28,
+      "mode": "CW",
+      "dx": "K5AB",
+      "spotter": "KE9DJQ",
+      "utc": "1653",
+      "comment": "EN50MA<>EM01RK CW 6 db 14 WPM BEACON",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:53:00Z"
+    },
+    {
+      "frequency_mhz": 18.1012,
+      "mode": "DIGI",
+      "dx": "KG4ORR",
+      "spotter": "NP3V",
+      "utc": "1653",
+      "comment": "",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:53:00Z"
+    },
+    {
+      "frequency_mhz": 10.136,
+      "mode": "FT8",
+      "dx": "3B9FR",
+      "spotter": "SP3VSC",
+      "utc": "1653",
+      "comment": "FT8  1682Hz",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:53:00Z"
+    },
+    {
+      "frequency_mhz": 3.526,
+      "mode": "CW",
+      "dx": "DL0CG",
+      "spotter": "DK2RO",
+      "utc": "1653",
+      "comment": "s-dok B1956 last day",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:53:00Z"
+    },
+    {
+      "frequency_mhz": 10.105,
+      "mode": "CW",
+      "dx": "4U1A",
+      "spotter": "EI2GLB",
+      "utc": "1652",
+      "comment": "cq cw loud",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:52:00Z"
+    },
+    {
+      "frequency_mhz": 18.1,
+      "mode": "FT8",
+      "dx": "NR2C",
+      "spotter": "OM1AN",
+      "utc": "1652",
+      "comment": "FT8 tnx QSO GL GDX 73!",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:52:00Z"
+    },
+    {
+      "frequency_mhz": 28.24,
+      "mode": "SSB",
+      "dx": "IZ8RVA/B",
+      "spotter": "F4CXO",
+      "utc": "1652",
+      "comment": "JN26PP<>JN70LI 549 QSB",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:52:00Z"
+    },
+    {
+      "frequency_mhz": 14.258,
+      "mode": "SSB",
+      "dx": "W1AW/4GA",
+      "spotter": "N4BEW",
+      "utc": "1652",
+      "comment": "Americas 250",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:52:00Z"
+    },
+    {
+      "frequency_mhz": 3.5155,
+      "mode": "CW",
+      "dx": "UE27L",
+      "spotter": "LZ1KX",
+      "utc": "1652",
+      "comment": "",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:52:00Z"
+    },
+    {
+      "frequency_mhz": 7.1,
+      "mode": "SSB",
+      "dx": "IT9",
+      "spotter": "II9MWE",
+      "utc": "1652",
+      "comment": "HERE ACTIV HRT END-OF YEAR WISSH",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:52:00Z"
+    },
+    {
+      "frequency_mhz": 14.34,
+      "mode": "SSB",
+      "dx": "KH6GPA",
+      "spotter": "W6DGH",
+      "utc": "1651",
+      "comment": "Hawaii",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:51:00Z"
+    },
+    {
+      "frequency_mhz": 28.2945,
+      "mode": "SSB",
+      "dx": "IZ0CWW/B",
+      "spotter": "F4CXO",
+      "utc": "1651",
+      "comment": "JN26PP<>JN61VL 539",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:51:00Z"
+    },
+    {
+      "frequency_mhz": 14.196,
+      "mode": "SSB",
+      "dx": "W1AW/0ND",
+      "spotter": "NN2D",
+      "utc": "1651",
+      "comment": "",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:51:00Z"
+    },
+    {
+      "frequency_mhz": 14.34,
+      "mode": "SSB",
+      "dx": "K7ZS",
+      "spotter": "W6DGH",
+      "utc": "1651",
+      "comment": "Cal Hawaii Net",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:51:00Z"
+    },
+    {
+      "frequency_mhz": 14.196,
+      "mode": "SSB",
+      "dx": "W1AW/P/0",
+      "spotter": "VA3ROC",
+      "utc": "1651",
+      "comment": "",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:51:00Z"
+    },
+    {
+      "frequency_mhz": 3.5145,
+      "mode": "CW",
+      "dx": "R2027NY",
+      "spotter": "IZ8JFL",
+      "utc": "1651",
+      "comment": "HNY",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:51:00Z"
+    },
+    {
+      "frequency_mhz": 21.285,
+      "mode": "SSB",
+      "dx": "KW5HP",
+      "spotter": "VE2JCW",
+      "utc": "1650",
+      "comment": "cq cq",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:50:00Z"
+    },
+    {
+      "frequency_mhz": 3.52,
+      "mode": "CW",
+      "dx": "DP75HSC",
+      "spotter": "HA6VH",
+      "utc": "1650",
+      "comment": "",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:50:00Z"
+    },
+    {
+      "frequency_mhz": 24.9155,
+      "mode": "DIGI",
+      "dx": "5H3DX",
+      "spotter": "LW2EIY",
+      "utc": "1650",
+      "comment": "73 tnx  qso",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:50:00Z"
+    },
+    {
+      "frequency_mhz": 14.247,
+      "mode": "SSB",
+      "dx": "W1AW/0MN",
+      "spotter": "K4KAL",
+      "utc": "1650",
+      "comment": "",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:50:00Z"
+    },
+    {
+      "frequency_mhz": 18.1,
+      "mode": "FT8",
+      "dx": "VE2CAR",
+      "spotter": "CT7AUT",
+      "utc": "1649",
+      "comment": "FT8 -8 dB 1453 Hz",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:49:00Z"
+    },
+    {
+      "frequency_mhz": 3.5322,
+      "mode": "CW",
+      "dx": "DG125WH",
+      "spotter": "IZ8JFL",
+      "utc": "1649",
+      "comment": "",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:49:00Z"
+    },
+    {
+      "frequency_mhz": 14.247,
+      "mode": "SSB",
+      "dx": "W1AW/OMN",
+      "spotter": "K4KAL",
+      "utc": "1648",
+      "comment": "",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:48:00Z"
+    },
+    {
+      "frequency_mhz": 5.357,
+      "mode": "FT8",
+      "dx": "DL5RDP",
+      "spotter": "F5ILV",
+      "utc": "1648",
+      "comment": "FT8 2654  Hz",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:48:00Z"
+    },
+    {
+      "frequency_mhz": 3.523,
+      "mode": "CW",
+      "dx": "DB70DLRS",
+      "spotter": "HA6VH",
+      "utc": "1648",
+      "comment": "",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:48:00Z"
+    },
+    {
+      "frequency_mhz": 14.038,
+      "mode": "CW",
+      "dx": "W1AW/5AR",
+      "spotter": "NN2D",
+      "utc": "1648",
+      "comment": "",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:48:00Z"
+    },
+    {
+      "frequency_mhz": 145.425,
+      "mode": "SSB",
+      "dx": "GB1NY",
+      "spotter": "G5WSW",
+      "utc": "1647",
+      "comment": "and Kat",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:47:00Z"
+    },
+    {
+      "frequency_mhz": 3.52,
+      "mode": "CW",
+      "dx": "DP75HSC",
+      "spotter": "IZ8JFL",
+      "utc": "1647",
+      "comment": "correct call",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:47:00Z"
+    },
+    {
+      "frequency_mhz": 3.68,
+      "mode": "SSB",
+      "dx": "UE27N",
+      "spotter": "RA6ADQ",
+      "utc": "1647",
+      "comment": "M-DX-C op.RA6ADQ",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:47:00Z"
+    },
+    {
+      "frequency_mhz": 7.0763,
+      "mode": "FT8",
+      "dx": "JF3IPR",
+      "spotter": "KL5NE",
+      "utc": "1647",
+      "comment": "FT8 -16 dB heard in BP51",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:47:00Z"
+    },
+    {
+      "frequency_mhz": 14.08,
+      "mode": "FT4",
+      "dx": "NY9H",
+      "spotter": "F5MNW",
+      "utc": "1647",
+      "comment": "FT4 1936hz tnx",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:47:00Z"
+    },
+    {
+      "frequency_mhz": 14.225,
+      "mode": "SSB",
+      "dx": "FY4JI",
+      "spotter": "FY4JI",
+      "utc": "1647",
+      "comment": "cq cq dx",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:47:00Z"
+    },
+    {
+      "frequency_mhz": 5.357,
+      "mode": "FT8",
+      "dx": "DL6KA",
+      "spotter": "F5ILV",
+      "utc": "1647",
+      "comment": "FT8 819 H",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:47:00Z"
+    },
+    {
+      "frequency_mhz": 14.247,
+      "mode": "SSB",
+      "dx": "W1AW/0MN",
+      "spotter": "WA2DLN",
+      "utc": "1646",
+      "comment": "Amer 250",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:46:00Z"
+    },
+    {
+      "frequency_mhz": 21.025,
+      "mode": "CW",
+      "dx": "N2KW",
+      "spotter": "N2KW",
+      "utc": "1646",
+      "comment": "",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:46:00Z"
+    },
+    {
+      "frequency_mhz": 3.52,
+      "mode": "CW",
+      "dx": "DP70HSC",
+      "spotter": "IZ8JFL",
+      "utc": "1646",
+      "comment": "",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:46:00Z"
+    },
+    {
+      "frequency_mhz": 18.1005,
+      "mode": "DIGI",
+      "dx": "W1AW/4NC",
+      "spotter": "NP3V",
+      "utc": "1646",
+      "comment": "",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:46:00Z"
+    },
+    {
+      "frequency_mhz": 7.074,
+      "mode": "FT8",
+      "dx": "EN35UARL",
+      "spotter": "UW5KW",
+      "utc": "1645",
+      "comment": "FT8, UARL-35",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:45:00Z"
+    },
+    {
+      "frequency_mhz": 5.357,
+      "mode": "FT8",
+      "dx": "EW2RA",
+      "spotter": "F5ILV",
+      "utc": "1645",
+      "comment": "FT8 1601 Hz",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:45:00Z"
+    },
+    {
+      "frequency_mhz": 145.4,
+      "mode": "SSB",
+      "dx": "RX6CA",
+      "spotter": "RN6DC",
+      "utc": "1645",
+      "comment": "SSB",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:45:00Z"
+    },
+    {
+      "frequency_mhz": 7.075,
+      "mode": "FT8",
+      "dx": "VJ6X",
+      "spotter": "EB3D",
+      "utc": "1645",
+      "comment": "FT8 JN11bi - OF78",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:45:00Z"
+    },
+    {
+      "frequency_mhz": 3.573,
+      "mode": "DIGI",
+      "dx": "UA3YFL",
+      "spotter": "DL7CM",
+      "utc": "1644",
+      "comment": "pse ur RDA?",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:44:00Z"
+    },
+    {
+      "frequency_mhz": 14.038,
+      "mode": "CW",
+      "dx": "W1AW/5AR",
+      "spotter": "K5DB",
+      "utc": "1644",
+      "comment": "WAS250 - AR",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:44:00Z"
+    },
+    {
+      "frequency_mhz": 145.4,
+      "mode": "SSB",
+      "dx": "RC6BC",
+      "spotter": "RN6DC",
+      "utc": "1644",
+      "comment": "SSB",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:44:00Z"
+    },
+    {
+      "frequency_mhz": 10.1381,
+      "mode": "DIGI",
+      "dx": "4U1UN",
+      "spotter": "N8TW",
+      "utc": "1644",
+      "comment": "",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:44:00Z"
+    },
+    {
+      "frequency_mhz": 14.244,
+      "mode": "SSB",
+      "dx": "K8SMT",
+      "spotter": "NJ5F",
+      "utc": "1644",
+      "comment": "USB POTA US-1484 EM34TU>EN82RU",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:44:00Z"
+    },
+    {
+      "frequency_mhz": 14.316,
+      "mode": "SSB",
+      "dx": "K5KAB",
+      "spotter": "KC8RMR",
+      "utc": "1644",
+      "comment": "",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:44:00Z"
+    },
+    {
+      "frequency_mhz": 14.046,
+      "mode": "CW",
+      "dx": "KE5AQD",
+      "spotter": "K3FEF",
+      "utc": "1644",
+      "comment": "[-WWFF-] KFF-3038 McKinney Falls CW Re-spotted via RBN",
+      "source": "HamQTH",
+      "timestamp": "2026-12-30T16:44:00Z"
+    },
     {
       "frequency_mhz": 14.285,
       "mode": "SSB",
@@ -5808,1946 +7788,6 @@
       "comment": "FT8, MNY HL STN QSO",
       "source": "HamQTH",
       "timestamp": "2026-12-29T21:42:00Z"
-    },
-    {
-      "frequency_mhz": 21.027,
-      "mode": "CW",
-      "dx": "W0VTT",
-      "spotter": "IU0BNG",
-      "utc": "1639",
-      "comment": "CQing TNX",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:39:00Z"
-    },
-    {
-      "frequency_mhz": 21.077,
-      "mode": "FT8",
-      "dx": "PX6W",
-      "spotter": "G7CNF",
-      "utc": "1639",
-      "comment": "FT8 -11 TU!",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:39:00Z"
-    },
-    {
-      "frequency_mhz": 21.029,
-      "mode": "CW",
-      "dx": "W1AW/8",
-      "spotter": "F8FLK",
-      "utc": "1638",
-      "comment": "",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:38:00Z"
-    },
-    {
-      "frequency_mhz": 144.312,
-      "mode": "SSB",
-      "dx": "G4PIQ",
-      "spotter": "PA0O",
-      "utc": "1638",
-      "comment": "USB",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:38:00Z"
-    },
-    {
-      "frequency_mhz": 7.198,
-      "mode": "SSB",
-      "dx": "AO150F",
-      "spotter": "EC5APA",
-      "utc": "1638",
-      "comment": "cq cq",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:38:00Z"
-    },
-    {
-      "frequency_mhz": 7.16,
-      "mode": "SSB",
-      "dx": "IK2SOB",
-      "spotter": "M1DZI",
-      "utc": "1638",
-      "comment": "LSB",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:38:00Z"
-    },
-    {
-      "frequency_mhz": 3.523,
-      "mode": "CW",
-      "dx": "UB7M",
-      "spotter": "UB7M",
-      "utc": "1638",
-      "comment": "CW",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:38:00Z"
-    },
-    {
-      "frequency_mhz": 7.0391,
-      "mode": "CW",
-      "dx": "PY2MP",
-      "spotter": "PY2KNK",
-      "utc": "1637",
-      "comment": "[-WWFF-] PYFF-0468 Parque Estadual FURNAS DO BOM JESUS - SP CW Re-spotted via RBN",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:37:00Z"
-    },
-    {
-      "frequency_mhz": 3.573,
-      "mode": "DIGI",
-      "dx": "AP2HA",
-      "spotter": "R5ACQ",
-      "utc": "1637",
-      "comment": "",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:37:00Z"
-    },
-    {
-      "frequency_mhz": 10.112,
-      "mode": "CW",
-      "dx": "F6HCC",
-      "spotter": "IW1DFU",
-      "utc": "1637",
-      "comment": "jean in lorient",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:37:00Z"
-    },
-    {
-      "frequency_mhz": 14.223,
-      "mode": "SSB",
-      "dx": "W1AW/1VT",
-      "spotter": "IU6XEO",
-      "utc": "1636",
-      "comment": "USB",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:36:00Z"
-    },
-    {
-      "frequency_mhz": 28.0084,
-      "mode": "CW",
-      "dx": "LU5EGN",
-      "spotter": "LU4ERZ",
-      "utc": "1636",
-      "comment": "",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:36:00Z"
-    },
-    {
-      "frequency_mhz": 14.08,
-      "mode": "FT4",
-      "dx": "SV9MBH",
-      "spotter": "SA7SVR",
-      "utc": "1635",
-      "comment": "FT4 QRV HELLAS Zone Net",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:35:00Z"
-    },
-    {
-      "frequency_mhz": 7.137,
-      "mode": "SSB",
-      "dx": "EA4AW",
-      "spotter": "EA1EVI",
-      "utc": "1635",
-      "comment": "DME-19174",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:35:00Z"
-    },
-    {
-      "frequency_mhz": 7.039,
-      "mode": "CW",
-      "dx": "PY2MP",
-      "spotter": "PU4GOD",
-      "utc": "1635",
-      "comment": "POTA BR0254 TNX Eduardo",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:35:00Z"
-    },
-    {
-      "frequency_mhz": 21.215,
-      "mode": "SSB",
-      "dx": "EA8DPA",
-      "spotter": "EA8DPA",
-      "utc": "1635",
-      "comment": "USB CQ CQ",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:35:00Z"
-    },
-    {
-      "frequency_mhz": 21.262,
-      "mode": "SSB",
-      "dx": "AB1F",
-      "spotter": "EA2JP",
-      "utc": "1635",
-      "comment": "",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:35:00Z"
-    },
-    {
-      "frequency_mhz": 14.31,
-      "mode": "SSB",
-      "dx": "S51DX",
-      "spotter": "WW8USA",
-      "utc": "1635",
-      "comment": "",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:35:00Z"
-    },
-    {
-      "frequency_mhz": 14.324,
-      "mode": "SSB",
-      "dx": "K5MSY",
-      "spotter": "N5COP",
-      "utc": "1634",
-      "comment": "[-WWFF-] KFF-0298 Bayou Sauvage SSB KFF-0298 SSB",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:34:00Z"
-    },
-    {
-      "frequency_mhz": 21.074,
-      "mode": "FT8",
-      "dx": "AA5AT",
-      "spotter": "OM1AN",
-      "utc": "1634",
-      "comment": "FT8 tnx QSO GL GDX 73!",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:34:00Z"
-    },
-    {
-      "frequency_mhz": 14.225,
-      "mode": "SSB",
-      "dx": "W1AW/1VT",
-      "spotter": "SV1LHZ",
-      "utc": "1634",
-      "comment": "Tnx for the short QSO",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:34:00Z"
-    },
-    {
-      "frequency_mhz": 14.256,
-      "mode": "SSB",
-      "dx": "W1AW/0CO",
-      "spotter": "K2KR",
-      "utc": "1634",
-      "comment": "QRV",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:34:00Z"
-    },
-    {
-      "frequency_mhz": 24.915,
-      "mode": "FT8",
-      "dx": "EA8AQP",
-      "spotter": "IT9STG",
-      "utc": "1634",
-      "comment": "FT8 JM67tx -> IL28",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:34:00Z"
-    },
-    {
-      "frequency_mhz": 7.175,
-      "mode": "SSB",
-      "dx": "IK4JPK",
-      "spotter": "YO3THC",
-      "utc": "1634",
-      "comment": "CQ CQ",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:34:00Z"
-    },
-    {
-      "frequency_mhz": 14.24,
-      "mode": "SSB",
-      "dx": "C5H",
-      "spotter": "EA8TL",
-      "utc": "1634",
-      "comment": "USB IL18NF>IK13PK ISO",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:34:00Z"
-    },
-    {
-      "frequency_mhz": 24.915,
-      "mode": "FT8",
-      "dx": "V51CO/M",
-      "spotter": "N4QS",
-      "utc": "1634",
-      "comment": "FT8 EM56PX>JG87NK",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:34:00Z"
-    },
-    {
-      "frequency_mhz": 21.296,
-      "mode": "SSB",
-      "dx": "MW0YVK",
-      "spotter": "W8DEO",
-      "utc": "1634",
-      "comment": "5-9",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:34:00Z"
-    },
-    {
-      "frequency_mhz": 14.074,
-      "mode": "FT8",
-      "dx": "NQ5L",
-      "spotter": "PD1ADA",
-      "utc": "1633",
-      "comment": "FT8 JO21sv -> FM09ph",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:33:00Z"
-    },
-    {
-      "frequency_mhz": 24.915,
-      "mode": "DIGI",
-      "dx": "C93PA",
-      "spotter": "IT9STG",
-      "utc": "1633",
-      "comment": "CCC C9*",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:33:00Z"
-    },
-    {
-      "frequency_mhz": 14.043,
-      "mode": "CW",
-      "dx": "RI1ANI",
-      "spotter": "F8DVD",
-      "utc": "1633",
-      "comment": "Antarctic New Dome B station",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:33:00Z"
-    },
-    {
-      "frequency_mhz": 14.201,
-      "mode": "SSB",
-      "dx": "EG7SSR",
-      "spotter": "DF1IC",
-      "utc": "1633",
-      "comment": "",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:33:00Z"
-    },
-    {
-      "frequency_mhz": 24.915,
-      "mode": "FT8",
-      "dx": "HI8C",
-      "spotter": "IT9STG",
-      "utc": "1633",
-      "comment": "FT8 JM67tx -> FK49",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:33:00Z"
-    },
-    {
-      "frequency_mhz": 7.039,
-      "mode": "CW",
-      "dx": "PY2MP",
-      "spotter": "PY2HA",
-      "utc": "1633",
-      "comment": "CW",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:33:00Z"
-    },
-    {
-      "frequency_mhz": 14.084,
-      "mode": "DIGI",
-      "dx": "EN35UARL",
-      "spotter": "UR5WCW",
-      "utc": "1633",
-      "comment": "FT2, UARL-35",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:33:00Z"
-    },
-    {
-      "frequency_mhz": 14.012,
-      "mode": "CW",
-      "dx": "G0TLE",
-      "spotter": "K1WNT",
-      "utc": "1633",
-      "comment": "cq",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:33:00Z"
-    },
-    {
-      "frequency_mhz": 7.147,
-      "mode": "AM",
-      "dx": "VK4AVO",
-      "spotter": "N7EKD",
-      "utc": "1633",
-      "comment": "V GD SIG THIS AM SUNRISE 73",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:33:00Z"
-    },
-    {
-      "frequency_mhz": 21.285,
-      "mode": "SSB",
-      "dx": "FM8QR",
-      "spotter": "EA7LGI",
-      "utc": "1633",
-      "comment": "IOTA NA-107",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:33:00Z"
-    },
-    {
-      "frequency_mhz": 7.0285,
-      "mode": "CW",
-      "dx": "OK3SN/P",
-      "spotter": "MM0ZBH",
-      "utc": "1633",
-      "comment": "[-WWFF-] OKFF-0023 CHKO Jeseniky CW Re-spotted via RBN",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:33:00Z"
-    },
-    {
-      "frequency_mhz": 14.225,
-      "mode": "SSB",
-      "dx": "W1AW/1VT",
-      "spotter": "DH6MB",
-      "utc": "1632",
-      "comment": "HNY 73",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:32:00Z"
-    },
-    {
-      "frequency_mhz": 3.755,
-      "mode": "SSB",
-      "dx": "OM6ABF",
-      "spotter": "UZ5DM",
-      "utc": "1632",
-      "comment": "59",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:32:00Z"
-    },
-    {
-      "frequency_mhz": 14.074,
-      "mode": "FT8",
-      "dx": "EA8DPJ",
-      "spotter": "OK2LC",
-      "utc": "1632",
-      "comment": "FT8 -01dB from IL18 1505Hz",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:32:00Z"
-    },
-    {
-      "frequency_mhz": 14.029,
-      "mode": "CW",
-      "dx": "W1AW/4NC",
-      "spotter": "W8FN",
-      "utc": "1631",
-      "comment": "QSX 14029 WAS250 NC",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:31:00Z"
-    },
-    {
-      "frequency_mhz": 7.008,
-      "mode": "CW",
-      "dx": "PD26ELF",
-      "spotter": "PD0YL",
-      "utc": "1631",
-      "comment": "CW JO22lj -> JO22",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:31:00Z"
-    },
-    {
-      "frequency_mhz": 3.573,
-      "mode": "FT8",
-      "dx": "R9CB",
-      "spotter": "G0KTN",
-      "utc": "1631",
-      "comment": "IO81TI<>LO97XW FT8",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:31:00Z"
-    },
-    {
-      "frequency_mhz": 14.225,
-      "mode": "SSB",
-      "dx": "W1AW/1VT",
-      "spotter": "ON2BV",
-      "utc": "1631",
-      "comment": "USB",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:31:00Z"
-    },
-    {
-      "frequency_mhz": 7.198,
-      "mode": "SSB",
-      "dx": "AO150F",
-      "spotter": "EA1FON",
-      "utc": "1630",
-      "comment": "M.Falla. qrz.com. 73.",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:30:00Z"
-    },
-    {
-      "frequency_mhz": 14.074,
-      "mode": "FT8",
-      "dx": "EC8AXS",
-      "spotter": "OK2LC",
-      "utc": "1630",
-      "comment": "FT8 +03dB from IL38 1522Hz",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:30:00Z"
-    },
-    {
-      "frequency_mhz": 21.074,
-      "mode": "FT8",
-      "dx": "PT7WM",
-      "spotter": "IU1TKT",
-      "utc": "1630",
-      "comment": "FT8 -08 dB from HI04",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:30:00Z"
-    },
-    {
-      "frequency_mhz": 10.113,
-      "mode": "CW",
-      "dx": "LY2PX",
-      "spotter": "GM0GMN",
-      "utc": "1630",
-      "comment": "",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:30:00Z"
-    },
-    {
-      "frequency_mhz": 21.0291,
-      "mode": "CW",
-      "dx": "W1AW/8",
-      "spotter": "F8FLK",
-      "utc": "1629",
-      "comment": "",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:29:00Z"
-    },
-    {
-      "frequency_mhz": 14.0138,
-      "mode": "CW",
-      "dx": "W1AW/0",
-      "spotter": "S53M",
-      "utc": "1629",
-      "comment": "cq, big sig",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:29:00Z"
-    },
-    {
-      "frequency_mhz": 28.074,
-      "mode": "FT8",
-      "dx": "AE4MT",
-      "spotter": "LU6YR",
-      "utc": "1629",
-      "comment": "FT8 FF51 db-12 From FF51 1965 Hz",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:29:00Z"
-    },
-    {
-      "frequency_mhz": 7.0475,
-      "mode": "FT4",
-      "dx": "EC2AMN",
-      "spotter": "EA5IKP",
-      "utc": "1628",
-      "comment": "DME-49010 HOTA ES-1259 FT4",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:28:00Z"
-    },
-    {
-      "frequency_mhz": 28.074,
-      "mode": "DIGI",
-      "dx": "HC5RF",
-      "spotter": "DO2HQS",
-      "utc": "1628",
-      "comment": "FT-8 TNX 73s HNY",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:28:00Z"
-    },
-    {
-      "frequency_mhz": 7.0821,
-      "mode": "RTTY",
-      "dx": "WV7Z",
-      "spotter": "WV7Z",
-      "utc": "1628",
-      "comment": "CQ RTTY",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:28:00Z"
-    },
-    {
-      "frequency_mhz": 28.027,
-      "mode": "CW",
-      "dx": "PJ2ND",
-      "spotter": "PJ2ND",
-      "utc": "1628",
-      "comment": "",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:28:00Z"
-    },
-    {
-      "frequency_mhz": 14.201,
-      "mode": "SSB",
-      "dx": "EG7SSR",
-      "spotter": "EA7KHJ",
-      "utc": "1628",
-      "comment": "ROMAN SATURNALIA AW",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:28:00Z"
-    },
-    {
-      "frequency_mhz": 3.573,
-      "mode": "FT8",
-      "dx": "BV3VN",
-      "spotter": "F5NBU",
-      "utc": "1628",
-      "comment": "FT8",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:28:00Z"
-    },
-    {
-      "frequency_mhz": 144.312,
-      "mode": "SSB",
-      "dx": "G4PIQ",
-      "spotter": "G4PIQ",
-      "utc": "1628",
-      "comment": "",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:28:00Z"
-    },
-    {
-      "frequency_mhz": 10.136,
-      "mode": "FT8",
-      "dx": "SQ9OI",
-      "spotter": "SV1OML",
-      "utc": "1627",
-      "comment": "FT8 KM18vc -> JO90 tnx 73 t u",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:27:00Z"
-    },
-    {
-      "frequency_mhz": 14.074,
-      "mode": "FT8",
-      "dx": "W1AW/7NV",
-      "spotter": "N3EQF",
-      "utc": "1627",
-      "comment": "FT8",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:27:00Z"
-    },
-    {
-      "frequency_mhz": 7.074,
-      "mode": "FT8",
-      "dx": "W1AW/0KS",
-      "spotter": "AA9LC",
-      "utc": "1627",
-      "comment": "FT8  KS",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:27:00Z"
-    },
-    {
-      "frequency_mhz": 5.357,
-      "mode": "FT8",
-      "dx": "SV6EXM",
-      "spotter": "F5ILV",
-      "utc": "1627",
-      "comment": "FT8 743 Hz",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:27:00Z"
-    },
-    {
-      "frequency_mhz": 3.755,
-      "mode": "SSB",
-      "dx": "OM6ABF",
-      "spotter": "OM1EPT",
-      "utc": "1627",
-      "comment": "CQ CQ",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:27:00Z"
-    },
-    {
-      "frequency_mhz": 7.039,
-      "mode": "CW",
-      "dx": "PY2MP",
-      "spotter": "PY4IM",
-      "utc": "1626",
-      "comment": "CQ SOTA",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:26:00Z"
-    },
-    {
-      "frequency_mhz": 21.03,
-      "mode": "CW",
-      "dx": "9J2BO",
-      "spotter": "K9UR",
-      "utc": "1626",
-      "comment": "Brian A Legend ! HNY TU !",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:26:00Z"
-    },
-    {
-      "frequency_mhz": 14.3101,
-      "mode": "SSB",
-      "dx": "S51DX",
-      "spotter": "DF1IC",
-      "utc": "1626",
-      "comment": "cq",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:26:00Z"
-    },
-    {
-      "frequency_mhz": 14.074,
-      "mode": "FT8",
-      "dx": "WB8JUI",
-      "spotter": "OK2LC",
-      "utc": "1625",
-      "comment": "FT8 -08dB from EN81 641Hz",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:25:00Z"
-    },
-    {
-      "frequency_mhz": 7.147,
-      "mode": "SSB",
-      "dx": "F4EZJ",
-      "spotter": "N7EKD",
-      "utc": "1625",
-      "comment": "V GD SIG LP SUNRISE 73",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:25:00Z"
-    },
-    {
-      "frequency_mhz": 24.915,
-      "mode": "FT8",
-      "dx": "9Y4X",
-      "spotter": "IU1TKT",
-      "utc": "1625",
-      "comment": "FT8 -10 dB from FK90",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:25:00Z"
-    },
-    {
-      "frequency_mhz": 1.84,
-      "mode": "FT8",
-      "dx": "IK4ADE",
-      "spotter": "R6AS",
-      "utc": "1625",
-      "comment": "<TR> FT8 -4 dB 1151 Hz",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:25:00Z"
-    },
-    {
-      "frequency_mhz": 5.357,
-      "mode": "FT8",
-      "dx": "DL6GCE",
-      "spotter": "F5ILV",
-      "utc": "1625",
-      "comment": "FT8 2380 Hz",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:25:00Z"
-    },
-    {
-      "frequency_mhz": 14.3031,
-      "mode": "SSB",
-      "dx": "I2OLV",
-      "spotter": "DF1IC",
-      "utc": "1625",
-      "comment": "cq dx",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:25:00Z"
-    },
-    {
-      "frequency_mhz": 14.225,
-      "mode": "SSB",
-      "dx": "W1AW/1VT",
-      "spotter": "DK9BTX",
-      "utc": "1625",
-      "comment": "tnx for QSO",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:25:00Z"
-    },
-    {
-      "frequency_mhz": 18.155,
-      "mode": "SSB",
-      "dx": "VE2CAQ",
-      "spotter": "EA2AU",
-      "utc": "1624",
-      "comment": "",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:24:00Z"
-    },
-    {
-      "frequency_mhz": 18.14,
-      "mode": "SSB",
-      "dx": "KO4FHS",
-      "spotter": "F5IDJ",
-      "utc": "1623",
-      "comment": "POTA WITH KN4SWS",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:23:00Z"
-    },
-    {
-      "frequency_mhz": 14.225,
-      "mode": "SSB",
-      "dx": "W1AW/1",
-      "spotter": "WA1GZY",
-      "utc": "1623",
-      "comment": "",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:23:00Z"
-    },
-    {
-      "frequency_mhz": 10.14,
-      "mode": "FT4",
-      "dx": "EN35UARL",
-      "spotter": "UR5WCW",
-      "utc": "1623",
-      "comment": "FT4, UARL-35",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:23:00Z"
-    },
-    {
-      "frequency_mhz": 18.1,
-      "mode": "FT8",
-      "dx": "KF2VX",
-      "spotter": "OZ3MC",
-      "utc": "1623",
-      "comment": "FT8 -5 dB 1367 Hz",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:23:00Z"
-    },
-    {
-      "frequency_mhz": 7.165,
-      "mode": "SSB",
-      "dx": "T77LA",
-      "spotter": "ON2BV",
-      "utc": "1623",
-      "comment": "LSB",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:23:00Z"
-    },
-    {
-      "frequency_mhz": 7.137,
-      "mode": "SSB",
-      "dx": "EA4AW",
-      "spotter": "EA4HMU",
-      "utc": "1623",
-      "comment": "DME 19174",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:23:00Z"
-    },
-    {
-      "frequency_mhz": 7.074,
-      "mode": "FT8",
-      "dx": "3V8LL",
-      "spotter": "WA6SCW",
-      "utc": "1622",
-      "comment": "FT8",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:22:00Z"
-    },
-    {
-      "frequency_mhz": 5.357,
-      "mode": "FT8",
-      "dx": "IU0PXM",
-      "spotter": "F5ILV",
-      "utc": "1622",
-      "comment": "FT8 1623 Hz",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:22:00Z"
-    },
-    {
-      "frequency_mhz": 28.074,
-      "mode": "DIGI",
-      "dx": "HC5RF",
-      "spotter": "DO2HQS",
-      "utc": "1622",
-      "comment": "FT-8 TNX 73s HNY",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:22:00Z"
-    },
-    {
-      "frequency_mhz": 18.1,
-      "mode": "FT8",
-      "dx": "WB2MLY",
-      "spotter": "SQ8BWT",
-      "utc": "1622",
-      "comment": "FT8 +02dB from FN34 1460Hz",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:22:00Z"
-    },
-    {
-      "frequency_mhz": 14.074,
-      "mode": "FT8",
-      "dx": "WA2HIP",
-      "spotter": "PD1ADA",
-      "utc": "1622",
-      "comment": "FT8 JO21sv -> FN54ps",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:22:00Z"
-    },
-    {
-      "frequency_mhz": 7.0756,
-      "mode": "FT8",
-      "dx": "SA3SHN",
-      "spotter": "IW3RWZ",
-      "utc": "1622",
-      "comment": "FT8",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:22:00Z"
-    },
-    {
-      "frequency_mhz": 7.0475,
-      "mode": "FT4",
-      "dx": "EC2AMN",
-      "spotter": "EA5IKP",
-      "utc": "1622",
-      "comment": "FT4 DME-49010 (Arcenillas) TPEA: ZA",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:22:00Z"
-    },
-    {
-      "frequency_mhz": 14.245,
-      "mode": "SSB",
-      "dx": "HA8LNN",
-      "spotter": "DF1IC",
-      "utc": "1621",
-      "comment": "cq dx",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:21:00Z"
-    },
-    {
-      "frequency_mhz": 18.08,
-      "mode": "CW",
-      "dx": "EA6EJ",
-      "spotter": "NO9E",
-      "utc": "1621",
-      "comment": "",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:21:00Z"
-    },
-    {
-      "frequency_mhz": 7.0285,
-      "mode": "CW",
-      "dx": "OK3SN/P",
-      "spotter": "PA4AA",
-      "utc": "1621",
-      "comment": "[-WWFF-] OKFF-0023 CHKO Jeseniky CW Re-spotted via RBN",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:21:00Z"
-    },
-    {
-      "frequency_mhz": 21.285,
-      "mode": "SSB",
-      "dx": "FM8QR",
-      "spotter": "G0BIN",
-      "utc": "1620",
-      "comment": "IOTA NA-107",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:20:00Z"
-    },
-    {
-      "frequency_mhz": 14.303,
-      "mode": "SSB",
-      "dx": "I2OLV",
-      "spotter": "WX2ALA",
-      "utc": "1620",
-      "comment": "cq cq",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:20:00Z"
-    },
-    {
-      "frequency_mhz": 14.25,
-      "mode": "SSB",
-      "dx": "W1AW/8",
-      "spotter": "WA1GZY",
-      "utc": "1620",
-      "comment": "",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:20:00Z"
-    },
-    {
-      "frequency_mhz": 10.1367,
-      "mode": "FT8",
-      "dx": "CT8/DM9EE",
-      "spotter": "ON8ON",
-      "utc": "1620",
-      "comment": "Carsten CQ 1st FT8 -3@RR73 on Vertical. Best wishes m8 es 73",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:20:00Z"
-    },
-    {
-      "frequency_mhz": 14.074,
-      "mode": "DIGI",
-      "dx": "4U1UN",
-      "spotter": "YO2LOG",
-      "utc": "1620",
-      "comment": "tnx qso",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:20:00Z"
-    },
-    {
-      "frequency_mhz": 3.796,
-      "mode": "SSB",
-      "dx": "N7UA",
-      "spotter": "PA7A",
-      "utc": "1620",
-      "comment": "cq lp 5/5",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:20:00Z"
-    },
-    {
-      "frequency_mhz": 14.34,
-      "mode": "SSB",
-      "dx": "KQ6UT",
-      "spotter": "W6DGH",
-      "utc": "1620",
-      "comment": "Cal Hawaii Net crazy conditions!",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:20:00Z"
-    },
-    {
-      "frequency_mhz": 14.029,
-      "mode": "CW",
-      "dx": "W1AW/4NC",
-      "spotter": "W8FN",
-      "utc": "1620",
-      "comment": "QSX 14029.01 WAS250 NC",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:20:00Z"
-    },
-    {
-      "frequency_mhz": 14.031,
-      "mode": "CW",
-      "dx": "W1AW/8WV",
-      "spotter": "G3VCN",
-      "utc": "1620",
-      "comment": "",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:20:00Z"
-    },
-    {
-      "frequency_mhz": 7.118,
-      "mode": "SSB",
-      "dx": "F4HUN",
-      "spotter": "F4NFE",
-      "utc": "1620",
-      "comment": "73 de laurent",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:20:00Z"
-    },
-    {
-      "frequency_mhz": 7.147,
-      "mode": "SSB",
-      "dx": "G4VMM",
-      "spotter": "N7EKD",
-      "utc": "1620",
-      "comment": "V GD SIG LP SUNRISE 73",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:20:00Z"
-    },
-    {
-      "frequency_mhz": 5.357,
-      "mode": "FT8",
-      "dx": "I1NDB",
-      "spotter": "F5ILV",
-      "utc": "1620",
-      "comment": "FT8 2226 Hz",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:20:00Z"
-    },
-    {
-      "frequency_mhz": 7.14,
-      "mode": "SSB",
-      "dx": "FR1JB",
-      "spotter": "HZ1ES",
-      "utc": "1619",
-      "comment": "CQ",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:19:00Z"
-    },
-    {
-      "frequency_mhz": 21.035,
-      "mode": "CW",
-      "dx": "W1AW/7WA",
-      "spotter": "K7JF",
-      "utc": "1619",
-      "comment": "",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:19:00Z"
-    },
-    {
-      "frequency_mhz": 14.254,
-      "mode": "SSB",
-      "dx": "EA5/PA1WLB",
-      "spotter": "SV4LGI",
-      "utc": "1619",
-      "comment": "happy new year 2027",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:19:00Z"
-    },
-    {
-      "frequency_mhz": 14.31,
-      "mode": "SSB",
-      "dx": "S51DX",
-      "spotter": "C6AKZ",
-      "utc": "1619",
-      "comment": "57 Bahamas",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:19:00Z"
-    },
-    {
-      "frequency_mhz": 14.0748,
-      "mode": "DIGI",
-      "dx": "PD27HNY",
-      "spotter": "N0YO",
-      "utc": "1619",
-      "comment": "",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:19:00Z"
-    },
-    {
-      "frequency_mhz": 18.1,
-      "mode": "FT8",
-      "dx": "KF9UG",
-      "spotter": "SQ8BWT",
-      "utc": "1619",
-      "comment": "FT8 -04dB from EN71 1622Hz",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:19:00Z"
-    },
-    {
-      "frequency_mhz": 21.285,
-      "mode": "SSB",
-      "dx": "FM8QR",
-      "spotter": "W8DEO",
-      "utc": "1619",
-      "comment": "5-9 Ohio",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:19:00Z"
-    },
-    {
-      "frequency_mhz": 14.272,
-      "mode": "SSB",
-      "dx": "W1A1/7WY",
-      "spotter": "KB8GP",
-      "utc": "1619",
-      "comment": "USA 250 WYOMING",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:19:00Z"
-    },
-    {
-      "frequency_mhz": 144.174,
-      "mode": "FT8",
-      "dx": "SP9NVY",
-      "spotter": "HA9AL",
-      "utc": "1618",
-      "comment": "ft8 -16 hrd",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:18:00Z"
-    },
-    {
-      "frequency_mhz": 1.84,
-      "mode": "FT8",
-      "dx": "YO7CW",
-      "spotter": "R6AS",
-      "utc": "1618",
-      "comment": "<TR> FT8 +0 dB 2304 Hz",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:18:00Z"
-    },
-    {
-      "frequency_mhz": 28.2,
-      "mode": "SSB",
-      "dx": "LU4AA/B",
-      "spotter": "F4CXO",
-      "utc": "1618",
-      "comment": "JN26PP<>GF05TI 529",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:18:00Z"
-    },
-    {
-      "frequency_mhz": 5.357,
-      "mode": "FT8",
-      "dx": "E75C",
-      "spotter": "F5ILV",
-      "utc": "1618",
-      "comment": "FT8 2100 Hz",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:18:00Z"
-    },
-    {
-      "frequency_mhz": 24.915,
-      "mode": "FT8",
-      "dx": "CO6HZ",
-      "spotter": "IU1TKT",
-      "utc": "1618",
-      "comment": "FT8 -17 dB from FL01",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:18:00Z"
-    },
-    {
-      "frequency_mhz": 28.027,
-      "mode": "CW",
-      "dx": "PJ2ND",
-      "spotter": "WP3Y",
-      "utc": "1617",
-      "comment": "599 IN COAMO, PUERTO RICO, 73 QSO TNX",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:17:00Z"
-    },
-    {
-      "frequency_mhz": 18.1331,
-      "mode": "SSB",
-      "dx": "EA5UL",
-      "spotter": "N9AKP",
-      "utc": "1617",
-      "comment": "",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:17:00Z"
-    },
-    {
-      "frequency_mhz": 10.136,
-      "mode": "FT8",
-      "dx": "S79/OL1T",
-      "spotter": "SP6NIF",
-      "utc": "1617",
-      "comment": "FT8 -13dB 739Hz",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:17:00Z"
-    },
-    {
-      "frequency_mhz": 18.155,
-      "mode": "SSB",
-      "dx": "VE2CAQ",
-      "spotter": "DH6MB",
-      "utc": "1617",
-      "comment": "TNX Chris HNY 73",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:17:00Z"
-    },
-    {
-      "frequency_mhz": 14.254,
-      "mode": "SSB",
-      "dx": "EA5/PA1WLB",
-      "spotter": "SV1FZZ",
-      "utc": "1617",
-      "comment": "tnx Wilino 5/8 73!",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:17:00Z"
-    },
-    {
-      "frequency_mhz": 18.148,
-      "mode": "SSB",
-      "dx": "EA5SQ",
-      "spotter": "EA5BO",
-      "utc": "1617",
-      "comment": "USB CQ DX!",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:17:00Z"
-    },
-    {
-      "frequency_mhz": 14.023,
-      "mode": "CW",
-      "dx": "LU5UEA",
-      "spotter": "ZP5DXS",
-      "utc": "1617",
-      "comment": "SKCC: NONE - JUAN JOSE VIDELA \"Jey Jey-CW\" - ARG",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:17:00Z"
-    },
-    {
-      "frequency_mhz": 14.245,
-      "mode": "SSB",
-      "dx": "HA8LNN",
-      "spotter": "CS7AQU",
-      "utc": "1617",
-      "comment": "USB QSO_59",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:17:00Z"
-    },
-    {
-      "frequency_mhz": 14.074,
-      "mode": "DIGI",
-      "dx": "9H1FL",
-      "spotter": "PD1ADA",
-      "utc": "1617",
-      "comment": "CDM 9H* CCC 9H*",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:17:00Z"
-    },
-    {
-      "frequency_mhz": 5.357,
-      "mode": "FT8",
-      "dx": "IK1OUN",
-      "spotter": "F5ILV",
-      "utc": "1617",
-      "comment": "FT8 502 Hz",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:17:00Z"
-    },
-    {
-      "frequency_mhz": 21.285,
-      "mode": "SSB",
-      "dx": "FM8QR",
-      "spotter": "VE2ZTZ",
-      "utc": "1617",
-      "comment": "Cq Dx",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:17:00Z"
-    },
-    {
-      "frequency_mhz": 14.0575,
-      "mode": "CW",
-      "dx": "K3AV",
-      "spotter": "N7UVH",
-      "utc": "1616",
-      "comment": "pota md",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:16:00Z"
-    },
-    {
-      "frequency_mhz": 14.074,
-      "mode": "FT8",
-      "dx": "W1AW/4SC",
-      "spotter": "N3EQF",
-      "utc": "1616",
-      "comment": "FT8",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:16:00Z"
-    },
-    {
-      "frequency_mhz": 24.915,
-      "mode": "FT8",
-      "dx": "C93PA",
-      "spotter": "WA6SCW",
-      "utc": "1615",
-      "comment": "FT8",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:15:00Z"
-    },
-    {
-      "frequency_mhz": 28.074,
-      "mode": "DIGI",
-      "dx": "HC5RF",
-      "spotter": "DO2HQS",
-      "utc": "1615",
-      "comment": "FT-8 TNX 73s HNY",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:15:00Z"
-    },
-    {
-      "frequency_mhz": 14.245,
-      "mode": "SSB",
-      "dx": "HA8LNN",
-      "spotter": "CS7AQU",
-      "utc": "1615",
-      "comment": "LSB IM69gv -> KN06",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:15:00Z"
-    },
-    {
-      "frequency_mhz": 144.365,
-      "mode": "SSB",
-      "dx": "G4CLA",
-      "spotter": "G0CNN",
-      "utc": "1615",
-      "comment": "Contest",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:15:00Z"
-    },
-    {
-      "frequency_mhz": 14.31,
-      "mode": "SSB",
-      "dx": "S51DX",
-      "spotter": "S59EIJ",
-      "utc": "1615",
-      "comment": "CQn",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:15:00Z"
-    },
-    {
-      "frequency_mhz": 5.357,
-      "mode": "FT8",
-      "dx": "ON5EA",
-      "spotter": "F5ILV",
-      "utc": "1615",
-      "comment": "FT8 1480 Hz",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:15:00Z"
-    },
-    {
-      "frequency_mhz": 7.195,
-      "mode": "SSB",
-      "dx": "EA4HUK",
-      "spotter": "EA7LGI",
-      "utc": "1614",
-      "comment": "POTA ES-0154",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:14:00Z"
-    },
-    {
-      "frequency_mhz": 14.247,
-      "mode": "SSB",
-      "dx": "W1AW/0MN",
-      "spotter": "WA7F",
-      "utc": "1614",
-      "comment": "AMERICAN 250",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:14:00Z"
-    },
-    {
-      "frequency_mhz": 14.0138,
-      "mode": "CW",
-      "dx": "W1AW/0",
-      "spotter": "W0FLS",
-      "utc": "1614",
-      "comment": "",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:14:00Z"
-    },
-    {
-      "frequency_mhz": 7.165,
-      "mode": "SSB",
-      "dx": "T77LA",
-      "spotter": "OM1EPT",
-      "utc": "1614",
-      "comment": "tks, 73",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:14:00Z"
-    },
-    {
-      "frequency_mhz": 18.155,
-      "mode": "SSB",
-      "dx": "VE2CAQ",
-      "spotter": "ON4VL",
-      "utc": "1613",
-      "comment": "thanks 59 73",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:13:00Z"
-    },
-    {
-      "frequency_mhz": 7.0121,
-      "mode": "CW",
-      "dx": "EX8VAA",
-      "spotter": "K6YK",
-      "utc": "1613",
-      "comment": "Not strong",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:13:00Z"
-    },
-    {
-      "frequency_mhz": 24.915,
-      "mode": "DIGI",
-      "dx": "FR4OM",
-      "spotter": "WB2QJ",
-      "utc": "1613",
-      "comment": "",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:13:00Z"
-    },
-    {
-      "frequency_mhz": 7.165,
-      "mode": "SSB",
-      "dx": "T77LA",
-      "spotter": "SV8JVH",
-      "utc": "1612",
-      "comment": "",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:12:00Z"
-    },
-    {
-      "frequency_mhz": 3.796,
-      "mode": "SSB",
-      "dx": "N7UA",
-      "spotter": "F4EZJ",
-      "utc": "1612",
-      "comment": "JN05DK<>CN87QS",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:12:00Z"
-    },
-    {
-      "frequency_mhz": 14.074,
-      "mode": "FT8",
-      "dx": "W1AW/7OR",
-      "spotter": "N3EQF",
-      "utc": "1612",
-      "comment": "FT8",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:12:00Z"
-    },
-    {
-      "frequency_mhz": 14.074,
-      "mode": "DIGI",
-      "dx": "9H1US",
-      "spotter": "PD1ADA",
-      "utc": "1612",
-      "comment": "CDM 9H* CCC 9H*",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:12:00Z"
-    },
-    {
-      "frequency_mhz": 18.124,
-      "mode": "SSB",
-      "dx": "W1AW/0CO",
-      "spotter": "K2KR",
-      "utc": "1612",
-      "comment": "QRV",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:12:00Z"
-    },
-    {
-      "frequency_mhz": 7.008,
-      "mode": "CW",
-      "dx": "PD26ELF",
-      "spotter": "PD0YL",
-      "utc": "1612",
-      "comment": "CW JO22lj -> JO22",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:12:00Z"
-    },
-    {
-      "frequency_mhz": 28.027,
-      "mode": "CW",
-      "dx": "PJ2ND",
-      "spotter": "ON5WO",
-      "utc": "1612",
-      "comment": "TU 599",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:12:00Z"
-    },
-    {
-      "frequency_mhz": 14.031,
-      "mode": "CW",
-      "dx": "W1AW/8WV",
-      "spotter": "KF0NYM",
-      "utc": "1611",
-      "comment": "CW W. Virgina",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:11:00Z"
-    },
-    {
-      "frequency_mhz": 7.09,
-      "mode": "SSB",
-      "dx": "IT9ECY",
-      "spotter": "IZ1WWQ",
-      "utc": "1611",
-      "comment": "CDM IT9* CDM I*",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:11:00Z"
-    },
-    {
-      "frequency_mhz": 5.357,
-      "mode": "FT8",
-      "dx": "PA3ATZ",
-      "spotter": "F5ILV",
-      "utc": "1611",
-      "comment": "FT8 1388 Hz",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:11:00Z"
-    },
-    {
-      "frequency_mhz": 7.177,
-      "mode": "SSB",
-      "dx": "KR4OD",
-      "spotter": "K4XJ",
-      "utc": "1611",
-      "comment": "Thx for US-0708 & US-3791",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:11:00Z"
-    },
-    {
-      "frequency_mhz": 21.275,
-      "mode": "SSB",
-      "dx": "PA3DRK",
-      "spotter": "W8DEO",
-      "utc": "1611",
-      "comment": "5-9 Ohio",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:11:00Z"
-    },
-    {
-      "frequency_mhz": 14.283,
-      "mode": "SSB",
-      "dx": "I2OLV",
-      "spotter": "WX2ALA",
-      "utc": "1611",
-      "comment": "cq cq",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:11:00Z"
-    },
-    {
-      "frequency_mhz": 18.155,
-      "mode": "SSB",
-      "dx": "VE2CAQ",
-      "spotter": "IZ7DJS",
-      "utc": "1610",
-      "comment": "CCC VE2*",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:10:00Z"
-    },
-    {
-      "frequency_mhz": 14.074,
-      "mode": "FT8",
-      "dx": "ZL1GT",
-      "spotter": "EB3D",
-      "utc": "1610",
-      "comment": "FT8 JN11bi - RF82",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:10:00Z"
-    },
-    {
-      "frequency_mhz": 7.189,
-      "mode": "SSB",
-      "dx": "EH5W",
-      "spotter": "EA7LGI",
-      "utc": "1610",
-      "comment": "pota ES-1435",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:10:00Z"
-    },
-    {
-      "frequency_mhz": 21.074,
-      "mode": "FT8",
-      "dx": "PX6W",
-      "spotter": "EA3CU",
-      "utc": "1610",
-      "comment": "FT8 JN11al -> HH06mj",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:10:00Z"
-    },
-    {
-      "frequency_mhz": 7.0756,
-      "mode": "FT8",
-      "dx": "DL3NGN/P",
-      "spotter": "IW3RWZ",
-      "utc": "1610",
-      "comment": "FT8",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:10:00Z"
-    },
-    {
-      "frequency_mhz": 5.357,
-      "mode": "FT8",
-      "dx": "OE5GHO",
-      "spotter": "F5ILV",
-      "utc": "1609",
-      "comment": "FT8 1547 Hz",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:09:00Z"
-    },
-    {
-      "frequency_mhz": 7.165,
-      "mode": "SSB",
-      "dx": "T77LA",
-      "spotter": "SP9JKL",
-      "utc": "1609",
-      "comment": "LSB JO90pn -> JN63",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:09:00Z"
-    },
-    {
-      "frequency_mhz": 14.205,
-      "mode": "SSB",
-      "dx": "PD5GEA",
-      "spotter": "SV1FZZ",
-      "utc": "1609",
-      "comment": "tnx Ton 5/8 73!",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:09:00Z"
-    },
-    {
-      "frequency_mhz": 18.135,
-      "mode": "SSB",
-      "dx": "EB7V",
-      "spotter": "K3NRX",
-      "utc": "1609",
-      "comment": "Gracias David!",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:09:00Z"
-    },
-    {
-      "frequency_mhz": 7.184,
-      "mode": "SSB",
-      "dx": "MI0TLG",
-      "spotter": "M1DZI",
-      "utc": "1609",
-      "comment": "LSB",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:09:00Z"
-    },
-    {
-      "frequency_mhz": 144.266,
-      "mode": "SSB",
-      "dx": "F1MCF",
-      "spotter": "F4GCU",
-      "utc": "1609",
-      "comment": "JN12LQ<TR>JN13VN 55 QSB",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:09:00Z"
-    },
-    {
-      "frequency_mhz": 28.027,
-      "mode": "CW",
-      "dx": "PJ2ND",
-      "spotter": "PJ2ND",
-      "utc": "1609",
-      "comment": "",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:09:00Z"
-    },
-    {
-      "frequency_mhz": 7.15,
-      "mode": "SSB",
-      "dx": "R7ET",
-      "spotter": "W7WA",
-      "utc": "1609",
-      "comment": "CALL CORRECTION",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:09:00Z"
-    },
-    {
-      "frequency_mhz": 7.0285,
-      "mode": "CW",
-      "dx": "OK3SN/P",
-      "spotter": "LZ4AE",
-      "utc": "1608",
-      "comment": "[-WWFF-] OKFF-0023 CHKO Jeseniky CW Re-spotted via RBN",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:08:00Z"
-    },
-    {
-      "frequency_mhz": 7.15,
-      "mode": "SSB",
-      "dx": "R7EYT",
-      "spotter": "W7WA",
-      "utc": "1608",
-      "comment": "sp",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:08:00Z"
-    },
-    {
-      "frequency_mhz": 7.189,
-      "mode": "SSB",
-      "dx": "EH5W",
-      "spotter": "EA4NL",
-      "utc": "1608",
-      "comment": "POTA",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:08:00Z"
-    },
-    {
-      "frequency_mhz": 14.074,
-      "mode": "FT8",
-      "dx": "W1SCL",
-      "spotter": "N3EQF",
-      "utc": "1608",
-      "comment": "FT8 CQ POTA",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:08:00Z"
-    },
-    {
-      "frequency_mhz": 14.048,
-      "mode": "CW",
-      "dx": "WA0WWW",
-      "spotter": "N7UVH",
-      "utc": "1607",
-      "comment": "pota wa",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:07:00Z"
-    },
-    {
-      "frequency_mhz": 28.335,
-      "mode": "SSB",
-      "dx": "PU1XDX",
-      "spotter": "PU1XDX",
-      "utc": "1607",
-      "comment": "",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:07:00Z"
-    },
-    {
-      "frequency_mhz": 14.074,
-      "mode": "FT8",
-      "dx": "W1AW/4KY",
-      "spotter": "PD1ADA",
-      "utc": "1607",
-      "comment": "FT8 JO21sv -> LN30",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:07:00Z"
-    },
-    {
-      "frequency_mhz": 14.027,
-      "mode": "CW",
-      "dx": "CT7BOG",
-      "spotter": "G3VCN",
-      "utc": "1607",
-      "comment": "",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:07:00Z"
-    },
-    {
-      "frequency_mhz": 7.082,
-      "mode": "SSB",
-      "dx": "EG40RKV",
-      "spotter": "EA1Z",
-      "utc": "1607",
-      "comment": "SSB DME-36057 (Vigo) TPEA: PO",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:07:00Z"
-    },
-    {
-      "frequency_mhz": 21.275,
-      "mode": "SSB",
-      "dx": "PA3DRK",
-      "spotter": "VE2ZTZ",
-      "utc": "1607",
-      "comment": "Cq DX",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:07:00Z"
-    },
-    {
-      "frequency_mhz": 18.155,
-      "mode": "SSB",
-      "dx": "VE2CAQ",
-      "spotter": "IU4QOD",
-      "utc": "1607",
-      "comment": "TNX CHRIS 73",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:07:00Z"
-    },
-    {
-      "frequency_mhz": 3.573,
-      "mode": "FT8",
-      "dx": "R4PF",
-      "spotter": "G0KTN",
-      "utc": "1607",
-      "comment": "IO81TI<>LO65 FT8",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:07:00Z"
-    },
-    {
-      "frequency_mhz": 21.203,
-      "mode": "SSB",
-      "dx": "TR8CA",
-      "spotter": "F4HRG",
-      "utc": "1606",
-      "comment": "USB",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:06:00Z"
-    },
-    {
-      "frequency_mhz": 7.154,
-      "mode": "SSB",
-      "dx": "F8CHM",
-      "spotter": "IZ1WWQ",
-      "utc": "1606",
-      "comment": "CDM F*",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:06:00Z"
-    },
-    {
-      "frequency_mhz": 5.357,
-      "mode": "FT8",
-      "dx": "DH5MK",
-      "spotter": "F5ILV",
-      "utc": "1606",
-      "comment": "FT8 2646 Hz",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:06:00Z"
-    },
-    {
-      "frequency_mhz": 7.012,
-      "mode": "CW",
-      "dx": "EX8VAA",
-      "spotter": "G4BSW",
-      "utc": "1606",
-      "comment": "Tks Ali 73",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:06:00Z"
-    },
-    {
-      "frequency_mhz": 7.1,
-      "mode": "SSB",
-      "dx": "EC1DD",
-      "spotter": "EA7LGI",
-      "utc": "1606",
-      "comment": "POTA ES-2099",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:06:00Z"
-    },
-    {
-      "frequency_mhz": 7.093,
-      "mode": "SSB",
-      "dx": "F4GYM/P",
-      "spotter": "EA5ITX",
-      "utc": "1606",
-      "comment": "[-WWFF-] FFF-1421 Natura 2000 - Marais d'Itteville et de Fontenay-le-Vicomte SSB Re-spot from web",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:06:00Z"
-    },
-    {
-      "frequency_mhz": 14.265,
-      "mode": "SSB",
-      "dx": "W1AW",
-      "spotter": "N4DFW",
-      "utc": "1606",
-      "comment": "",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:06:00Z"
-    },
-    {
-      "frequency_mhz": 14.315,
-      "mode": "SSB",
-      "dx": "EG40RKV",
-      "spotter": "IZ0VNJ",
-      "utc": "1605",
-      "comment": "73 SSB",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:05:00Z"
-    },
-    {
-      "frequency_mhz": 7.217,
-      "mode": "Non indicato",
-      "dx": "KF3C",
-      "spotter": "N3TDE",
-      "utc": "1605",
-      "comment": "",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:05:00Z"
-    },
-    {
-      "frequency_mhz": 14.197,
-      "mode": "SSB",
-      "dx": "IT9IJF",
-      "spotter": "DK9BTX",
-      "utc": "1605",
-      "comment": "tnx for QSO",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:05:00Z"
-    },
-    {
-      "frequency_mhz": 14.08,
-      "mode": "FT4",
-      "dx": "SV9MBH",
-      "spotter": "SA7SVR",
-      "utc": "1605",
-      "comment": "FT4 QRV HELLAS Zone Net",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:05:00Z"
-    },
-    {
-      "frequency_mhz": 10.136,
-      "mode": "DIGI",
-      "dx": "C31VM",
-      "spotter": "SP9YGD",
-      "utc": "1605",
-      "comment": "",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:05:00Z"
-    },
-    {
-      "frequency_mhz": 14.074,
-      "mode": "FT8",
-      "dx": "N6AR",
-      "spotter": "PD1ADA",
-      "utc": "1605",
-      "comment": "FT8 JO21sv -> EL98fm",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:05:00Z"
-    },
-    {
-      "frequency_mhz": 14.265,
-      "mode": "SSB",
-      "dx": "EA3KE",
-      "spotter": "SV1FZZ",
-      "utc": "1605",
-      "comment": "tnx Toni 5/9 73!",
-      "source": "HamQTH",
-      "timestamp": "2026-12-29T16:05:00Z"
     }
   ]
 }
